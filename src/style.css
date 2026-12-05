@@ -318,3 +318,23 @@ body { background: var(--ds-page); }
 .mk-lpage-sifa-name { display: block; font-weight: 700; font-size: 14px; color: #1f6f5c; margin-bottom: 4px; }
 .mk-lpage-sifa-note { display: block; font-size: 13px; line-height: 1.85; color: #33413d; }
 .mk-lpage-link { text-decoration: none; }
+
+/* مركز التدريب */
+.mk-tc-entry { display: block; margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; background: #1f6f5c; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; text-align: center; }
+.mk-tc { padding: 4px 0 26px; }
+.mk-tc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.mk-tc-h { margin: 6px 0 4px; font-size: 22px; color: #1f6f5c; }
+.mk-tc-index { font-size: 13px; color: #1f6f5c; text-decoration: none; border-bottom: 1px dashed #b9d5cd; }
+.mk-tc-lead { margin: 4px 0 14px; font-size: 13px; line-height: 1.9; color: #4a5b55; }
+.mk-tc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mk-tc-card { display: block; padding: 14px; border: 1px solid #dbeae5; border-radius: 14px; background: #f7fbf9; text-decoration: none; color: inherit; }
+.mk-tc-card:active { background: #eef7f3; }
+.mk-tc-card-title { display: block; font-size: 17px; font-weight: 700; color: #1f6f5c; }
+.mk-tc-card-meta { display: block; margin-top: 4px; font-size: 12px; color: #6b7b76; }
+.mk-tc-part { margin-top: 16px; }
+.mk-tc-letters { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-tc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dbeae5; border-radius: 999px; background: #fbfdfc; text-decoration: none; color: #22332e; font-size: 13px; }
+.mk-tc-chip:active { background: #eef7f3; }
+.mk-tc-chip-glyph { font-size: 17px; color: #1f6f5c; }
+.mk-tc-chip.is-soon { color: #8b9a95; background: #f6f8f7; }
+.mk-tc-soon { font-size: 11px; color: #9aa8a3; }
