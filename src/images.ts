@@ -90,7 +90,6 @@ export const asnAsnaf = './images/asn-asnaf.jpg';
 export const asnMaqam = './images/asn-maqam.jpg';
 export const asnShir = './images/asn-shir.jpg';
 export const asnManaa = './images/asn-manaa.jpg';
-export const tfLahja = './images/tf-lahja.jpg';
 export const tfTarqiq = './images/tf-tarqiq.jpg';
 export const tfTafkhim = './images/tf-tafkhim.jpg';
 export const tfHaikal = './images/tf-haikal.jpg';
