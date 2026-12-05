@@ -518,7 +518,7 @@ function LetterBlock({ letter }: { letter: Letter }) {
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
     return (
-        <div className="mk-letter">
+        <div className="mk-letter" id={`i-${letter.id}`}>
             <div className="mk-head">
                 <span className="mk-glyph" style={{ fontSize: gs }} aria-hidden="true">{g}</span>
                 <div className="mk-titles">
@@ -536,19 +536,83 @@ function LetterBlock({ letter }: { letter: Letter }) {
     );
 }
 
+function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
+    const [active, setActive] = useState(groups[0] ? groups[0].id : '');
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (typeof IntersectionObserver === 'undefined') return;
+        const secs = groups
+            .map((g) => document.getElementById(`g-${g.id}`))
+            .filter(Boolean) as HTMLElement[];
+        if (!secs.length) return;
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) setActive(((e.target as HTMLElement).id || '').replace(/^g-/, ''));
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        secs.forEach((s) => io.observe(s));
+        return () => io.disconnect();
+    }, []);
+    const jump = (id: string) => (e: React.MouseEvent) => {
+        e.preventDefault();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setOpen(false);
+    };
+    return (
+        <nav className={`mk-index${open ? ' is-open' : ''}`} aria-label="فهرس الأبواب">
+            <button
+                type="button"
+                className="mk-index-toggle"
+                aria-expanded={open}
+                aria-controls="mk-index-body"
+                onClick={() => setOpen((v) => !v)}
+            >
+                {open ? 'إغلاق الفهرس' : 'الفهرس'}
+            </button>
+            <div className="mk-index-body" id="mk-index-body">
+                <div className="mk-index-title">الأبواب</div>
+                <ol className="mk-index-list">
+                    {groups.map((g, i) => (
+                        <li key={g.id} className={active === g.id ? 'is-active' : ''} data-gid={g.id}>
+                            <a className="mk-index-chapter" href={`#g-${g.id}`} onClick={jump(`g-${g.id}`)}>
+                                <span className="mk-index-num">{i + 1}</span>
+                                <span>{g.title}</span>
+                            </a>
+                            <ul className="mk-index-items">
+                                {g.subs.reduce<Letter[]>((acc, s) => acc.concat(s.letters), []).map((l) => (
+                                    <li key={l.id}>
+                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>{l.name}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </nav>
+    );
+}
+
 export function App() {
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
-    const total = groups.filter((g) => g.id !== 'sifat').reduce((n, g) => n + count(g), 0);
-    const sifatCount = groups.filter((g) => g.id === 'sifat').reduce((n, g) => n + count(g), 0);
+    const countOf = (id: string) => {
+        const g = groups.find((x) => x.id === id);
+        return g ? count(g) : 0;
+    };
+    const huruf = countOf('halq') + countOf('lisan') + countOf('shafatain');
+    const madd = countOf('jawf');
+    const sifatCount = countOf('sifat');
     return (
         <FileCard lang="ar" dir="rtl">
+            <ChapterIndex groups={groups} />
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
-                fact={`${total} حرفًا و${sifatCount} صفة`}
+                fact={`الحروف ${huruf} · حروف المد ${madd} · الصفات ${sifatCount}`}
                 intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع بيت المتن الذي ذكره، وصورة مخرجه من لوحات الدرس، وتسجيل من سلسلة «تدريب اللسان على النطق بالحرف» بصوت الشيخ أيمن سويد، ثم صفات الحروف وأحكام التجويد والتفخيم والترقيق والتنبيهات وأحكام الراء وباب اللامات وأزمنة الحروف. اضغط زر التشغيل لتسمع."
             />
             {groups.map((group) => (
-                <Group key={group.id} label={group.title} heading={group.title}>
+                <Group key={group.id} id={`g-${group.id}`} label={group.title} heading={group.title}>
                     <Caption>{group.note}</Caption>
                     {group.subs.map((sub) => (
                         <div key={sub.id} className="mk-sub">

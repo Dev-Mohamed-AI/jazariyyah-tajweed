@@ -22,9 +22,9 @@ export function Header({ title, intro, fact }: { title?: React.ReactNode; intro?
     );
 }
 
-export function Group({ children, label, heading }: { children: React.ReactNode; label?: string; heading?: React.ReactNode }) {
+export function Group({ children, label, heading, id }: { children: React.ReactNode; label?: string; heading?: React.ReactNode; id?: string }) {
     return (
-        <section className="pg-group" aria-label={label}>
+        <section className="pg-group" id={id} aria-label={label}>
             {heading ? <h2 className="pg-group-title">{heading}</h2> : null}
             {children}
         </section>
