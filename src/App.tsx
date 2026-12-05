@@ -522,7 +522,102 @@ function RecordControl({ label }: { label: string }) {
     );
 }
 
-function ClipAudio({ id, label, minimal }: { id: string; label: string; minimal?: boolean }) {
+// كارت التدريب: ١ استمع، ٢ سجّل، ٣ قارن.
+function TrainCard({ title, original }: { title: string; original: string }) {
+    const sheikhRef = useRef<HTMLAudioElement>(null);
+    const mineRef = useRef<HTMLAudioElement>(null);
+    const recRef = useRef<MediaRecorder | null>(null);
+    const inSequence = useRef(false); // هل شغالين «الاثنين بالتتابع»؟
+    const alive = useRef(true);
+    const [mine, setMine] = useState('');           // رابط تسجيلك المؤقت
+    const [recording, setRecording] = useState(false);
+    const [error, setError] = useState('');
+
+    // لما تخرج من الصفحة: اقفل الميكروفون.
+    useEffect(() => {
+        alive.current = true;
+        return () => {
+            alive.current = false;
+            if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop();
+        };
+    }, []);
+    // امسح التسجيل القديم من الذاكرة لما يتغير.
+    useEffect(() => () => { if (mine) URL.revokeObjectURL(mine); }, [mine]);
+
+    const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
+
+    const play = (el: HTMLAudioElement | null, sequence = false) => {
+        if (!el) return;
+        pauseAll();
+        inSequence.current = sequence;
+        el.currentTime = 0;
+        el.play().catch(() => setError('تعذر تشغيل الصوت، جرّب تاني.'));
+    };
+
+    const start = async () => {
+        setError('');
+        pauseAll(); // عشان صوت الشيخ مايتسجلش مع صوتك
+        inSequence.current = false;
+        if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') {
+            setError('محتاجين إذن الميكروفون عشان تسجّل.');
+            return;
+        }
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (!alive.current) { stream.getTracks().forEach((t) => t.stop()); return; }
+            const rec = new MediaRecorder(stream);
+            const chunks: Blob[] = [];
+            rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+            rec.onstop = () => {
+                stream.getTracks().forEach((t) => t.stop());
+                if (!alive.current) return;
+                setMine(URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })));
+                setRecording(false);
+            };
+            rec.start();
+            recRef.current = rec;
+            setRecording(true);
+        } catch {
+            setError('محتاجين إذن الميكروفون عشان تسجّل.');
+        }
+    };
+    const stop = () => { if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop(); };
+
+    return (
+        <section className="mk-train">
+            <h3 className="mk-train-title">تدريب {title}</h3>
+
+            <div className="mk-train-step">
+                <h4>١. استمع إلى النموذج</h4>
+                <button type="button" className="mk-train-btn" onClick={() => play(sheikhRef.current)}>استماع للشيخ</button>
+            </div>
+
+            <div className="mk-train-step">
+                <h4>٢. سجّل نطقك</h4>
+                <button type="button" className="mk-train-btn is-main" onClick={recording ? stop : start}>
+                    {recording ? 'إيقاف التسجيل' : mine ? 'سجّل من جديد' : 'ابدأ التسجيل'}
+                </button>
+                {error ? <p className="mk-train-note" role="alert">{error}</p> : null}
+            </div>
+
+            <div className="mk-train-step">
+                <h4>٣. قارن بين التسجيلين</h4>
+                <div className="mk-train-row">
+                    <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play(sheikhRef.current)}>صوت الشيخ</button>
+                    <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play(mineRef.current)}>صوتي</button>
+                </div>
+                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play(sheikhRef.current, true)}>تشغيل الاثنين بالتتابع</button>
+                <p className="mk-train-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
+            </div>
+
+            <audio ref={sheikhRef} src={original || undefined} preload="none"
+                   onEnded={() => { if (inSequence.current) play(mineRef.current); }} />
+            <audio ref={mineRef} src={mine || undefined} />
+        </section>
+    );
+}
+
+function ClipAudio({ id, label, minimal, hideRec }: { id: string; label: string; minimal?: boolean; hideRec?: boolean }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -603,7 +698,7 @@ function ClipAudio({ id, label, minimal }: { id: string; label: string; minimal?
                 title="سرعة التشغيل"
                 onClick={nextRate}
             >{rate}x</button>
-            {minimal ? null : <RecordControl label={label} />}
+            {minimal || hideRec ? null : <RecordControl label={label} />}
         </div>
     );
 }
@@ -825,6 +920,7 @@ function LetterPage({ letterId }: { letterId: string }) {
     const prevLetter = oi > 0 ? findItem(LETTER_ORDER[oi - 1]) : null;
     const nextLetter = oi >= 0 && oi < LETTER_ORDER.length - 1 ? findItem(LETTER_ORDER[oi + 1]) : null;
     const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    const letterClip = useClipUrl(letter.id);
     return (
         <div className="mk-lpage">
             <a className="mk-lpage-back" href={'#train-' + group.id}>رجوع إلى {group.title}</a>
@@ -835,9 +931,10 @@ function LetterPage({ letterId }: { letterId: string }) {
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
+            <TrainCard title={letter.name} original={letterClip} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
-                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} />
+                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} hideRec />
             </div>
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">صفاته من كلام الشيخ</h3>
@@ -874,7 +971,7 @@ function LetterPage({ letterId }: { letterId: string }) {
     );
 }
 
-function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
+function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: string; hideRec?: boolean }) {
     const [copied, setCopied] = useState(false);
     const [failed, setFailed] = useState(false);
     const copyLink = () => {
@@ -939,7 +1036,7 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
             {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
-                <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
+                <ClipAudio id={letter.id} label={`نطق ${letter.name}`} hideRec={hideRec} />
             </div>
             {hasHusary ? (
                 <>
