@@ -151,6 +151,19 @@ const groupsRaw: MakhrajGroup[] = [
                 id: 'shafa-main',
                 title: 'الشفتان',
                 letters: [
+                ],
+            },
+        ],
+    },
+    {
+        id: 'shafatain',
+        title: 'الشفتان',
+        note: 'من الشفتين أربعة حروف: الفاء من باطن الشفة السفلى، والواو والباء والميم من الشفتين.',
+        subs: [
+            {
+                id: 'shafa-main',
+                title: 'الشفتان',
+                letters: [
                     { id: 'fa', glyph: 'ف', name: 'الفاء', verse: 'وَمِنْ بَطْنِ الشَّفَهْ فَالْفَا مَعَ أَطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', part: 'فَالْفَا مَعَ أَطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', note: 'من باطن الشفة السفلى مع أطراف الثنايا العليا.', img: [shafaFa], alt: 'لوحة الدرس: مخرج الفاء', episode: 10 },
                     { id: 'waw2', glyph: 'و', name: 'الواو غير المدّية', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'الْوَاوُ', note: 'بانضمام الشفتين إلى الأمام، مع ارتفاع أقصى اللسان من غير تقعر لوسطه.', img: [shafaWaw], alt: 'لوحة الدرس: مخرج الواو غير المدية', episode: 10 },
                     { id: 'ba', glyph: 'ب', name: 'الباء', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'بَاءُ', note: 'بانطباق الشفتين على بعضهما.', img: [shafaBa], alt: 'لوحة الدرس: مخرج الباء', episode: 10 },
@@ -635,7 +648,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         g.subs.forEach((s) => s.letters.forEach((l) => acc.push({ g, l })));
         return acc;
     }, []);
-    const MAKHARIJ_IDS = ['jawf', 'halq', 'lisan', 'khaishoum'];
+    const MAKHARIJ_IDS = ['jawf', 'halq', 'lisan', 'shafatain', 'khaishoum'];
     const makharijGroups = groups.filter((g) => MAKHARIJ_IDS.includes(g.id));
     const otherGroups = groups.filter((g) => !MAKHARIJ_IDS.includes(g.id));
     // العنوان الأول: مطابقة على اسم البند فقط
