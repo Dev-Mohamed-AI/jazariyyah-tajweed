@@ -6,9 +6,11 @@ const LETTERS = [
     'zay', 'zha', 'dhal', 'tha', 'fa', 'ba', 'mim', 'waw2',
 ];
 
-const BASE = typeof location !== 'undefined' && /github\.io$/.test(location.hostname)
-    ? './audio/'
-    : 'https://dev-mohamed-ai.github.io/jazariyyah-tajweed/audio/';
+// الصفحة المستضافة لا تسمح بطلبات خارج أصلها، فتُستخدم الملفات الكاملة على نسخة GitHub Pages فقط.
+const ON_PAGES = typeof location !== 'undefined' && /(^|\.)github\.io$/.test(location.hostname);
+const BASE = './audio/';
+
+export const useFullAudio = ON_PAGES;
 
 export const fullAudio: Record<string, string> = Object.fromEntries(
     LETTERS.map((k) => [k, `${BASE}${k}.mp3`]),

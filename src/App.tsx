@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
 import { clips } from './audio';
-import { fullAudio } from './full';
+import { fullAudio, useFullAudio } from './full';
 
 function useClipUrl(id: string) {
     const [url, setUrl] = useState<string>('');
     useEffect(() => {
-        if (fullAudio[id]) { setUrl(fullAudio[id]); return; }
+        if (useFullAudio && fullAudio[id]) { setUrl(fullAudio[id]); return; }
         const raw = clips[id];
         if (!raw) return;
         const b64 = raw.split(',')[1];
@@ -533,7 +533,7 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
     const [playing, setPlaying] = useState(false);
     const [pos, setPos] = useState(0);
     const [dur, setDur] = useState(0);
-    const remote = !!fullAudio[id];
+    const remote = useFullAudio && !!fullAudio[id];
     const [armed, setArmed] = useState(!remote);
     const [loading, setLoading] = useState(false);
     useEffect(() => {
