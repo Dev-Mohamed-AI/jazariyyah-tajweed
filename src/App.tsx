@@ -573,20 +573,34 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [q, setQ] = useState('');
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [makharijOpen, setMakharijOpen] = useState(true);
+    const initialActive = useRef(groups[0] ? groups[0].id : '');
     useEffect(() => {
-        if (typeof IntersectionObserver === 'undefined') return;
-        const secs = groups
-            .map((g) => document.getElementById(`g-${g.id}`))
-            .filter(Boolean) as HTMLElement[];
-        if (!secs.length) return;
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (e.isIntersecting) setActive(((e.target as HTMLElement).id || '').replace(/^g-/, ''));
+        const ids = groups.map((g) => g.id);
+        let raf = 0;
+        const compute = () => {
+            raf = 0;
+            const line = window.scrollY + window.innerHeight * 0.3;
+            let cur = ids[0];
+            ids.forEach((id) => {
+                const el = document.getElementById(`g-${id}`);
+                if (!el) return;
+                const top = el.getBoundingClientRect().top + window.scrollY;
+                if (top <= line) cur = id;
             });
-        }, { rootMargin: '-40% 0px -55% 0px' });
-        secs.forEach((s) => io.observe(s));
-        return () => io.disconnect();
-    }, []);
+            setActive(cur);
+        };
+        const onScroll = () => {
+            if (!raf) raf = window.requestAnimationFrame(compute);
+        };
+        compute();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            if (raf) window.cancelAnimationFrame(raf);
+        };
+    }, [groups]);
     const jump = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
         const el = document.getElementById(id);
@@ -611,7 +625,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         : [];
     const renderChapter = (g: MakhrajGroup, num: number, nested: boolean) => {
         const multi = g.subs.length > 1;
-        const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : active === g.id;
+        const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : g.id === initialActive.current;
         return (
                             <li key={g.id} className={`${active === g.id ? 'is-active' : ''}${nested ? ' is-nested' : ''}`} data-gid={g.id}>
                                 <button
@@ -619,7 +633,10 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                     className="mk-index-chapter"
                                     aria-expanded={isOpen}
                                     aria-controls={`mk-subs-${g.id}`}
-                                    onClick={() => setExpanded((v) => ({ ...v, [g.id]: !isOpen }))}
+                                    onClick={() => {
+                                        setActive(g.id);
+                                        setExpanded((v) => ({ ...v, [g.id]: !isOpen }));
+                                    }}
                                 >
                                     <span className="mk-index-num">{num}</span>
                                     <span className="mk-index-chapter-name">{g.title}</span>
