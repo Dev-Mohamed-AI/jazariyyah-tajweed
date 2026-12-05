@@ -318,6 +318,15 @@ body { background: var(--ds-page); }
 .mk-lpage-sifa-name { display: block; font-weight: 700; font-size: 14px; color: #1f6f5c; margin-bottom: 4px; }
 .mk-lpage-sifa-note { display: block; font-size: 13px; line-height: 1.85; color: #33413d; }
 .mk-lpage-link { text-decoration: none; }
+.mk-lpage-nav { display: flex; gap: 10px; margin: 12px 0 6px; }
+.mk-lpage-nav-btn { flex: 1 1 0; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #e3ede9; border-radius: 12px; background: #fbfdfc; color: #1f6f5c; text-decoration: none; min-height: 46px; }
+.mk-lpage-nav-btn:active { background: #f2f8f5; }
+.mk-lpage-nav-btn.is-off { visibility: hidden; }
+.mk-lpage-nav-ico { flex: 0 0 auto; }
+.mk-lpage-nav-txt { display: flex; flex-direction: column; line-height: 1.35; }
+.mk-lpage-nav-txt.is-end { margin-inline-start: auto; text-align: end; }
+.mk-lpage-nav-k { font-size: 11px; color: #6b7b76; }
+.mk-lpage-nav-n { font-size: 14px; font-weight: 700; }
 
 /* مركز التدريب */
 .mk-tc-entry { display: block; margin: 10px 0 14px; padding: 12px 14px; border-radius: 14px; background: #1f6f5c; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; text-align: center; }
