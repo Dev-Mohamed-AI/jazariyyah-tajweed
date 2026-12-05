@@ -536,9 +536,21 @@ function LetterBlock({ letter }: { letter: Letter }) {
     );
 }
 
+// تطبيع عربي للبحث: إزالة الحركات والتطويل وتوحيد الألف والياء والتاء المربوطة.
+function normText(s: string) {
+    return s
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+        .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+        .replace(/\u0649/g, '\u064A')
+        .replace(/\u0629/g, '\u0647')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [active, setActive] = useState(groups[0] ? groups[0].id : '');
     const [open, setOpen] = useState(false);
+    const [q, setQ] = useState('');
     useEffect(() => {
         if (typeof IntersectionObserver === 'undefined') return;
         const secs = groups
@@ -559,6 +571,16 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         setOpen(false);
     };
+    const query = normText(q);
+    const results = query
+        ? groups
+              .reduce<{ g: MakhrajGroup; l: Letter }[]>((acc, g) => {
+                  g.subs.forEach((s) => s.letters.forEach((l) => acc.push({ g, l })));
+                  return acc;
+              }, [])
+              .filter(({ l }) => normText(l.name).includes(query) || normText(l.note || '').includes(query) || normText(l.verse || '').includes(query))
+              .slice(0, 40)
+        : [];
     return (
         <nav className={`mk-index${open ? ' is-open' : ''}`} aria-label="فهرس الأبواب">
             <button
@@ -571,8 +593,32 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                 {open ? 'إغلاق الفهرس' : 'الفهرس'}
             </button>
             <div className="mk-index-body" id="mk-index-body">
+                <input
+                    className="mk-index-search"
+                    type="search"
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder="ابحث عن حرف أو صفة أو حكم"
+                    aria-label="بحث في الصفحة"
+                />
+                {query ? (
+                    <ul className="mk-index-results">
+                        {results.length ? (
+                            results.map(({ g, l }) => (
+                                <li key={l.id}>
+                                    <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>
+                                        <span className="mk-index-hit">{l.name}</span>
+                                        <span className="mk-index-chap">{g.title}</span>
+                                    </a>
+                                </li>
+                            ))
+                        ) : (
+                            <li className="mk-index-empty">لا نتائج</li>
+                        )}
+                    </ul>
+                ) : null}
                 <div className="mk-index-title">الأبواب</div>
-                <ol className="mk-index-list">
+                <ol className="mk-index-list" hidden={!!query}>
                     {groups.map((g, i) => (
                         <li key={g.id} className={active === g.id ? 'is-active' : ''} data-gid={g.id}>
                             <a className="mk-index-chapter" href={`#g-${g.id}`} onClick={jump(`g-${g.id}`)}>
