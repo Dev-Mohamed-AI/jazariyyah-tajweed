@@ -454,74 +454,6 @@ function useGlobalRate(): [number, (r: number) => void] {
     return [r, (v: number) => { GLOBAL_RATE = v; rateSubs.forEach((f) => f(v)); }];
 }
 
-function RecordControl({ label }: { label: string }) {
-    const [state, setState] = useState<'idle' | 'rec' | 'done' | 'denied'>('idle');
-    const [url, setUrl] = useState('');
-    const [secs, setSecs] = useState(0);
-    const recRef = useRef<MediaRecorder | null>(null);
-    const chunks = useRef<Blob[]>([]);
-    const timer = useRef<any>(null);
-    useEffect(() => () => { if (timer.current) clearInterval(timer.current); if (url) URL.revokeObjectURL(url); }, []);
-    const start = async () => {
-        if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { setState('denied'); return; }
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const mr = new MediaRecorder(stream);
-            chunks.current = [];
-            mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.current.push(e.data); };
-            mr.onstop = () => {
-                stream.getTracks().forEach((tr) => tr.stop());
-                const blob = new Blob(chunks.current, { type: chunks.current[0]?.type || 'audio/webm' });
-                setUrl((u) => { if (u) URL.revokeObjectURL(u); return URL.createObjectURL(blob); });
-                setState('done');
-            };
-            mr.start();
-            recRef.current = mr;
-            setSecs(0);
-            setState('rec');
-            timer.current = setInterval(() => setSecs((s) => s + 1), 1000);
-        } catch {
-            setState('denied');
-        }
-    };
-    const stop = () => {
-        if (timer.current) clearInterval(timer.current);
-        timer.current = null;
-        recRef.current?.stop();
-        recRef.current = null;
-    };
-    const reset = () => {
-        setUrl((u) => { if (u) URL.revokeObjectURL(u); return ''; });
-        setState('idle');
-        setSecs(0);
-    };
-    if (state === 'denied') {
-        return (
-            <>
-                <button type="button" className="mk-tool" onClick={start}>سجّل</button>
-                <span className="mk-rec-note">المتصفح رفض إذن الميكروفون</span>
-            </>
-        );
-    }
-    return (
-        <>
-            {state === 'rec' ? (
-                <button type="button" className="mk-tool is-rec" onClick={stop}>إيقاف {secs}</button>
-            ) : (
-                <button type="button" className={'mk-tool' + (url ? ' is-on' : '')} onClick={url ? reset : start}>
-                    {url ? 'امسح' : 'سجّل'}
-                </button>
-            )}
-            {url ? (
-                <div className="mk-rec-row" dir="ltr">
-                    <audio controls preload="metadata" src={url} aria-label={`تسجيلك في ${label}`} />
-                    <span className="mk-rec-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</span>
-                </div>
-            ) : null}
-        </>
-    );
-}
-
 // كارت التدريب: ١ استمع، ٢ سجّل، ٣ قارن.
 function TrainCard({ title, original }: { title: string; original: string }) {
     const sheikhRef = useRef<HTMLAudioElement>(null);
@@ -687,7 +619,7 @@ function TrainCard({ title, original }: { title: string; original: string }) {
     );
 }
 
-function ClipAudio({ id, label, minimal, hideRec }: { id: string; label: string; minimal?: boolean; hideRec?: boolean }) {
+function ClipAudio({ id, label }: { id: string; label: string }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -768,7 +700,6 @@ function ClipAudio({ id, label, minimal, hideRec }: { id: string; label: string;
                 title="سرعة التشغيل"
                 onClick={nextRate}
             >{rate}x</button>
-            {minimal || hideRec ? null : <RecordControl label={label} />}
         </div>
     );
 }
@@ -1010,10 +941,10 @@ function LetterPage({ letterId }: { letterId: string }) {
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
-            <TrainCard title={letter.name} original={letterClip} />
+            <TrainCard key={letter.id} title={letter.name} original={letterClip} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
-                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} hideRec />
+                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} onLetterPage />
             </div>
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">صفاته من كلام الشيخ</h3>
@@ -1050,7 +981,7 @@ function LetterPage({ letterId }: { letterId: string }) {
     );
 }
 
-function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: string; hideRec?: boolean }) {
+function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: string; onLetterPage?: boolean }) {
     const [copied, setCopied] = useState(false);
     const [failed, setFailed] = useState(false);
     const copyLink = () => {
@@ -1090,7 +1021,7 @@ function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: strin
                 <div className="mk-titles">
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
-                        {LETTER_SIFAT[letter.id] ? <a className="mk-copy mk-lpage-link" href={'#letter-' + letter.id}>صفحة الحرف</a> : null}
+                        {LETTER_SIFAT[letter.id] && !onLetterPage ? <a className="mk-copy mk-lpage-link" href={'#letter-' + letter.id}>صفحة الحرف</a> : null}
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <details className="mk-details" id={`d-${letter.id}`}>
@@ -1113,7 +1044,7 @@ function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: strin
                 />
             ))}
             {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
-            {hideRec ? null : (
+            {onLetterPage ? null : (
                 <>
                     {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
                     <div dir="ltr" className="mk-audio">
@@ -1125,7 +1056,7 @@ function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: strin
                 <>
                     <div className="mk-track-label">تدريب بصوت الشيخ الحصري رحمه الله</div>
                     <div dir="ltr" className="mk-audio">
-                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} minimal />
+                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} />
                     </div>
                 </>
             ) : null}
