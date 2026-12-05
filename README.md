@@ -4,7 +4,7 @@
 
 **الصفحة الكاملة (بالصوت):** https://files.instinct.com/z8nt5ccnqqi2
 
-**نسخة GitHub Pages:** https://dev-mohamed-ai.github.io/jazariyyah-tweed/
+**نسخة GitHub Pages:** https://dev-mohamed-ai.github.io/jazariyyah-tajweed/
 
 ## ما فيها
 
