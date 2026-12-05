@@ -1405,15 +1405,39 @@ function AboutPage() {
     );
 }
 
-function ViewBar({ theme, fs, onTheme, onFs }: { theme: string; fs: number; onTheme: () => void; onFs: () => void }) {
+function ZoomIcon({ dir }: { dir: 'in' | 'out' }) {
+    return (
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.9" />
+            <path d="M15.4 15.4L21 21" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M7.4 10.5h6.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            {dir === 'in' ? <path d="M10.5 7.4v6.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /> : null}
+        </svg>
+    );
+}
+
+function ViewBar({ theme, onTheme, onZoomIn, onZoomOut, canIn, canOut }: {
+    theme: string;
+    onTheme: () => void;
+    onZoomIn: () => void;
+    onZoomOut: () => void;
+    canIn: boolean;
+    canOut: boolean;
+}) {
     return (
         <div className="mk-viewbar">
-            <button type="button" className="mk-view-btn" onClick={onTheme} aria-pressed={theme === 'dark'} title="الوضع الليلي">
+            <button type="button" className="mk-view-btn" onClick={onTheme} aria-pressed={theme === 'dark'} title="الوضع الليلي" aria-label={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}>
                 {theme === 'dark' ? 'نهاري' : 'ليلي'}
             </button>
-            <button type="button" className="mk-view-btn" onClick={onFs} title="تكبير الخط" aria-label="تكبير الخط">
-                <span aria-hidden="true">أ+</span>
-            </button>
+            <div className="mk-zoom" role="group" aria-label="حجم الخط">
+                <button type="button" className="mk-zoom-btn" onClick={onZoomOut} disabled={!canOut} title="تصغير الخط" aria-label="تصغير الخط">
+                    <ZoomIcon dir="out" />
+                </button>
+                <span className="mk-zoom-sep" aria-hidden="true" />
+                <button type="button" className="mk-zoom-btn" onClick={onZoomIn} disabled={!canIn} title="تكبير الخط" aria-label="تكبير الخط">
+                    <ZoomIcon dir="in" />
+                </button>
+            </div>
         </div>
     );
 }
@@ -1457,9 +1481,11 @@ export function App() {
         <FileCard lang="ar" dir="rtl">
             <ViewBar
                 theme={theme}
-                fs={fs}
                 onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                onFs={() => setFs(FS_STEPS[(FS_STEPS.indexOf(fs) + 1) % FS_STEPS.length])}
+                onZoomIn={() => setFs(FS_STEPS[Math.min(FS_STEPS.length - 1, FS_STEPS.indexOf(fs) + 1)])}
+                onZoomOut={() => setFs(FS_STEPS[Math.max(0, FS_STEPS.indexOf(fs) - 1)])}
+                canIn={FS_STEPS.indexOf(fs) < FS_STEPS.length - 1}
+                canOut={FS_STEPS.indexOf(fs) > 0}
             />
             {children}
         </FileCard>
