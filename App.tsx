@@ -526,7 +526,7 @@ function RecordControl({ label }: { label: string }) {
     );
 }
 
-function ClipAudio({ id, label }: { id: string; label: string }) {
+function ClipAudio({ id, label, minimal }: { id: string; label: string; minimal?: boolean }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -607,7 +607,7 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
                 title="سرعة التشغيل"
                 onClick={nextRate}
             >{rate}x</button>
-            <RecordControl label={label} />
+            {minimal ? null : <RecordControl label={label} />}
         </div>
     );
 }
@@ -676,6 +676,7 @@ function LetterBlock({ letter }: { letter: Letter }) {
         const body = `البند: ${letter.name}\nالرابط: ${url}\n\nوصف الخطأ:\n`;
         return 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
     })();
+    const hasHusary = !!clips['husary-' + letter.id];
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
     return (
@@ -699,9 +700,18 @@ function LetterBlock({ letter }: { letter: Letter }) {
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
             {letter.img.map((src, i) => <Plate key={i} src={src} alt={letter.alt} caption={letter.name} eager={!!(letter as any).eager} />)}
+            {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
             </div>
+            {hasHusary ? (
+                <>
+                    <div className="mk-track-label">تدريب بصوت الشيخ الحصري رحمه الله</div>
+                    <div dir="ltr" className="mk-audio">
+                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} minimal />
+                    </div>
+                </>
+            ) : null}
         </div>
     );
 }
