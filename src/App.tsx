@@ -574,11 +574,13 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [makharijOpen, setMakharijOpen] = useState(true);
     const initialActive = useRef(groups[0] ? groups[0].id : '');
+    const scrollLockUntil = useRef(0);
     useEffect(() => {
         const ids = groups.map((g) => g.id);
         let raf = 0;
         const compute = () => {
             raf = 0;
+            if (Date.now() < scrollLockUntil.current) return;
             const line = window.scrollY + window.innerHeight * 0.3;
             let cur = ids[0];
             ids.forEach((id) => {
@@ -634,8 +636,11 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                     aria-expanded={isOpen}
                                     aria-controls={`mk-subs-${g.id}`}
                                     onClick={() => {
+                                        scrollLockUntil.current = Date.now() + 900;
                                         setActive(g.id);
                                         setExpanded((v) => ({ ...v, [g.id]: !isOpen }));
+                                        const el = document.getElementById(`g-${g.id}`);
+                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                     }}
                                 >
                                     <span className="mk-index-num">{num}</span>
