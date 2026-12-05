@@ -121,7 +121,7 @@ body { background: var(--ds-page); }
     inset-inline-start: 0;
     width: 270px;
     max-width: 84vw;
-    padding: 14px 12px 40px;
+    padding: 56px 12px 40px;
     overflow-y: auto;
     background: #fffdf7;
     border-inline-end: 1px solid #e3dccb;
@@ -140,12 +140,20 @@ body { background: var(--ds-page); }
     display: flex;
     gap: 8px;
     align-items: baseline;
+    width: 100%;
+    box-sizing: border-box;
     padding: 6px 8px;
+    border: 0;
+    background: none;
     border-radius: 8px;
     color: #2b2a26;
-    text-decoration: none;
+    text-align: start;
+    font: inherit;
     font-size: 15px;
+    cursor: pointer;
 }
+.mk-index-chapter-name { flex: 1; }
+.mk-index-caret { font-size: 13px; color: #9a9282; }
 .mk-index-list > li.is-active > .mk-index-chapter {
     background: #eaf4ef;
     color: #1f5c4d;
@@ -156,13 +164,22 @@ body { background: var(--ds-page); }
     color: #9a9282;
     min-width: 14px;
 }
+.mk-index-subs { margin: 0 0 6px; }
+.mk-index-subs[hidden] { display: none; }
+.mk-index-subtitle {
+    display: block;
+    padding: 3px 10px 3px 6px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #1f5c4d;
+    text-decoration: none;
+}
+.mk-index-subtitle:hover { background: #eaf4ef; }
 .mk-index-items {
     list-style: none;
-    margin: 0 0 8px;
-    padding: 0 14px 0 0;
-    display: none;
+    margin: 0 0 6px;
+    padding: 0 24px 0 0;
 }
-.mk-index-list > li.is-active .mk-index-items { display: block; }
 .mk-index-items a {
     display: block;
     padding: 3px 4px;
@@ -172,17 +189,17 @@ body { background: var(--ds-page); }
     text-decoration: none;
 }
 .mk-index-items a:hover { color: #1f5c4d; }
-.pg-group, .mk-letter { scroll-margin-top: 12px; }
+.pg-group, .mk-sub, .mk-letter { scroll-margin-top: 12px; }
 
 @media (min-width: 1280px) {
     .mk-index-toggle { display: none; }
     .mk-index-body {
         display: block;
         width: 240px;
+        padding: 14px 12px 40px;
         box-shadow: none;
     }
-    .mk-index-list > li .mk-index-items { display: block; }
-}
+    }
 
 /* بحث الفهرس */
 .mk-index-search {
