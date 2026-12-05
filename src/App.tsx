@@ -915,6 +915,23 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         onAudio();
     };
 
+    const barEl = (
+                        <div className="mk-train-bar" dir="ltr">
+                            <button type="button" className="mk-train-pbtn" onClick={toggleBar} aria-label={playing ? 'إيقاف' : 'تشغيل'} aria-pressed={playing}>
+                                {playing ? (
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1" /><rect x="13" y="5" width="3.4" height="14" rx="1" /></svg>
+                                ) : (
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+                                )}
+                            </button>
+                            <Scrubber pct={pct} onSeek={seekTo} className="mk-train-track" />
+                            <span className="mk-train-time">{fmtR(pos)} / {fmtR(dur)}</span>
+                            <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
+                            <RateMenu rate={rate} onRate={setRate} />
+                            <span className="mk-train-src">{bar === 'seq' ? 'النموذج وصوتي' : bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
+                            <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
+                        </div>
+    );
     return (
         <section className="mk-train" onClickCapture={(e) => { if (!(e.target as HTMLElement).closest('.mk-train-bar')) { cancelSeq(); syncPlaying(); } }}>
             <h3 className="mk-train-title">تدريب {title}</h3>
@@ -925,28 +942,11 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                     <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>
                     {model ? <button type="button" className="mk-train-btn" onClick={() => play('model')}>نموذج الحرف</button> : null}
                 </div>
-                {bar ? (
-                    <div className="mk-train-bar" dir="ltr">
-                        <button type="button" className="mk-train-pbtn" onClick={toggleBar} aria-label={playing ? 'إيقاف' : 'تشغيل'} aria-pressed={playing}>
-                            {playing ? (
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1" /><rect x="13" y="5" width="3.4" height="14" rx="1" /></svg>
-                            ) : (
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
-                            )}
-                        </button>
-                        <Scrubber pct={pct} onSeek={seekTo} className="mk-train-track" />
-                        <span className="mk-train-time">{fmtR(pos)} / {fmtR(dur)}</span>
-                        <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
-                        <RateMenu rate={rate} onRate={setRate} />
-                        <span className="mk-train-src">{bar === 'seq' ? 'النموذج وصوتي' : bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
-                        <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
-                    </div>
-                ) : (
+                {bar === 'sheikh' || bar === 'model' ? (
+                    barEl
+                ) : bar ? null : (
                     <button type="button" className="mk-train-show" onClick={() => openBar('sheikh')}>إظهار شريط التشغيل</button>
                 )}
-                {bar === 'seq' ? (
-                    <p className="mk-train-note" data-testid="both-durs">النموذج {fmtR(durs.ref)} · صوتي {fmtR(durs.mine)}</p>
-                ) : null}
             </div>
 
             <div className="mk-train-step">
@@ -970,6 +970,10 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                     <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play('mine')}>صوتي</button>
                 </div>
                 <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('seq')}>تشغيل الاثنين ورا بعض</button>
+                {bar === 'seq' || bar === 'mine' ? barEl : null}
+                {bar === 'seq' ? (
+                    <p className="mk-train-note" data-testid="both-durs">النموذج {fmtR(durs.ref)} · صوتي {fmtR(durs.mine)}</p>
+                ) : null}
                 {!mine ? <p className="mk-train-note">سجّل نطقك الأول في الخطوة ٢، وبعدها تقدر تشغّل الاتنين ورا بعض.</p> : null}
                 <p className="mk-train-note">المقارنة بتحصل مع نموذج الحرف (المقطع القصير) مش مع التسجيل الكامل. تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
             </div>
