@@ -19,6 +19,7 @@ type Letter = {
     note: string;
     img: string[];
     alt: string;
+    plateCaptions?: string[];
     episode: number;
 };
 
@@ -110,7 +111,7 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'حافة اللسان',
                 letters: [
                     { id: 'daad', glyph: 'ض', name: 'الضاد', verse: 'وَالضَّادُ مِنْ حَافَتِهِ إِذْ وَلِيَا الْأَضْرَاسَ مِنْ أَيْسَرَ أَوْ يُمْنَاهَا', part: 'وَالضَّادُ مِنْ حَافَتِهِ', note: 'حرف الضاد يخرج من حافة اللسان اليمنى أو اليسرى أو منهما معًا، مع ما يجاورها من الأضراس العليا. وكل هذه المنطقة تنقفل كلها، ولا يبقى مجال للصوت أن يمر؛ فلما ينقفل، الهواء الخارج من القصبة الهوائية يدفع اللسان، ويصير خلف اللسان هواء ضاغط بقوة ضاغطة، فيضغط الهواء اللسان قليلًا إلى الأمام، فيندفع رأس اللسان إلى منطقة التقاء اللحم بالأسنان من الداخل، فكمية الهواء المحجوزة خلف اللسان تستطيل وتربو وتزيد، ومن هنا جاءت صفة الاستطالة.', img: [lisanDaad], alt: 'لوحة الدرس: مخرج الضاد من حافة اللسان', episode: 8 },
-                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', episode: 9 },
+                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', plateCaptions: ['صورة مخرج اللام: من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى', 'صورة شكل اللسان عند النطق باللام المفخمة والمرققة'], episode: 9 },
                 ],
             },
                         {
@@ -118,7 +119,7 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'طرف اللسان: النون والراء',
                 letters: [
                     { id: 'nun', glyph: 'ن', name: 'النون', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ', note: 'النون تخرج من طرف اللسان مع ما يحاذيه من اللثة تحت مخرج اللام بقليل، ويصاحبها غنة من الخيشوم؛ والنون نصفان: نصف مكمل وهو الجزء الفموي أو اللساني، ونصف مكمل وهو الجزء الخيشومي يعني الغنة، ومجموع هذين الجزئين يشكل حرف النون.', img: [lisanNun], alt: 'لوحة الدرس: مخرج النون من طرف اللسان', episode: 9 },
-                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', episode: 9 },
+                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['صورة مخرج الراء: من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون', 'صورة الفجوة التي يمر منها جزء الصوت عند نطق الراء'], episode: 9 },
                 ],
             },
             {
@@ -701,6 +702,54 @@ function buildLetterSifat(): Record<string, string[]> {
 }
 const LETTER_SIFAT: Record<string, string[]> = buildLetterSifat();
 
+// ترتيب الحروف للتنقل: نفس ترتيب الموقع (المخارج الخمسة، ثم أجزاؤها، ثم الحروف)،
+// وللحروف اللي ليها صفحة جاهزة بس، عشان «التالي» ما يوديش على حرف لسه «قريبًا».
+const LETTER_ORDER: string[] = (() => {
+    const out: string[] = [];
+    groups.forEach((g) => {
+        if (MAKHRAJ_GROUPS.indexOf(g.id) === -1) return;
+        g.subs.forEach((sub) => {
+            sub.letters.forEach((l) => {
+                if (LETTER_SIFAT[l.id] && out.indexOf(l.id) === -1) out.push(l.id);
+            });
+        });
+    });
+    return out;
+})();
+
+function LetterNav({ letterId }: { letterId: string }) {
+    const i = LETTER_ORDER.indexOf(letterId);
+    if (i === -1) return null;
+    const prev = i > 0 ? findItem(LETTER_ORDER[i - 1]) : null;
+    const next = i < LETTER_ORDER.length - 1 ? findItem(LETTER_ORDER[i + 1]) : null;
+    return (
+        <nav className="mk-lpage-nav" aria-label="التنقل بين الحروف">
+            {prev ? (
+                <a className="mk-lpage-nav-btn" href={'#letter-' + prev.letter.id} rel="prev">
+                    <svg className="mk-lpage-nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                        <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="mk-lpage-nav-txt">
+                        <span className="mk-lpage-nav-k">الحرف السابق</span>
+                        <span className="mk-lpage-nav-n">{prev.letter.name}</span>
+                    </span>
+                </a>
+            ) : <span className="mk-lpage-nav-btn is-off" aria-hidden="true" />}
+            {next ? (
+                <a className="mk-lpage-nav-btn" href={'#letter-' + next.letter.id} rel="next">
+                    <span className="mk-lpage-nav-txt is-end">
+                        <span className="mk-lpage-nav-k">الحرف التالي</span>
+                        <span className="mk-lpage-nav-n">{next.letter.name}</span>
+                    </span>
+                    <svg className="mk-lpage-nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </a>
+            ) : <span className="mk-lpage-nav-btn is-off" aria-hidden="true" />}
+        </nav>
+    );
+}
+
 function findItem(id: string): { letter: Letter; group: MakhrajGroup; sub: SubGroup } | null {
     for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g, sub: sub };
     return null;
@@ -796,6 +845,7 @@ function LetterPage({ letterId }: { letterId: string }) {
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
+            <LetterNav letterId={letterId} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
                 <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} />
@@ -813,6 +863,7 @@ function LetterPage({ letterId }: { letterId: string }) {
                     ))}
                 </ul>
             </div>
+            <LetterNav letterId={letterId} />
         </div>
     );
 }
@@ -878,7 +929,15 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
-            {letter.img.map((src, i) => <Plate key={i} src={src} alt={letter.alt} caption={plate || letter.name} eager={!!(letter as any).eager} />)}
+            {letter.img.map((src, i) => (
+                <Plate
+                    key={i}
+                    src={src}
+                    alt={letter.alt}
+                    caption={(letter.plateCaptions && letter.plateCaptions[i]) || plate || letter.name}
+                    eager={!!(letter as any).eager && i === 0}
+                />
+            ))}
             {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
