@@ -12,12 +12,12 @@ export function FileCard({ children, lang, dir }: { children: React.ReactNode; l
     );
 }
 
-export function Header({ title, subtitle, meta }: { title?: React.ReactNode; subtitle?: React.ReactNode; meta?: React.ReactNode }) {
+export function Header({ title, intro, fact }: { title?: React.ReactNode; intro?: React.ReactNode; fact?: React.ReactNode }) {
     return (
         <header className="pg-header">
             {title ? <h1 className="pg-title">{title}</h1> : null}
-            {subtitle ? <p className="pg-sub">{subtitle}</p> : null}
-            {meta ? <div className="pg-meta">{meta}</div> : null}
+            {intro ? <p className="pg-sub">{intro}</p> : null}
+            {fact ? <div className="pg-meta">{fact}</div> : null}
         </header>
     );
 }

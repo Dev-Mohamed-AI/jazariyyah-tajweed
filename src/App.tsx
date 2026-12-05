@@ -1,21 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
 import { clips } from './audio';
-import { fullAudio, useFullAudio } from './full';
 
+// كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُطلب عند الضغط فقط.
 function useClipUrl(id: string) {
-    const [url, setUrl] = useState<string>('');
-    useEffect(() => {
-        if (useFullAudio && fullAudio[id]) { setUrl(fullAudio[id]); return; }
-        const raw = clips[id];
-        if (!raw) return;
-        const b64 = raw.split(',')[1];
-        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-        const objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-        setUrl(objectUrl);
-        return () => URL.revokeObjectURL(objectUrl);
-    }, [id]);
-    return url;
+    return clips[id] || '';
 }
 
 import jawfAlif from './photos/jawf-alif.jpg';
@@ -527,27 +516,36 @@ function fmtTime(s: number) {
     return `${m}:${r < 10 ? '0' : ''}${r}`;
 }
 
+// مشغل واحد فقط في الصفحة: عند تشغيل مقطع يُوقف كل مشغل آخر،
+// وترجع أزراره إلى «استمع» من خلال حدث الإيقاف الخاص بها.
+function stopOthers(el: HTMLAudioElement) {
+    const all = document.querySelectorAll('audio');
+    all.forEach((other) => {
+        if (other !== el && !other.paused) other.pause();
+    });
+}
+
 function ClipAudio({ id, label }: { id: string; label: string }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
     const [pos, setPos] = useState(0);
     const [dur, setDur] = useState(0);
-    const remote = useFullAudio && !!fullAudio[id];
-    const [armed, setArmed] = useState(!remote);
+    const [armed, setArmed] = useState(false);
     const [loading, setLoading] = useState(false);
     useEffect(() => {
         const a = audioRef.current;
-        if (!armed || !a || !remote) return;
+        if (!armed || !a) return;
+        stopOthers(a);
         a.load();
         a.play().catch(() => setLoading(false));
-    }, [armed, remote]);
+    }, [armed]);
     if (!url) return null;
     const toggle = () => {
         const a = audioRef.current;
         if (!a) return;
-        if (remote && !armed) { setLoading(true); setArmed(true); return; }
-        if (a.paused) { a.play().catch(() => {}); } else { a.pause(); }
+        if (!armed) { setLoading(true); setArmed(true); return; }
+        if (a.paused) { stopOthers(a); a.play().catch(() => {}); } else { a.pause(); }
     };
     const seek = (e: React.MouseEvent<HTMLDivElement>) => {
         const a = audioRef.current;
@@ -562,10 +560,10 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         <div className="mk-player" dir="ltr">
             <audio
                 ref={audioRef}
-                preload={remote ? 'none' : 'metadata'}
-                src={remote ? (armed ? url : undefined) : url}
+                preload="none"
+                src={armed ? url : undefined}
                 aria-label={label}
-                onPlay={() => { setPlaying(true); setLoading(false); }}
+                onPlay={() => { const a = audioRef.current; if (a) stopOthers(a); setPlaying(true); setLoading(false); }}
                 onPause={() => setPlaying(false)}
                 onCanPlay={() => setLoading(false)}
                 onEnded={() => { setPlaying(false); setPos(0); }}
@@ -602,15 +600,16 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
         if (show) return;
         const el = ref.current;
         if (!el) return;
-        let io: any = null;
-        const timer = setTimeout(() => setShow(true), 1200);
-        if (typeof IntersectionObserver !== 'undefined') {
-            io = new IntersectionObserver((entries) => {
-                entries.forEach((e) => { if (e.isIntersecting) { setShow(true); io.disconnect(); } });
-            }, { rootMargin: '600px 0px' });
-            io.observe(el);
+        // مؤقت احتياطي فقط للمتصفحات التي لا تدعم IntersectionObserver.
+        if (typeof IntersectionObserver === 'undefined') {
+            const timer = setTimeout(() => setShow(true), 1200);
+            return () => clearTimeout(timer);
         }
-        return () => { clearTimeout(timer); if (io) io.disconnect(); };
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { setShow(true); io.disconnect(); } });
+        }, { rootMargin: '600px 0px' });
+        io.observe(el);
+        return () => io.disconnect();
     }, [show]);
     return (
         <figure className="mk-plate" ref={ref as any}>
