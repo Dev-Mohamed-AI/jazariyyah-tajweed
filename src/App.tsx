@@ -666,6 +666,16 @@ function groupLetterCount(g: MakhrajGroup) {
     return g.subs.reduce((m, s) => m + s.letters.length, 0);
 }
 
+// عدّ عربي سليم: 1 و2 و3-10 وأكثر من 10.
+function arCount(n: number, one: string, two: string, few: string, many: string) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + ' ' + few;
+    return n + ' ' + many;
+}
+function lettersLabel(n: number) { return arCount(n, 'حرف واحد', 'حرفان', 'حروف', 'حرفًا'); }
+function partsLabel(n: number) { return arCount(n, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءًا'); }
+
 // مركز التدريب: المخارج الخمسة، ثم أجزاء كل مخرج، ثم الحروف. كل البيانات من الفهرس نفسه.
 function TrainingHome() {
     return (
@@ -680,7 +690,7 @@ function TrainingHome() {
                     <li key={g.id}>
                         <a className="mk-tc-card" href={'#train-' + g.id}>
                             <span className="mk-tc-card-title">{g.title}</span>
-                            <span className="mk-tc-card-meta">{groupLetterCount(g)} حرفًا · {g.subs.length > 1 ? g.subs.length + ' أجزاء' : 'جزء واحد'}</span>
+                            <span className="mk-tc-card-meta">{lettersLabel(groupLetterCount(g))} · {partsLabel(g.subs.length)}</span>
                         </a>
                     </li>
                 ))}
