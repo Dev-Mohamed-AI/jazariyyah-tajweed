@@ -829,7 +829,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                         if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + 'g-' + g.id);
                                     }}
                                 >
-                                    <span className="mk-index-num">{num}</span>
+                                    {num ? <span className="mk-index-num">{num}</span> : null}
                                     <span className="mk-index-chapter-name">{g.title}</span>
                                     <span className={`mk-index-caret${isOpen ? ' is-open' : ''}`} aria-hidden="true">
                                         <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
@@ -925,6 +925,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                 aria-controls="mk-makharij"
                                 onClick={() => setMakharijOpen((v) => !v)}
                             >
+                                <span className="mk-index-num">1</span>
                                 <span className="mk-index-chapter-name">مخارج الحروف</span>
                                 <span className={`mk-index-caret${makharijOpen ? ' is-open' : ''}`} aria-hidden="true">
                                     <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
@@ -934,12 +935,12 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                             </button>
                             <div id="mk-makharij" hidden={!makharijOpen}>
                                 <ol className="mk-index-list mk-index-list-inner">
-                                    {makharijGroups.map((g, i) => renderChapter(g, i + 1, true))}
+                                    {makharijGroups.map((g) => renderChapter(g, 0, true))}
                                 </ol>
                             </div>
                         </li>
                     ) : null}
-                    {otherGroups.map((g, i) => renderChapter(g, makharijGroups.length + i + 1, false))}
+                    {otherGroups.map((g, i) => renderChapter(g, i + 2, false))}
                 </ol>
             </div>
         </nav>
