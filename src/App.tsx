@@ -500,6 +500,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         const cancel = () => {
             if (seqTimer.current !== null) { clearTimeout(seqTimer.current); seqTimer.current = null; }
             inSequence.current = false;
+            setSeqMsg('');
         };
         const onVis = () => { if (document.hidden) cancel(); };
         document.addEventListener('visibilitychange', onVis);
@@ -524,6 +525,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
 
     const cancelSeq = () => {
         if (seqTimer.current !== null) { clearTimeout(seqTimer.current); seqTimer.current = null; }
+        setSeqMsg('');
     };
     // نهاية النموذج: استنى نص ثانية وبعدين شغّل تسجيل المستخدم.
     const runSequence = () => {
