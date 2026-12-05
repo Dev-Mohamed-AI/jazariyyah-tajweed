@@ -529,9 +529,14 @@ function TrainCard({ title, original }: { title: string; original: string }) {
     const recRef = useRef<MediaRecorder | null>(null);
     const inSequence = useRef(false); // هل شغالين «الاثنين بالتتابع»؟
     const alive = useRef(true);
+    const barRef = useRef<'sheikh' | 'mine' | null>(null);
     const [mine, setMine] = useState('');           // رابط تسجيلك المؤقت
     const [recording, setRecording] = useState(false);
     const [error, setError] = useState('');
+    const [bar, setBar] = useState<'sheikh' | 'mine' | null>(null); // شريط التشغيل الظاهر
+    const [pos, setPos] = useState(0);
+    const [dur, setDur] = useState(0);
+    const [playing, setPlaying] = useState(false);
 
     // لما تخرج من الصفحة: اقفل الميكروفون.
     useEffect(() => {
@@ -544,15 +549,44 @@ function TrainCard({ title, original }: { title: string; original: string }) {
     // امسح التسجيل القديم من الذاكرة لما يتغير.
     useEffect(() => () => { if (mine) URL.revokeObjectURL(mine); }, [mine]);
 
+    const openBar = (v: 'sheikh' | 'mine' | null) => {
+        barRef.current = v;
+        setBar(v);
+        setPos(0);
+        if (!v) { setPlaying(false); setDur(0); }
+    };
+    const elFor = (v: 'sheikh' | 'mine') => (v === 'mine' ? mineRef.current : sheikhRef.current);
     const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
 
-    const play = (el: HTMLAudioElement | null, sequence = false) => {
+    const play = (which: 'sheikh' | 'mine', sequence = false) => {
+        const el = elFor(which);
         if (!el) return;
         pauseAll();
         inSequence.current = sequence;
+        openBar(which);
         el.currentTime = 0;
         el.play().catch(() => setError('تعذر تشغيل الصوت، جرّب تاني.'));
     };
+
+    const toggleBar = () => {
+        const el = barRef.current ? elFor(barRef.current) : null;
+        if (!el) return;
+        if (el.paused) { pauseAll(); el.play().catch(() => {}); } else el.pause();
+    };
+    const closeBar = () => {
+        const el = barRef.current ? elFor(barRef.current) : null;
+        if (el) el.pause();
+        openBar(null);
+    };
+    const seek = (e: React.MouseEvent<HTMLDivElement>) => {
+        const el = barRef.current ? elFor(barRef.current) : null;
+        if (!el || !dur) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        el.currentTime = p * dur;
+        setPos(el.currentTime);
+    };
+    const pct = dur ? Math.min(100, (pos / dur) * 100) : 0;
 
     const start = async () => {
         setError('');
@@ -583,13 +617,41 @@ function TrainCard({ title, original }: { title: string; original: string }) {
     };
     const stop = () => { if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop(); };
 
+    const onPlay = (which: 'sheikh' | 'mine') => { if (barRef.current === which) setPlaying(true); };
+    const onPause = (which: 'sheikh' | 'mine') => { if (barRef.current === which) setPlaying(false); };
+    const onTime = (which: 'sheikh' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
+        if (barRef.current === which) setPos(e.currentTarget.currentTime);
+    };
+    const onMeta = (which: 'sheikh' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
+        if (barRef.current === which) setDur(e.currentTarget.duration || 0);
+    };
+
     return (
         <section className="mk-train">
             <h3 className="mk-train-title">تدريب {title}</h3>
 
             <div className="mk-train-step">
                 <h4>١. استمع إلى النموذج</h4>
-                <button type="button" className="mk-train-btn" onClick={() => play(sheikhRef.current)}>استماع للشيخ</button>
+                <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>
+                {bar ? (
+                    <div className="mk-train-bar" dir="ltr">
+                        <button type="button" className="mk-train-pbtn" onClick={toggleBar} aria-label={playing ? 'إيقاف' : 'تشغيل'} aria-pressed={playing}>
+                            {playing ? (
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1" /><rect x="13" y="5" width="3.4" height="14" rx="1" /></svg>
+                            ) : (
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+                            )}
+                        </button>
+                        <div className="mk-train-track" onClick={seek} role="presentation">
+                            <div className="mk-train-fill" style={{ width: pct + '%' }} />
+                        </div>
+                        <span className="mk-train-time">{fmtTime(pos)} / {fmtTime(dur)}</span>
+                        <span className="mk-train-src">{bar === 'mine' ? 'صوتي' : 'الشيخ'}</span>
+                        <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
+                    </div>
+                ) : (
+                    <button type="button" className="mk-train-show" onClick={() => openBar('sheikh')}>إظهار شريط التشغيل</button>
+                )}
             </div>
 
             <div className="mk-train-step">
@@ -603,16 +665,24 @@ function TrainCard({ title, original }: { title: string; original: string }) {
             <div className="mk-train-step">
                 <h4>٣. قارن بين التسجيلين</h4>
                 <div className="mk-train-row">
-                    <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play(sheikhRef.current)}>صوت الشيخ</button>
-                    <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play(mineRef.current)}>صوتي</button>
+                    <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play('sheikh')}>صوت الشيخ</button>
+                    <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play('mine')}>صوتي</button>
                 </div>
-                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play(sheikhRef.current, true)}>تشغيل الاثنين بالتتابع</button>
+                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('sheikh', true)}>تشغيل الاثنين بالتتابع</button>
                 <p className="mk-train-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
             </div>
 
             <audio ref={sheikhRef} src={original || undefined} preload="none"
-                   onEnded={() => { if (inSequence.current) play(mineRef.current); }} />
-            <audio ref={mineRef} src={mine || undefined} />
+                   onPlay={() => onPlay('sheikh')} onPause={() => onPause('sheikh')}
+                   onTimeUpdate={onTime('sheikh')} onLoadedMetadata={onMeta('sheikh')}
+                   onEnded={() => {
+                       if (inSequence.current) play('mine');
+                       else onPause('sheikh');
+                   }} />
+            <audio ref={mineRef} src={mine || undefined}
+                   onPlay={() => onPlay('mine')} onPause={() => onPause('mine')}
+                   onTimeUpdate={onTime('mine')} onLoadedMetadata={onMeta('mine')}
+                   onEnded={() => onPause('mine')} />
         </section>
     );
 }
@@ -1043,10 +1113,14 @@ function LetterBlock({ letter, plate, hideRec }: { letter: Letter; plate?: strin
                 />
             ))}
             {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
-            {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
-            <div dir="ltr" className="mk-audio">
-                <ClipAudio id={letter.id} label={`نطق ${letter.name}`} hideRec={hideRec} />
-            </div>
+            {hideRec ? null : (
+                <>
+                    {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
+                    <div dir="ltr" className="mk-audio">
+                        <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
+                    </div>
+                </>
+            )}
             {hasHusary ? (
                 <>
                     <div className="mk-track-label">تدريب بصوت الشيخ الحصري رحمه الله</div>
