@@ -542,7 +542,6 @@ function LetterBlock({ letter }: { letter: Letter }) {
                 <div className="mk-titles">
                     <div className="mk-name">{letter.name}</div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
-                    <div className="mk-makhraj">{letter.note}</div>
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
@@ -637,10 +636,10 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const otherGroups = groups.filter((g) => !MAKHARIJ_IDS.includes(g.id));
     // العنوان الأول: مطابقة على اسم البند فقط
     const titleHits = query ? allLetters.filter(({ l }) => normText(l.name).includes(query)) : [];
-    // الشرح بيتبحث فيه بس لما العنوان ميجيبش حاجة، وبفاصل واضح
+    // بيت المتن بيتبحث فيه بس لما العنوان ميجيبش حاجة، وبفاصل واضح
     const bodyHits = query && !titleHits.length
         ? allLetters
-              .filter(({ l }) => !normText(l.name).includes(query) && (normText(l.note || '').includes(query) || normText(l.verse || '').includes(query)))
+              .filter(({ l }) => !normText(l.name).includes(query) && normText(l.verse || '').includes(query))
               .slice(0, 20)
         : [];
     const renderChapter = (g: MakhrajGroup, num: number, nested: boolean) => {
@@ -730,7 +729,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                         ) : null}
                         {bodyHits.length ? (
                             <>
-                                {titleHits.length ? null : <div className="mk-index-sep">مفيش بند بالعنوان، بس لقيت في الشرح</div>}
+                                {titleHits.length ? null : <div className="mk-index-sep">مفيش بند بالعنوان، بس لقيت في بيت المتن</div>}
                                 <ul className="mk-index-results mk-index-results-note">
                                     {bodyHits.map(({ g, l }) => (
                                         <li key={l.id}>
