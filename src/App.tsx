@@ -469,7 +469,8 @@ function useGlobalRate(): [number, (r: number) => void] {
 }
 
 const fmtR = (x: number) => fmtTime(Math.round(x));
-type BarKind = 'sheikh' | 'model' | 'mine' | 'both';
+type BarKind = 'sheikh' | 'model' | 'mine' | 'seq';
+const SEQ_GAP = 0.5; // وقفة بين النموذج وتسجيلك بالثواني
 
 // حفظ تسجيل الطالب على جهازه فقط (IndexedDB)، بمفتاح باسم الحرف.
 function recDb(): Promise<IDBDatabase> {
@@ -509,6 +510,8 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const blobRef = useRef<Blob | null>(null);
     const mineDur = useRef(0);        // مدة التسجيل الفعلية بالثواني (من ساعة التسجيل)
     const recStart = useRef(0);
+    const seqPhase = useRef<'ref' | 'gap' | 'mine' | null>(null);
+    const seqTimer = useRef<number | null>(null);
     const [mine, setMine] = useState('');           // رابط تسجيلك المؤقت
     const [saved, setSaved] = useState(false);
     const [recording, setRecording] = useState(false);
@@ -544,6 +547,18 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         }).catch(() => {});
         return () => { gone = true; };
     }, [title]);
+    // التشغيل المؤجل بيتلغي لو الصفحة اتخفت أو المستخدم خرج منها.
+    useEffect(() => {
+        const cancel = () => { cancelSeq(); };
+        const onVis = () => { if (document.hidden) cancel(); };
+        document.addEventListener('visibilitychange', onVis);
+        window.addEventListener('pagehide', cancel);
+        return () => {
+            document.removeEventListener('visibilitychange', onVis);
+            window.removeEventListener('pagehide', cancel);
+            cancel();
+        };
+    }, []);
     // عدّاد التسجيل.
     useEffect(() => {
         if (!recording) return;
@@ -555,7 +570,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
 
     const elsFor = (v: BarKind): HTMLAudioElement[] => {
         const refEl = refKind === 'model' ? modelRef.current : sheikhRef.current;
-        const list = v === 'both' ? [refEl, mineRef.current] : [v === 'mine' ? mineRef.current : v === 'model' ? modelRef.current : sheikhRef.current];
+        const list = v === 'seq' ? [refEl, mineRef.current] : [v === 'mine' ? mineRef.current : v === 'model' ? modelRef.current : sheikhRef.current];
         return list.filter((x): x is HTMLAudioElement => !!x);
     };
     // مدة صوت: من العنصر لو معروفة، وإلا من مدة التسجيل الفعلية (ملفات webm مالهاش مدة في الرأس).
@@ -570,16 +585,25 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         const dr = durOf(refEl, false);
         const dm = durOf(mineRef.current, true);
         setDurs({ ref: dr, mine: dm });
-        setDur(v === 'both' ? Math.max(dr, dm) : v === 'mine' ? dm : durOf(elsFor(v)[0] || null, false));
+        setDur(v === 'seq' ? dr + SEQ_GAP + dm : v === 'mine' ? dm : durOf(elsFor(v)[0] || null, false));
     };
     const syncPlaying = () => {
         const v = barRef.current;
         if (!v) return;
-        setPlaying(elsFor(v).some((e) => !e.paused && !e.ended));
+        setPlaying(elsFor(v).some((e) => !e.paused && !e.ended) || seqTimer.current !== null);
     };
     const syncPos = () => {
         const v = barRef.current;
         if (!v) return;
+        if (v === 'seq') {
+            const refEl = refKind === 'model' ? modelRef.current : sheikhRef.current;
+            const dr = durOf(refEl, false);
+            const ph = seqPhase.current;
+            if (ph === 'ref') setPos(refEl ? refEl.currentTime : 0);
+            else if (ph === 'gap') setPos(dr);
+            else if (ph === 'mine') setPos(dr + SEQ_GAP + (mineRef.current ? mineRef.current.currentTime : 0));
+            return;
+        }
         setPos(Math.max(0, ...elsFor(v).map((e) => e.currentTime)));
     };
     const openBar = (v: BarKind | null) => {
@@ -590,9 +614,40 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     };
     const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
 
+    const cancelSeq = () => {
+        if (seqTimer.current !== null) { window.clearTimeout(seqTimer.current); seqTimer.current = null; }
+        seqPhase.current = null;
+    };
+    const startMine = () => {
+        const m = mineRef.current;
+        if (!m || !m.getAttribute('src')) { seqPhase.current = null; setError('التسجيل مش موجود. سجّل تاني.'); syncPlaying(); return; }
+        seqPhase.current = 'mine';
+        m.currentTime = 0;
+        m.play().catch(() => setError('تعذر تشغيل الصوت، جرّب تاني.'));
+    };
+    // نهاية النموذج: استنى نص ثانية وبعدين شغّل التسجيل.
+    const afterRef = () => {
+        seqPhase.current = 'gap';
+        syncPos();
+        seqTimer.current = window.setTimeout(() => {
+            seqTimer.current = null;
+            if (!alive.current || seqPhase.current !== 'gap') return;
+            startMine();
+        }, SEQ_GAP * 1000);
+        syncPlaying();
+    };
     const play = (which: BarKind) => {
+        cancelSeq();
         pauseAll();
         openBar(which);
+        if (which === 'seq') {
+            const refEl = refKind === 'model' ? modelRef.current : sheikhRef.current;
+            if (!refEl) return;
+            seqPhase.current = 'ref';
+            refEl.currentTime = 0;
+            refEl.play().catch(() => setError('تعذر تشغيل الصوت، جرّب تاني.'));
+            return;
+        }
         const els = elsFor(which);
         if (!els.length) return;
         els.forEach((el) => { el.currentTime = 0; });
@@ -603,6 +658,23 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         const v = barRef.current;
         if (!v) return;
         const els = elsFor(v);
+        if (v === 'seq') {
+            const running = els.some((e) => !e.paused && !e.ended) || seqTimer.current !== null;
+            if (running) {
+                const ph = seqPhase.current;
+                cancelSeq(); els.forEach((e) => e.pause());
+                seqPhase.current = ph === 'ref' ? 'ref' : 'mine'; // نكمل من نفس المكان
+                setPlaying(false);
+                return;
+            }
+            const refEl = els[0];
+            const ph = seqPhase.current;
+            pauseAll();
+            if (ph === 'mine' && mineRef.current && !mineRef.current.ended) { mineRef.current.play().catch(() => {}); return; }
+            if (ph === 'ref' && refEl && !refEl.ended && refEl.currentTime > 0) { refEl.play().catch(() => {}); return; }
+            play('seq');
+            return;
+        }
         if (els.some((e) => !e.paused && !e.ended)) { els.forEach((e) => e.pause()); return; }
         pauseAll();
         const atEnd = els.every((e) => e.ended || (e.duration && e.currentTime >= e.duration - 0.05));
@@ -610,6 +682,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         Promise.all(els.map((e) => e.play())).catch(() => {});
     };
     const closeBar = () => {
+        cancelSeq();
         const v = barRef.current;
         if (v) elsFor(v).forEach((e) => e.pause());
         openBar(null);
@@ -619,6 +692,17 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         if (!v || !dur) return;
         const r = e.currentTarget.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if (v === 'seq') {
+            const refEl = refKind === 'model' ? modelRef.current : sheikhRef.current;
+            const dr = durOf(refEl, false);
+            const t = p * dur;
+            const wasPlaying = playing;
+            cancelSeq(); pauseAll();
+            if (t < dr && refEl) { seqPhase.current = 'ref'; refEl.currentTime = t; if (wasPlaying) refEl.play().catch(() => {}); }
+            else if (mineRef.current) { seqPhase.current = 'mine'; mineRef.current.currentTime = Math.max(0, t - dr - SEQ_GAP); if (wasPlaying) mineRef.current.play().catch(() => {}); }
+            setPos(t);
+            return;
+        }
         elsFor(v).forEach((el) => {
             const d = isFinite(el.duration) && el.duration > 0 ? el.duration : dur;
             el.currentTime = Math.min(p * dur, d);
@@ -669,7 +753,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         recPut('take-' + title, { blob: b, dur: mineDur.current }).then(() => setSaved(true)).catch(() => setError('تعذر الحفظ على الجهاز.'));
     };
     const remove = () => {
-        if (bar === 'mine' || bar === 'both') closeBar();
+        if (bar === 'mine' || bar === 'seq') closeBar();
         blobRef.current = null;
         mineDur.current = 0;
         setMine('');
@@ -679,9 +763,16 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     };
 
     const onAudio = () => { syncPlaying(); syncPos(); refreshDur(); };
+    const onEnd = (which: 'ref' | 'mine') => () => {
+        if (barRef.current === 'seq' && seqPhase.current === which) {
+            if (which === 'ref') { afterRef(); refreshDur(); return; }
+            seqPhase.current = null;
+        }
+        onAudio();
+    };
 
     return (
-        <section className="mk-train">
+        <section className="mk-train" onClickCapture={(e) => { if (!(e.target as HTMLElement).closest('.mk-train-bar')) { cancelSeq(); syncPlaying(); } }}>
             <h3 className="mk-train-title">تدريب {title}</h3>
 
             <div className="mk-train-step">
@@ -703,13 +794,13 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                             <div className="mk-train-fill" style={{ width: pct + '%' }} />
                         </div>
                         <span className="mk-train-time">{fmtR(pos)} / {fmtR(dur)}</span>
-                        <span className="mk-train-src">{bar === 'both' ? 'النموذج وصوتي' : bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
+                        <span className="mk-train-src">{bar === 'seq' ? 'النموذج وصوتي' : bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
                         <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
                     </div>
                 ) : (
                     <button type="button" className="mk-train-show" onClick={() => openBar('sheikh')}>إظهار شريط التشغيل</button>
                 )}
-                {bar === 'both' ? (
+                {bar === 'seq' ? (
                     <p className="mk-train-note" data-testid="both-durs">النموذج {fmtR(durs.ref)} · صوتي {fmtR(durs.mine)}</p>
                 ) : null}
             </div>
@@ -734,8 +825,8 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                     <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play(refKind)}>نموذج الحرف</button>
                     <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play('mine')}>صوتي</button>
                 </div>
-                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('both')}>تشغيل الاثنين معًا</button>
-                {!mine ? <p className="mk-train-note">سجّل نطقك الأول في الخطوة ٢، وبعدها تقدر تشغّل الاتنين مع بعض.</p> : null}
+                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('seq')}>تشغيل الاثنين ورا بعض</button>
+                {!mine ? <p className="mk-train-note">سجّل نطقك الأول في الخطوة ٢، وبعدها تقدر تشغّل الاتنين ورا بعض.</p> : null}
                 <p className="mk-train-note">المقارنة بتحصل مع نموذج الحرف (المقطع القصير) مش مع التسجيل الكامل. تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
             </div>
 
@@ -749,11 +840,11 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
             </div>
 
             <audio ref={sheikhRef} src={original || undefined} preload="none"
-                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={onAudio} />
+                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={refKind === 'sheikh' ? onEnd('ref') : onAudio} />
             <audio ref={modelRef} src={model || undefined} preload="none"
-                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={onAudio} />
+                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={refKind === 'model' ? onEnd('ref') : onAudio} />
             <audio ref={mineRef} src={mine || undefined}
-                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={onAudio} />
+                   onPlay={onAudio} onPause={onAudio} onTimeUpdate={onAudio} onLoadedMetadata={onAudio} onEnded={onEnd('mine')} />
         </section>
     );
 }
