@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
-import { clips } from './audio';
+import { clips, AUDIO_VER } from './audio';
 
 // كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُطلب عند الضغط فقط.
 function useClipUrl(id: string) {
-    return clips[id] || '';
+    const base = clips[id];
+    return base ? base + '?v=' + AUDIO_VER : '';
 }
 
 import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
@@ -445,7 +446,87 @@ function stopOthers(el: HTMLAudioElement) {
     });
 }
 
-function ClipAudio({ id, label }: { id: string; label: string }) {
+const RATES = [0.75, 1, 1.25, 1.5];
+let GLOBAL_RATE = 1;
+const rateSubs = new Set<(r: number) => void>();
+function useGlobalRate(): [number, (r: number) => void] {
+    const [r, setR] = useState(GLOBAL_RATE);
+    useEffect(() => {
+        rateSubs.add(setR);
+        return () => { rateSubs.delete(setR); };
+    }, []);
+    return [r, (v: number) => { GLOBAL_RATE = v; rateSubs.forEach((f) => f(v)); }];
+}
+
+function RecordControl({ label }: { label: string }) {
+    const [state, setState] = useState<'idle' | 'rec' | 'done' | 'denied'>('idle');
+    const [url, setUrl] = useState('');
+    const [secs, setSecs] = useState(0);
+    const recRef = useRef<MediaRecorder | null>(null);
+    const chunks = useRef<Blob[]>([]);
+    const timer = useRef<any>(null);
+    useEffect(() => () => { if (timer.current) clearInterval(timer.current); if (url) URL.revokeObjectURL(url); }, []);
+    const start = async () => {
+        if (!navigator.mediaDevices || typeof MediaRecorder === 'undefined') { setState('denied'); return; }
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mr = new MediaRecorder(stream);
+            chunks.current = [];
+            mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.current.push(e.data); };
+            mr.onstop = () => {
+                stream.getTracks().forEach((tr) => tr.stop());
+                const blob = new Blob(chunks.current, { type: chunks.current[0]?.type || 'audio/webm' });
+                setUrl((u) => { if (u) URL.revokeObjectURL(u); return URL.createObjectURL(blob); });
+                setState('done');
+            };
+            mr.start();
+            recRef.current = mr;
+            setSecs(0);
+            setState('rec');
+            timer.current = setInterval(() => setSecs((s) => s + 1), 1000);
+        } catch {
+            setState('denied');
+        }
+    };
+    const stop = () => {
+        if (timer.current) clearInterval(timer.current);
+        timer.current = null;
+        recRef.current?.stop();
+        recRef.current = null;
+    };
+    const reset = () => {
+        setUrl((u) => { if (u) URL.revokeObjectURL(u); return ''; });
+        setState('idle');
+        setSecs(0);
+    };
+    if (state === 'denied') {
+        return (
+            <>
+                <button type="button" className="mk-tool" onClick={start}>سجّل</button>
+                <span className="mk-rec-note">المتصفح رفض إذن الميكروفون</span>
+            </>
+        );
+    }
+    return (
+        <>
+            {state === 'rec' ? (
+                <button type="button" className="mk-tool is-rec" onClick={stop}>إيقاف {secs}</button>
+            ) : (
+                <button type="button" className={'mk-tool' + (url ? ' is-on' : '')} onClick={url ? reset : start}>
+                    {url ? 'امسح' : 'سجّل'}
+                </button>
+            )}
+            {url ? (
+                <div className="mk-rec-row" dir="ltr">
+                    <audio controls preload="metadata" src={url} aria-label={`تسجيلك في ${label}`} />
+                    <span className="mk-rec-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</span>
+                </div>
+            ) : null}
+        </>
+    );
+}
+
+function ClipAudio({ id, label, minimal }: { id: string; label: string; minimal?: boolean }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -467,6 +548,11 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         if (!armed) { setLoading(true); setArmed(true); return; }
         if (a.paused) { stopOthers(a); a.play().catch(() => {}); } else { a.pause(); }
     };
+    const [loop, setLoop] = useState(false);
+    const [rate, setRate] = useGlobalRate();
+    useEffect(() => { const a = audioRef.current; if (a) a.loop = loop; }, [loop, armed]);
+    useEffect(() => { const a = audioRef.current; if (a) a.playbackRate = rate; }, [rate, armed]);
+    const nextRate = () => setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]);
     const seek = (e: React.MouseEvent<HTMLDivElement>) => {
         const a = audioRef.current;
         if (!a || !dur) return;
@@ -508,6 +594,20 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
                 <div className="mk-fill" style={{ width: `${pct}%` }} />
             </div>
             <span className="mk-time">{fmtTime(pos)} / {fmtTime(dur)}</span>
+            <button
+                type="button"
+                className={'mk-tool' + (loop ? ' is-on' : '')}
+                aria-pressed={loop}
+                title="تكرار المقطع"
+                onClick={() => setLoop((v) => !v)}
+            >تكرار</button>
+            <button
+                type="button"
+                className={'mk-tool' + (rate !== 1 ? ' is-on' : '')}
+                title="سرعة التشغيل"
+                onClick={nextRate}
+            >{rate}x</button>
+            {minimal ? null : <RecordControl label={label} />}
         </div>
     );
 }
@@ -570,6 +670,13 @@ function LetterBlock({ letter }: { letter: Letter }) {
             window.setTimeout(() => { if (!settled) onExec(); }, 1200);
         } else onExec();
     };
+    const reportHref = (() => {
+        const url = window.location.origin + window.location.pathname + '#i-' + letter.id;
+        const title = `خطأ في: ${letter.name}`;
+        const body = `البند: ${letter.name}\nالرابط: ${url}\n\nوصف الخطأ:\n`;
+        return 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    })();
+    const hasHusary = !!clips['husary-' + letter.id];
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
     return (
@@ -579,6 +686,13 @@ function LetterBlock({ letter }: { letter: Letter }) {
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
                         <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
+                        <a
+                            className="mk-copy mk-report"
+                            href={reportHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="افتح صفحة بلاغ جديدة على جيتهاب"
+                        >بلّغ عن خطأ</a>
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <div className="mk-makhraj">{letter.note}</div>
@@ -586,9 +700,18 @@ function LetterBlock({ letter }: { letter: Letter }) {
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
             {letter.img.map((src, i) => <Plate key={i} src={src} alt={letter.alt} caption={letter.name} eager={!!(letter as any).eager} />)}
+            {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
             </div>
+            {hasHusary ? (
+                <>
+                    <div className="mk-track-label">تدريب بصوت الشيخ الحصري رحمه الله</div>
+                    <div dir="ltr" className="mk-audio">
+                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} minimal />
+                    </div>
+                </>
+            ) : null}
         </div>
     );
 }
@@ -706,7 +829,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                         if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + 'g-' + g.id);
                                     }}
                                 >
-                                    <span className="mk-index-num">{num}</span>
+                                    {num ? <span className="mk-index-num">{num}</span> : null}
                                     <span className="mk-index-chapter-name">{g.title}</span>
                                     <span className={`mk-index-caret${isOpen ? ' is-open' : ''}`} aria-hidden="true">
                                         <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
@@ -802,6 +925,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                 aria-controls="mk-makharij"
                                 onClick={() => setMakharijOpen((v) => !v)}
                             >
+                                <span className="mk-index-num">1</span>
                                 <span className="mk-index-chapter-name">مخارج الحروف</span>
                                 <span className={`mk-index-caret${makharijOpen ? ' is-open' : ''}`} aria-hidden="true">
                                     <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
@@ -811,12 +935,12 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                             </button>
                             <div id="mk-makharij" hidden={!makharijOpen}>
                                 <ol className="mk-index-list mk-index-list-inner">
-                                    {makharijGroups.map((g, i) => renderChapter(g, i + 1, true))}
+                                    {makharijGroups.map((g) => renderChapter(g, 0, true))}
                                 </ol>
                             </div>
                         </li>
                     ) : null}
-                    {otherGroups.map((g, i) => renderChapter(g, makharijGroups.length + i + 1, false))}
+                    {otherGroups.map((g, i) => renderChapter(g, i + 2, false))}
                 </ol>
             </div>
         </nav>
