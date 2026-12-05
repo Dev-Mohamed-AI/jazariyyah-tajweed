@@ -7,7 +7,7 @@ function useClipUrl(id: string) {
     return clips[id] || '';
 }
 
-import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, tnQadQamat, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
+import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
 
 type Letter = {
     id: string;
@@ -235,8 +235,8 @@ const groups: MakhrajGroup[] = [
                 id: 'khatm-haqq',
                 title: 'حق الحرف ومستحقه',
                 letters: [
-                    { id: 't3Haqq', glyph: 'حق', name: 'حق الحرف', verse: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', part: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا', note: 'أصل الحرف مخرجه الذي يخرج منه، وصفة الحرف هيئته وحاله عند خروجه من مخرجه، فلا يكفي أن نعرف المخرج بل لا بد من معرفة الصفة أيضًا.', img: [khatmHaqq], alt: 'الشيخ أيمن سويد يشرح حق الحرف وصفته', episode: 24 },
-                    { id: 't3Mustaq', glyph: 'مستحق', name: 'مستحق الصفة', verse: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', part: 'مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', note: 'مستحق الحرف ما يترتب على حقه: مستحق الاستعلاء أن يكون الحرف مفخَّمًا، ومستحق الرخاوة الطول النسبي لزمن الحرف الرخو الساكن، ومستحق الإطباق قوة التفخيم، وليس بالضرورة أن يكون لكل صفة مستحق.', img: [khatmMustaq], alt: 'الشيخ أيمن سويد يشرح مستحق الصفة', episode: 24 },
+                    { id: 't3Haqq', glyph: 'حق', name: 'حق الحرف', verse: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', part: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا', note: 'أصل الحرف مخرجه الذي يخرج منه، وصفة الحرف هيئته وحاله عند خروجه من مخرجه، فلا يكفي أن نعرف المخرج بل لا بد من معرفة الصفة أيضًا.', img: [], alt: 'الشيخ أيمن سويد يشرح حق الحرف وصفته', episode: 24 },
+                    { id: 't3Mustaq', glyph: 'مستحق', name: 'مستحق الصفة', verse: 'وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', part: 'مِنْ كُلِّ صِفَةٍ وَمُسْتَحَقَّهَا', note: 'مستحق الحرف ما يترتب على حقه: مستحق الاستعلاء أن يكون الحرف مفخَّمًا، ومستحق الرخاوة الطول النسبي لزمن الحرف الرخو الساكن، ومستحق الإطباق قوة التفخيم، وليس بالضرورة أن يكون لكل صفة مستحق.', img: [], alt: 'الشيخ أيمن سويد يشرح مستحق الصفة', episode: 24 },
                 ],
             },
             {
@@ -257,7 +257,7 @@ const groups: MakhrajGroup[] = [
                 id: 'zaman-mizan',
                 title: 'ميزان الحركات والمدود',
                 letters: [
-                    { id: 't5Mizan', glyph: 'ميزان', name: 'ميزان المدود والحركات', verse: 'زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ', part: 'بِأَصْوَاتِكُمْ', note: 'للمدود ميزان: زمن الحركة الواحدة معلوم عند أهل التجويد، ويُقاس عليه المد.', img: [asnMizan], alt: 'الشيخ أيمن سويد يشرح ميزان المدود', episode: 26 },,
+                    { id: 't5Mizan', glyph: 'ميزان', name: 'ميزان المدود والحركات', verse: 'زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ', part: 'بِأَصْوَاتِكُمْ', note: 'للمدود ميزان: زمن الحركة الواحدة معلوم عند أهل التجويد، ويُقاس عليه المد.', img: [], alt: 'الشيخ أيمن سويد يشرح ميزان المدود', episode: 26 },,
                 ],
             },
         ],
@@ -313,9 +313,8 @@ const groups: MakhrajGroup[] = [
                 id: 'tanbihat-qalqala',
                 title: 'القلقلة: صفة عرضية وأخطاء النطق',
                 letters: [
-                    { id: 't7Ard', glyph: 'عرضية', name: 'القلقلة صفة عرضية لا ذاتية', verse: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', part: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', note: 'القلقلة صفة لحروف قطب جد إن سكنت فقط، وليست صفة ذاتية كما ذكر ذلك بعض المعاصرين؛ لأن الصفة الذاتية لا تفارق الحرف في كل أحواله، كالتفشي في الشين فهي متفشية دائما. أما القاف في نحو «قا» و«قو» و«قي» فليست مقلقلة؛ إذ ليست القلقلة في قطب جد صفة ذاتية وإنما هي صفة عرضية تعرض لهذه الحروف الخمسة إن سكنت، كما نص على ذلك أئمتنا قبل الجزري.', img: [tnArd], alt: 'الشيخ أيمن سويد يبين أن القلقلة صفة عرضية', episode: 28 },
-                    { id: 't7Harka', glyph: 'حركة', name: 'القلقلة بشائبة حركة و«قد قامت الصلاة»', verse: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', part: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', note: 'الأصل أن تخرج هذه الخمسة بالتباعد بين طرفي عضو النطق دون شائبة حركة، لا فتحة ولا ضمة ولا كسرة. ومن يتكلف شيئا ليس في لهجته العامة قد يصيب وقد يخيب؛ فنجد بعض المناطق يأتون بالقلقلة مقرونة بشيء من الحركة، إما ضمة أو كسرة أو فتحة، فيقول أحدهم «لقد كان». ومن ذلك ما يزعج الشيخ من بعض المؤذنين هداهم الله فيقولون «قد قامت الصلاة» بالكسرة: من أين أتيت بهذه الكسرة يا أخي؟ اتق الله، «قد» هذه دال ساكنة، ما يجوز لك أن تكسرها لا في الأذان ولا في القرآن؛ علينا أن نقول «قد قامت الصلاة»، وأحسن من ذلك أن يقولها بترك القلقلة.', img: [tnHarka], alt: 'الشيخ أيمن سويد يشرح وقوع القلقلة في اللهجات مقرونة بحركة', episode: 28 },
-                    { id: 't7QadQamat', glyph: 'لحن', name: 'فتح الباء في «إبراهيم» وقصة المتسابق', verse: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', part: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', note: 'ومن ذلك أن يقول أحدهم «إبراهيم» فيفتح الباء، وهذا من عدم إتقان نطق القلقلة. وذكر الشيخ قصة متسابق في مسابقة دولية كان هو رئيس لجنة التحكيم فيها، أراد أن يقلقل الدال الساكنة في قوله تعالى ﴿فَادْعُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾، ولكن علمه أساتذته سامحهم الله أن القلقلة أقرب إلى الفتح مطلقا أو تتبع ما قبلها، فقال: «فَدَعُوا اللَّهَ»، فتحول اللفظ إلى معنى شنيع؛ فالطالب مسكين متبع ولا يعلم المعنى الذي تحول إليه اللفظ. فوقف الشيخ عنده وعلق، مع أنهم في المسابقات لا يصححون بل يقيمون القراءة ويرصدون الدرجات، لكن الأمر لا يسكت عليه لتعلقه بالله سبحانه وتعالى.', img: [tnQadQamat], alt: 'الشيخ أيمن سويد ينبه على كسر الدال في «قد قامت الصلاة»', episode: 28 },
+                    { id: 't7Ard', glyph: 'عرضية', name: 'القلقلة صفة عرضية لا ذاتية', verse: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', part: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', note: 'القلقلة صفة لحروف قطب جد إن سكنت فقط، وليست صفة ذاتية كما ذكر ذلك بعض المعاصرين؛ لأن الصفة الذاتية لا تفارق الحرف في كل أحواله، كالتفشي في الشين فهي متفشية دائما. أما القاف في نحو «قا» و«قو» و«قي» فليست مقلقلة؛ إذ ليست القلقلة في قطب جد صفة ذاتية وإنما هي صفة عرضية تعرض لهذه الحروف الخمسة إن سكنت، كما نص على ذلك أئمتنا قبل الجزري.', img: [], alt: 'الشيخ أيمن سويد يبين أن القلقلة صفة عرضية', episode: 28 },
+                    { id: 't7Harka', glyph: 'حركة', name: 'القلقلة بشائبة حركة و«قد قامت الصلاة»', verse: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', part: 'قَلْقَلَةٌ قُطْبُ جَدٍّ', note: 'الأصل أن تخرج هذه الخمسة بالتباعد بين طرفي عضو النطق دون شائبة حركة، لا فتحة ولا ضمة ولا كسرة. ومن يتكلف شيئا ليس في لهجته العامة قد يصيب وقد يخيب؛ فنجد بعض المناطق يأتون بالقلقلة مقرونة بشيء من الحركة، إما ضمة أو كسرة أو فتحة، فيقول أحدهم «لقد كان». ومن ذلك ما يزعج الشيخ من بعض المؤذنين هداهم الله فيقولون «قد قامت الصلاة» بالكسرة: من أين أتيت بهذه الكسرة يا أخي؟ اتق الله، «قد» هذه دال ساكنة، ما يجوز لك أن تكسرها لا في الأذان ولا في القرآن؛ علينا أن نقول «قد قامت الصلاة»، وأحسن من ذلك أن يقولها بترك القلقلة.', img: [], alt: 'الشيخ أيمن سويد يشرح وقوع القلقلة في اللهجات مقرونة بحركة', episode: 28 },
                 ],
             },
         ],
@@ -550,6 +549,8 @@ function normText(s: string) {
     return s
         .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
         .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+        .replace(/\u0624/g, '\u0648')
+        .replace(/\u0626/g, '\u064A')
         .replace(/\u0649/g, '\u064A')
         .replace(/\u0629/g, '\u0647')
         .replace(/\s+/g, ' ')
@@ -582,14 +583,17 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         setOpen(false);
     };
     const query = normText(q);
-    const results = query
-        ? groups
-              .reduce<{ g: MakhrajGroup; l: Letter }[]>((acc, g) => {
-                  g.subs.forEach((s) => s.letters.forEach((l) => acc.push({ g, l })));
-                  return acc;
-              }, [])
-              .filter(({ l }) => normText(l.name).includes(query) || normText(l.note || '').includes(query) || normText(l.verse || '').includes(query))
-              .slice(0, 40)
+    const allLetters = groups.reduce<{ g: MakhrajGroup; l: Letter }[]>((acc, g) => {
+        g.subs.forEach((s) => s.letters.forEach((l) => acc.push({ g, l })));
+        return acc;
+    }, []);
+    // العنوان الأول: مطابقة على اسم البند فقط
+    const titleHits = query ? allLetters.filter(({ l }) => normText(l.name).includes(query)) : [];
+    // الشرح بيتبحث فيه بس لما العنوان ميجيبش حاجة، وبفاصل واضح
+    const bodyHits = query && !titleHits.length
+        ? allLetters
+              .filter(({ l }) => !normText(l.name).includes(query) && (normText(l.note || '').includes(query) || normText(l.verse || '').includes(query)))
+              .slice(0, 20)
         : [];
     return (
         <nav className={`mk-index${open ? ' is-open' : ''}`} aria-label="فهرس الأبواب">
@@ -612,20 +616,36 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                     aria-label="بحث في الصفحة"
                 />
                 {query ? (
-                    <ul className="mk-index-results">
-                        {results.length ? (
-                            results.map(({ g, l }) => (
-                                <li key={l.id}>
-                                    <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>
-                                        <span className="mk-index-hit">{l.name}</span>
-                                        <span className="mk-index-chap">{g.title}</span>
-                                    </a>
-                                </li>
-                            ))
-                        ) : (
-                            <li className="mk-index-empty">لا نتائج</li>
-                        )}
-                    </ul>
+                    <div className="mk-index-found">
+                        {titleHits.length ? (
+                            <ul className="mk-index-results">
+                                {titleHits.slice(0, 40).map(({ g, l }) => (
+                                    <li key={l.id}>
+                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>
+                                            <span className="mk-index-hit">{l.name}</span>
+                                            <span className="mk-index-chap">{g.title}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : null}
+                        {bodyHits.length ? (
+                            <>
+                                {titleHits.length ? null : <div className="mk-index-sep">مفيش بند بالعنوان، بس لقيت في الشرح</div>}
+                                <ul className="mk-index-results mk-index-results-note">
+                                    {bodyHits.map(({ g, l }) => (
+                                        <li key={l.id}>
+                                            <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>
+                                                <span className="mk-index-hit">{l.name}</span>
+                                                <span className="mk-index-chap">{g.title}</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
+                        ) : null}
+                        {!titleHits.length && !bodyHits.length ? <div className="mk-index-empty">مفيش نتائج</div> : null}
+                    </div>
                 ) : null}
                 <div className="mk-index-title">الأبواب</div>
                 <ol className="mk-index-list" hidden={!!query}>
@@ -643,7 +663,11 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                 >
                                     <span className="mk-index-num">{i + 1}</span>
                                     <span className="mk-index-chapter-name">{g.title}</span>
-                                    <span className="mk-index-caret" aria-hidden="true">{isOpen ? '\u2212' : '+'}</span>
+                                    <span className={`mk-index-caret${isOpen ? ' is-open' : ''}`} aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
+                                            <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
                                 </button>
                                 <div className="mk-index-subs" id={`mk-subs-${g.id}`} hidden={!isOpen}>
                                     {g.subs.map((sub) => (
