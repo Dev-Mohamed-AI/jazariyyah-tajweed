@@ -215,8 +215,8 @@ const groupsRaw: MakhrajGroup[] = [
                     { id: 'istifal', glyph: 'سفل', name: 'الاستفال', verse: 'وَسَبْعُ عُلْوٍ خُصَّ ضَغْطٍ قِظْ حَصَرْ', part: 'وَسَبْعُ عُلْوٍ خُصَّ ضَغْطٍ قِظْ حَصَرْ', note: 'مستفل: لا يتصعد الصوت عند النطق بها إلى الحنك الأعلى.', img: [sifatIstifal], alt: 'لوحة الدرس: الاستعلاء والاستفال', episode: 14 },
                     { id: 'itbaq', glyph: 'طبق', name: 'الإطباق', verse: 'وَصَادُ ضَادٌ طَاءُ ظَاءٌ مُطْبَقَهْ', part: 'وَصَادُ ضَادُ طَاءُ ظَاءُ مُطْبَقَهْ', note: 'الإطباق صفة لأربعة أحرف من حروف اللغة، وهي الصاد والضاد والطاء والظاء، ينحصر الصوت عند النطق بها بين اللسان والحنك الأعلى.', img: [sifatItbaq], alt: 'لوحة الدرس: الحرف المطبق', episode: 14 },
                     { id: 'infitah', glyph: 'فتح', name: 'الانفتاح', verse: 'وَصَادُ ضَادٌ طَاءُ ظَاءٌ مُطْبَقَهْ', part: 'وَصَادُ ضَادُ طَاءُ ظَاءُ مُطْبَقَهْ', note: 'الحروف المنفتحة لا ينحصر الصوت عند النطق بها بين اللسان والحنك الأعلى.', img: [sifatInfitah], alt: 'لوحة الدرس: الحرف المنفتح', episode: 14 },
-                    { id: 'idhlaq', glyph: 'ذلق', name: 'الإذلاق', verse: 'فَرَّ مِنْ لُبِّ الْحُرُوفُ الْمُذْلَقَهْ', part: 'وَفِرَّ مِنْ لُبٍّ الْحُرُوفُ الْمُذَلَّقَهْ', note: 'ذلق الشيء طرفه، وسميت حروفه بذلك لأنها خرجت من ذلق اللسان يعني من طرفه، وبعضها من ذلق الشفة يعني من طرف الشفة أو الشفتين.', img: [sifatIdhlaq], alt: 'لوحة الدرس: الإذلاق والإصمات', episode: 14 },
-                    { id: 'ismat', glyph: 'صمت', name: 'الإصمات', verse: 'فَرَّ مِنْ لُبِّ الْحُرُوفُ الْمُذْلَقَهْ', part: 'مُنْفَتِحٌ مُصْمَتَةْ', note: 'الإصمات ضد الإذلاق، وهو لغة المنع؛ والإصمات مشتقة من الصمت، ومعنى صمت فلان يعني امتنع عن الكلام، فالإصمات المنع، وسميت حروفه بذلك لأنها ممنوعة من انفرادها في كلمة رباعية أو خماسية الأصول؛ فإذا وجدنا كلمة من أربعة أو خمسة أحرف، وحروفها كلها أصول ليس فيها حرف زائد، ولم يكن فيها حرف من حروف «فر من لب»، دلّ ذلك على أن الكلمة ليست عربية الأصل، ومثلوا لها بـ«عسجد» بوزن فعلل، وهو اسم للذهب.', img: [sifatIsmat], alt: 'لوحة الدرس: الإذلاق والإصمات', episode: 14 },
+                    { id: 'idhlaq', glyph: 'ذلق', name: 'الإذلاق', verse: 'وَفَرَّ مِنْ لُبِّ الْحُرُوفُ الْمُذْلَقَهْ', part: 'وَفَرَّ مِنْ لُبِّ الْحُرُوفُ الْمُذْلَقَهْ', note: 'ذلق الشيء طرفه، وسميت حروفه بذلك لأنها خرجت من ذلق اللسان يعني من طرفه، وبعضها من ذلق الشفة يعني من طرف الشفة أو الشفتين.', img: [sifatIdhlaq], alt: 'لوحة الدرس: الإذلاق والإصمات', episode: 14 },
+                    { id: 'ismat', glyph: 'صمت', name: 'الإصمات', verse: 'وَفَرَّ مِنْ لُبِّ الْحُرُوفُ الْمُذْلَقَهْ', part: 'مُنْفَتِحٌ مُصْمَتَةْ', note: 'الإصمات ضد الإذلاق، وهو لغة المنع؛ والإصمات مشتقة من الصمت، ومعنى صمت فلان يعني امتنع عن الكلام، فالإصمات المنع، وسميت حروفه بذلك لأنها ممنوعة من انفرادها في كلمة رباعية أو خماسية الأصول؛ فإذا وجدنا كلمة من أربعة أو خمسة أحرف، وحروفها كلها أصول ليس فيها حرف زائد، ولم يكن فيها حرف من حروف «فر من لب»، دلّ ذلك على أن الكلمة ليست عربية الأصل، ومثلوا لها بـ«عسجد» بوزن فعلل، وهو اسم للذهب.', img: [sifatIsmat], alt: 'لوحة الدرس: الإذلاق والإصمات', episode: 14 },
                 ],
             },
             {
@@ -1336,20 +1336,34 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                     </li>
                 ))}
             </ul>
+            {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) === -1).map((g) => (
+                <ul className="mk-tc-grid" key={g.id}>
+                    <li>
+                        <a className="mk-tc-card" href={'#train-' + g.id}>
+                            <span className="mk-tc-card-title">{g.title}</span>
+                        </a>
+                    </li>
+                </ul>
+            ))}
         </div>
     );
 }
 
 function MakhrajPage({ groupId }: { groupId: string }) {
-    const g = groups.filter((x) => x.id === groupId && MAKHRAJ_GROUPS.indexOf(x.id) !== -1)[0];
+    const g = groups.filter((x) => x.id === groupId)[0];
+    const isMakhraj = !!g && MAKHRAJ_GROUPS.indexOf(g.id) !== -1;
     if (!g) return <Caption>المخرج غير موجود.</Caption>;
     return (
         <div className="mk-tc">
             <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
             <h2 className="mk-tc-h">{g.title}</h2>
             {g.note ? <p className="mk-tc-lead">{g.note}</p> : null}
-            <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
-            <div className="mk-plate-src">{BOOK_SOURCE}</div>
+            {isMakhraj ? (
+                <>
+                    <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
+                    <div className="mk-plate-src">{BOOK_SOURCE}</div>
+                </>
+            ) : null}
             {g.intro ? (
                 <>
                     <Plate src={g.intro.src} alt={g.intro.caption} caption={g.intro.caption} />
@@ -1368,9 +1382,9 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                     ) : null}
                     <ul className="mk-tc-letters">
                         {sub.letters.map((l) => (
-                            LETTER_SIFAT[l.id] ? (
+                            (LETTER_SIFAT[l.id] || findItem(l.id)) ? (
                                 <li key={l.id}>
-                                    <a className="mk-tc-chip" href={'#letter-' + l.id}>
+                                    <a className="mk-tc-chip" href={LETTER_SIFAT[l.id] ? '#letter-' + l.id : '#i-' + l.id}>
                                         <span className="mk-tc-chip-glyph">{l.glyph}</span>
                                         <span>{l.name}</span>
                                     </a>
