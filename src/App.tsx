@@ -1598,29 +1598,33 @@ export function App() {
     if (isGuide) return shell(<GuidePage />);
     if (isAbout) return shell(<AboutPage />);
     return shell(
-        <>
-            <ChapterIndex groups={groups} />
+        <div className="mk-home">
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
                 fact={`الحروف ${huruf} · حروف المد ${madd} · الصفات ${sifatCount}`}
-                intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع لوحة الدرس وتسجيل «تدريب اللسان»."
+                intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف بمخرجه وشرحه، مع صورة المخرج من كتابه وصوت الشيخ."
             />
             <div className="mk-home-actions">
-                <a className="mk-home-btn" href="#train">مركز التدريب</a>
+                <a className="mk-home-btn is-primary" href="#train">ابدأ التدريب</a>
                 <a className="mk-home-btn is-ghost" href="#about">عن المشروع</a>
             </div>
-            {groups.map((group) => (
-                <Group key={group.id} id={`g-${group.id}`} label={group.title} heading={group.title}>
-                    <Caption>{group.note}</Caption>
-                    {group.subs.map((sub) => (
-                        <div key={sub.id} className="mk-sub" id={`s-${sub.id}`}>
-                            {group.subs.length > 1 && <div className="mk-subtitle">{sub.title}</div>}
-                            {sub.letters.map((letter) => <LetterBlock key={letter.name} letter={letter} plate={plateLabel(group.id, letter.name)} />)}
-                        </div>
-                    ))}
-                </Group>
-            ))}
+            <nav className="mk-home-index" aria-label="فهرس الحروف">
+                {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
+                    <section className="mk-home-group" key={g.id}>
+                        <h2 className="mk-home-gh">{g.title}</h2>
+                        <ul className="mk-home-list">
+                            {g.subs.reduce((acc: Letter[], sub) => acc.concat(sub.letters), [] as Letter[]).map((letter) => (
+                                <li key={letter.id}>
+                                    {LETTER_SIFAT[letter.id]
+                                        ? <a className="mk-home-l" href={'#letter-' + letter.id}>{letter.name}</a>
+                                        : <span className="mk-home-l is-soon">{letter.name}</span>}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ))}
+            </nav>
             <Closing>الأبيات من متن الجزرية كما عرضها الشيخ في لوحاته، والصور والمقاطع الصوتية من دروسه المنشورة، أُعدّت للمراجعة الشخصية.</Closing>
-        </>
+        </div>
     );
 }

@@ -406,7 +406,26 @@ body { background: var(--ds-page); }
 /* أزرار أول الصفحة */
 .mk-home-actions { display: flex; gap: 10px; margin: 14px 0 8px; }
 .mk-home-btn { flex: 1 1 0; display: block; padding: 12px 14px; border-radius: 14px; background: var(--ds-primary); color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; text-align: center; }
-.mk-home-btn.is-ghost { background: var(--mk-card); color: var(--ds-teal); border: 1px solid #cfe3dd; font-weight: 600; }
+.mk-home-btn.is-ghost { background: var(--mk-card); color: var(--ds-teal); border: 1px solid var(--ds-hairline); font-weight: 600; }
+.mk-home-btn.is-primary { flex: 2 1 0; padding: 15px 14px; font-size: 16px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16); }
+
+/* فهرس الرئيسية: أسماء الحروف بس */
+.mk-home-index { display: grid; gap: 16px; margin: 18px 0 6px; }
+.mk-home-gh { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--ds-ink-2); }
+.mk-home-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-home-l {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 999px;
+    background: var(--mk-card);
+    color: var(--ds-teal);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.2;
+}
+.mk-home-l:hover { background: var(--mk-soft); }
+.mk-home-l.is-soon { color: var(--ds-ink-3); }
 
 /* صفحة عن المشروع */
 .mk-about-card { background: var(--mk-card); border: 1px solid var(--ds-hairline); border-radius: 16px; padding: 14px 16px; }
