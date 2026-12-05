@@ -34,7 +34,7 @@ type MakhrajGroup = {
     subs: SubGroup[];
 };
 
-const groups: MakhrajGroup[] = [
+const groupsRaw: MakhrajGroup[] = [
     {
         id: 'jawf',
         title: 'الجوف',
@@ -405,6 +405,20 @@ const groups: MakhrajGroup[] = [
     },
 ];
 
+// «قواعد الأداء»: باب التجويد باسمه الجديد، و«ختام باب التجويد» بند جوّاه
+const tajweedGroup = groupsRaw.find((g) => g.id === 'tajweed');
+const khatmGroup = groupsRaw.find((g) => g.id === 'khatm');
+if (tajweedGroup && khatmGroup) {
+    tajweedGroup.title = 'قواعد الأداء';
+    tajweedGroup.subs.push({
+        id: 'khatm-bab',
+        title: 'ختام باب التجويد',
+        letters: khatmGroup.subs.flatMap((s) => s.letters),
+    });
+    groupsRaw.splice(groupsRaw.indexOf(khatmGroup), 1);
+}
+const groups: MakhrajGroup[] = groupsRaw;
+
 
 function fmtTime(s: number) {
     if (!isFinite(s) || s < 0) s = 0;
@@ -562,6 +576,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [open, setOpen] = useState(false);
     const [q, setQ] = useState('');
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+    const [makharijOpen, setMakharijOpen] = useState(true);
     useEffect(() => {
         if (typeof IntersectionObserver === 'undefined') return;
         const secs = groups
@@ -587,6 +602,9 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         g.subs.forEach((s) => s.letters.forEach((l) => acc.push({ g, l })));
         return acc;
     }, []);
+    const MAKHARIJ_IDS = ['jawf', 'halq', 'lisan', 'khaishoum'];
+    const makharijGroups = groups.filter((g) => MAKHARIJ_IDS.includes(g.id));
+    const otherGroups = groups.filter((g) => !MAKHARIJ_IDS.includes(g.id));
     // العنوان الأول: مطابقة على اسم البند فقط
     const titleHits = query ? allLetters.filter(({ l }) => normText(l.name).includes(query)) : [];
     // الشرح بيتبحث فيه بس لما العنوان ميجيبش حاجة، وبفاصل واضح
@@ -595,6 +613,51 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
               .filter(({ l }) => !normText(l.name).includes(query) && (normText(l.note || '').includes(query) || normText(l.verse || '').includes(query)))
               .slice(0, 20)
         : [];
+    const renderChapter = (g: MakhrajGroup, num: number, nested: boolean) => {
+        const multi = g.subs.length > 1;
+        const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : active === g.id;
+        return (
+                            <li key={g.id} className={`${active === g.id ? 'is-active' : ''}${nested ? ' is-nested' : ''}`} data-gid={g.id}>
+                                <button
+                                    type="button"
+                                    className="mk-index-chapter"
+                                    aria-expanded={isOpen}
+                                    aria-controls={`mk-subs-${g.id}`}
+                                    onClick={() => setExpanded((v) => ({ ...v, [g.id]: !isOpen }))}
+                                >
+                                    <span className="mk-index-num">{num}</span>
+                                    <span className="mk-index-chapter-name">{g.title}</span>
+                                    <span className={`mk-index-caret${isOpen ? ' is-open' : ''}`} aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
+                                            <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <div className="mk-index-subs" id={`mk-subs-${g.id}`} hidden={!isOpen}>
+                                    {g.subs.map((sub) => (
+                                        <div key={sub.id} className="mk-index-sub">
+                                            {multi ? (
+                                                <a
+                                                    className="mk-index-subtitle"
+                                                    href={`#s-${sub.id}`}
+                                                    onClick={jump(`s-${sub.id}`)}
+                                                >
+                                                    {sub.title}
+                                                </a>
+                                            ) : null}
+                                            <ul className="mk-index-items">
+                                                {sub.letters.map((l) => (
+                                                    <li key={l.id}>
+                                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>{l.name}</a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            </li>
+                        );
+    };
     return (
         <nav className={`mk-index${open ? ' is-open' : ''}`} aria-label="فهرس الأبواب">
             <button
@@ -649,51 +712,30 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                 ) : null}
                 <div className="mk-index-title">الأبواب</div>
                 <ol className="mk-index-list" hidden={!!query}>
-                    {groups.map((g, i) => {
-                        const multi = g.subs.length > 1;
-                        const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : active === g.id;
-                        return (
-                            <li key={g.id} className={active === g.id ? 'is-active' : ''} data-gid={g.id}>
-                                <button
-                                    type="button"
-                                    className="mk-index-chapter"
-                                    aria-expanded={isOpen}
-                                    aria-controls={`mk-subs-${g.id}`}
-                                    onClick={() => setExpanded((v) => ({ ...v, [g.id]: !isOpen }))}
-                                >
-                                    <span className="mk-index-num">{i + 1}</span>
-                                    <span className="mk-index-chapter-name">{g.title}</span>
-                                    <span className={`mk-index-caret${isOpen ? ' is-open' : ''}`} aria-hidden="true">
-                                        <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
-                                            <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                </button>
-                                <div className="mk-index-subs" id={`mk-subs-${g.id}`} hidden={!isOpen}>
-                                    {g.subs.map((sub) => (
-                                        <div key={sub.id} className="mk-index-sub">
-                                            {multi ? (
-                                                <a
-                                                    className="mk-index-subtitle"
-                                                    href={`#s-${sub.id}`}
-                                                    onClick={jump(`s-${sub.id}`)}
-                                                >
-                                                    {sub.title}
-                                                </a>
-                                            ) : null}
-                                            <ul className="mk-index-items">
-                                                {sub.letters.map((l) => (
-                                                    <li key={l.id}>
-                                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>{l.name}</a>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </div>
-                            </li>
-                        );
-                    })}
+                    {makharijGroups.length ? (
+                        <li className="mk-index-parent">
+                            <button
+                                type="button"
+                                className="mk-index-chapter mk-index-parent-btn"
+                                aria-expanded={makharijOpen}
+                                aria-controls="mk-makharij"
+                                onClick={() => setMakharijOpen((v) => !v)}
+                            >
+                                <span className="mk-index-chapter-name">مخارج الحروف</span>
+                                <span className={`mk-index-caret${makharijOpen ? ' is-open' : ''}`} aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 16 16" focusable="false">
+                                        <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
+                            </button>
+                            <div id="mk-makharij" hidden={!makharijOpen}>
+                                <ol className="mk-index-list mk-index-list-inner">
+                                    {makharijGroups.map((g, i) => renderChapter(g, i + 1, true))}
+                                </ol>
+                            </div>
+                        </li>
+                    ) : null}
+                    {otherGroups.map((g, i) => renderChapter(g, makharijGroups.length + i + 1, false))}
                 </ol>
             </div>
         </nav>
