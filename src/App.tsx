@@ -112,31 +112,42 @@ const groups: MakhrajGroup[] = [
                     { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', episode: 9 },
                 ],
             },
-            {
+                        {
                 id: 'lisan-taraf',
-                title: 'طرف اللسان',
+                title: 'طرف اللسان: النون والراء',
                 letters: [
                     { id: 'nun', glyph: 'ن', name: 'النون', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ', note: 'من طرف اللسان مع ما يحاذيه من اللثة، تحت مخرج اللام بقليل، ويصاحبها غنة من الخيشوم.', img: [lisanNun], alt: 'لوحة الدرس: مخرج النون من طرف اللسان', episode: 9 },
                     { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'من طرف اللسان مع ما يحاذيه من اللثة، قريبًا من مخرج النون، وتبقى فجوة يمر منها جزء الصوت.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', episode: 9 },
+                ],
+            },
+            {
+                id: 'lisan-thana',
+                title: 'طرف اللسان مع أصول الثنايا',
+                letters: [
                     { id: 'ta', glyph: 'ط', name: 'الطاء', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالطَّاءُ', note: 'من طرف اللسان مع أصول الثنايا العليا، ويرتفع أقصى اللسان.', img: [tipTa], alt: 'لوحة الدرس: مخرج الطاء', episode: 10 },
                     { id: 'dal', glyph: 'د', name: 'الدال', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالدَّالُ', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipDal], alt: 'لوحة الدرس: مخرج الدال والتاء', episode: 10 },
                     { id: 'taa', glyph: 'ت', name: 'التاء', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَتَا', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipDal], alt: 'لوحة الدرس: مخرج الدال والتاء', episode: 10 },
+                ],
+            },
+            {
+                id: 'lisan-safeer',
+                title: 'الصفير: طرف اللسان مع الثنايا السفلى',
+                letters: [
                     { id: 'saad', glyph: 'ص', name: 'الصاد', verse: 'وَالصَّفِيرُ مُسْتَكِنٌ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'رأس اللسان على أسفل الصفحة الداخلية للثنايا السفلى، ويرتفع أقصى اللسان، ويخرج الصوت مارًّا بين الثنايا العليا والسفلى.', img: [tipSaad], alt: 'لوحة الدرس: مخرج الصاد', episode: 10 },
                     { id: 'seen', glyph: 'س', name: 'السين', verse: 'وَالصَّفِيرُ مُسْتَكِنٌ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
                     { id: 'zay', glyph: 'ز', name: 'الزاي', verse: 'وَالصَّفِيرُ مُسْتَكِنٌ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
+                ],
+            },
+            {
+                id: 'lisan-lathawiyya',
+                title: 'الحروف اللثوية',
+                letters: [
                     { id: 'zha', glyph: 'ظ', name: 'الظاء', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالظَّاءُ', note: 'من طرف اللسان مع أطراف الثنايا العليا، ويرتفع أقصى اللسان.', img: [tipZha], alt: 'لوحة الدرس: مخرج الظاء', episode: 10 },
                     { id: 'dhal', glyph: 'ذ', name: 'الذال', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالذَّالُ', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipDhal], alt: 'لوحة الدرس: مخرج الذال والثاء', episode: 10 },
                     { id: 'tha', glyph: 'ث', name: 'الثاء', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَثَا', note: 'من المكان نفسه، دون ارتفاع لأقصى اللسان.', img: [tipDhal], alt: 'لوحة الدرس: مخرج الذال والثاء', episode: 10 },
                 ],
             },
-        ],
-    },
-    {
-        id: 'shafatain',
-        title: 'الشفتان',
-        note: 'من الشفتين أربعة حروف: الفاء من باطن الشفة السفلى، والواو والباء والميم من الشفتين.',
-        subs: [
-            {
+{
                 id: 'shafa-main',
                 title: 'الشفتان',
                 letters: [
@@ -549,6 +560,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [active, setActive] = useState(groups[0] ? groups[0].id : '');
     const [open, setOpen] = useState(false);
     const [q, setQ] = useState('');
+    const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     useEffect(() => {
         if (typeof IntersectionObserver === 'undefined') return;
         const secs = groups
@@ -617,21 +629,47 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                 ) : null}
                 <div className="mk-index-title">الأبواب</div>
                 <ol className="mk-index-list" hidden={!!query}>
-                    {groups.map((g, i) => (
-                        <li key={g.id} className={active === g.id ? 'is-active' : ''} data-gid={g.id}>
-                            <a className="mk-index-chapter" href={`#g-${g.id}`} onClick={jump(`g-${g.id}`)}>
-                                <span className="mk-index-num">{i + 1}</span>
-                                <span>{g.title}</span>
-                            </a>
-                            <ul className="mk-index-items">
-                                {g.subs.reduce<Letter[]>((acc, s) => acc.concat(s.letters), []).map((l) => (
-                                    <li key={l.id}>
-                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>{l.name}</a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </li>
-                    ))}
+                    {groups.map((g, i) => {
+                        const multi = g.subs.length > 1;
+                        const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : active === g.id;
+                        return (
+                            <li key={g.id} className={active === g.id ? 'is-active' : ''} data-gid={g.id}>
+                                <button
+                                    type="button"
+                                    className="mk-index-chapter"
+                                    aria-expanded={isOpen}
+                                    aria-controls={`mk-subs-${g.id}`}
+                                    onClick={() => setExpanded((v) => ({ ...v, [g.id]: !isOpen }))}
+                                >
+                                    <span className="mk-index-num">{i + 1}</span>
+                                    <span className="mk-index-chapter-name">{g.title}</span>
+                                    <span className="mk-index-caret" aria-hidden="true">{isOpen ? '\u2212' : '+'}</span>
+                                </button>
+                                <div className="mk-index-subs" id={`mk-subs-${g.id}`} hidden={!isOpen}>
+                                    {g.subs.map((sub) => (
+                                        <div key={sub.id} className="mk-index-sub">
+                                            {multi ? (
+                                                <a
+                                                    className="mk-index-subtitle"
+                                                    href={`#s-${sub.id}`}
+                                                    onClick={jump(`s-${sub.id}`)}
+                                                >
+                                                    {sub.title}
+                                                </a>
+                                            ) : null}
+                                            <ul className="mk-index-items">
+                                                {sub.letters.map((l) => (
+                                                    <li key={l.id}>
+                                                        <a href={`#i-${l.id}`} onClick={jump(`i-${l.id}`)}>{l.name}</a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            </li>
+                        );
+                    })}
                 </ol>
             </div>
         </nav>
@@ -659,7 +697,7 @@ export function App() {
                 <Group key={group.id} id={`g-${group.id}`} label={group.title} heading={group.title}>
                     <Caption>{group.note}</Caption>
                     {group.subs.map((sub) => (
-                        <div key={sub.id} className="mk-sub">
+                        <div key={sub.id} className="mk-sub" id={`s-${sub.id}`}>
                             {group.subs.length > 1 && <div className="mk-subtitle">{sub.title}</div>}
                             {sub.letters.map((letter) => <LetterBlock key={letter.name} letter={letter} />)}
                         </div>
