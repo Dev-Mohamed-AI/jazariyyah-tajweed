@@ -576,6 +576,10 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const indexListRef = useRef<HTMLOListElement | null>(null);
     useEffect(() => {
         if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        if (location.hash) {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target) { target.scrollIntoView(); return; }
+        }
         window.scrollTo(0, 0);
     }, []);
     useEffect(() => {
