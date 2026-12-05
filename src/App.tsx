@@ -728,6 +728,13 @@ function normText(s: string) {
         .replace(/\s+/g, ' ')
         .trim();
 }
+// شكل تاني للبحث: بيتجاهل كل أشكال الهمزة ويكسر الحروف المكررة، عشان الكلمة القرآنية
+// المكتوبة على رسم المصحف (يُرَآءُونَ) تتلاقى مع اللي بيكتبها بالهمزة على الواو (يراؤون).
+function looseNorm(s: string) {
+    return normText(s)
+        .replace(/[\u0621\u0624\u0626]/g, '')
+        .replace(/(.)\1+/g, '$1');
+}
 
 function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [active, setActive] = useState(groups[0] ? groups[0].id : '');
@@ -803,13 +810,21 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const makharijGroups = groups.filter((g) => MAKHARIJ_IDS.includes(g.id));
     const otherGroups = groups.filter((g) => !MAKHARIJ_IDS.includes(g.id));
     // العنوان الأول: مطابقة على اسم البند فقط
-    const titleHits = query ? allLetters.filter(({ l }) => normText(l.name).includes(query)) : [];
+    let titleHits = query ? allLetters.filter(({ l }) => normText(l.name).includes(query)) : [];
     // الشرح بيتبحث فيه بس لما العنوان ميجيبش حاجة، وبفاصل واضح
-    const bodyHits = query && !titleHits.length
+    let bodyHits = query && !titleHits.length
         ? allLetters
               .filter(({ l }) => !normText(l.name).includes(query) && (normText(l.note || '').includes(query) || normText(l.verse || '').includes(query)))
               .slice(0, 20)
         : [];
+    // لو مفيش نتيجة بالشكل الحرفي، جرّب الشكل المتساهل في الهمزات والحروف المكررة.
+    const looseQuery = query ? looseNorm(q) : '';
+    if (query && !titleHits.length && !bodyHits.length && looseQuery) {
+        titleHits = allLetters.filter(({ l }) => looseNorm(l.name).includes(looseQuery));
+        bodyHits = allLetters
+            .filter(({ l }) => !looseNorm(l.name).includes(looseQuery) && (looseNorm(l.note || '').includes(looseQuery) || looseNorm(l.verse || '').includes(looseQuery)))
+            .slice(0, 20);
+    }
     const renderChapter = (g: MakhrajGroup, num: number, nested: boolean) => {
         const multi = g.subs.length > 1;
         const isOpen = expanded[g.id] !== undefined ? expanded[g.id] : g.id === initialActive.current;
