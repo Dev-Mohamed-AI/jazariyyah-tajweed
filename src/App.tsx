@@ -908,15 +908,7 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
                 <div className="mk-titles">
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
-                        <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
                         {LETTER_SIFAT[letter.id] ? <a className="mk-copy mk-lpage-link" href={'#letter-' + letter.id}>صفحة الحرف</a> : null}
-                        <a
-                            className="mk-copy mk-report"
-                            href={reportHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="افتح صفحة بلاغ جديدة على جيتهاب"
-                        >بلّغ عن خطأ</a>
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <details className="mk-details" id={`d-${letter.id}`}>
@@ -950,6 +942,10 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
                     </div>
                 </>
             ) : null}
+            <div className="mk-letter-foot">
+                <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
+                <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
+            </div>
         </div>
     );
 }
@@ -1209,6 +1205,19 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     );
 }
 
+function AboutPage() {
+    return (
+        <div className="mk-lpage">
+            <a className="mk-lpage-back" href="#">رجوع إلى الفهرس</a>
+            <h2 className="mk-tc-h">عن المشروع</h2>
+            <div className="mk-about-card">
+                <p>من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع بيت المتن الذي ذكره، وصورة مخرجه من لوحات الدرس، وتسجيل من سلسلة «تدريب اللسان على النطق بالحرف» بصوت الشيخ أيمن سويد، ثم صفات الحروف وأحكام التجويد والتفخيم والترقيق والتنبيهات وأحكام الراء وباب اللامات وأزمنة الحروف. اضغط زر التشغيل لتسمع.</p>
+                <p>الأبيات من متن الجزرية كما عرضها الشيخ في لوحاته، والصور والمقاطع الصوتية من دروسه المنشورة، أُعدّت للمراجعة الشخصية.</p>
+            </div>
+        </div>
+    );
+}
+
 export function App() {
     const [hash, setHash] = useState(typeof location !== 'undefined' ? location.hash : '');
     useEffect(() => {
@@ -1219,6 +1228,7 @@ export function App() {
     const lm = /^#letter-(.+)$/.exec(hash);
     const tm = /^#train-([a-z]+)$/.exec(hash);
     const isTrainHome = hash === '#train';
+    const isAbout = hash === '#about';
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
     const countOf = (id: string) => {
         const g = groups.find((x) => x.id === id);
@@ -1248,15 +1258,25 @@ export function App() {
             </FileCard>
         );
     }
+    if (isAbout) {
+        return (
+            <FileCard lang="ar" dir="rtl">
+                <AboutPage />
+            </FileCard>
+        );
+    }
     return (
         <FileCard lang="ar" dir="rtl">
-            <a className="mk-tc-entry" href="#train">مركز التدريب: تدرّب على مخرج أو حرف</a>
             <ChapterIndex groups={groups} />
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
                 fact={`الحروف ${huruf} · حروف المد ${madd} · الصفات ${sifatCount}`}
-                intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع بيت المتن الذي ذكره، وصورة مخرجه من لوحات الدرس، وتسجيل من سلسلة «تدريب اللسان على النطق بالحرف» بصوت الشيخ أيمن سويد، ثم صفات الحروف وأحكام التجويد والتفخيم والترقيق والتنبيهات وأحكام الراء وباب اللامات وأزمنة الحروف. اضغط زر التشغيل لتسمع."
+                intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع لوحة الدرس وتسجيل «تدريب اللسان»."
             />
+            <div className="mk-home-actions">
+                <a className="mk-home-btn" href="#train">مركز التدريب</a>
+                <a className="mk-home-btn is-ghost" href="#about">عن المشروع</a>
+            </div>
             {groups.map((group) => (
                 <Group key={group.id} id={`g-${group.id}`} label={group.title} heading={group.title}>
                     <Caption>{group.note}</Caption>
