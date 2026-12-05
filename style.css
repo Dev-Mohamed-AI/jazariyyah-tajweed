@@ -86,7 +86,7 @@ body { background: var(--ds-page); }
 }
 .mk-tool.is-rec { background: #fdeceb; color: #b4372b; border-color: #f3c9c4; }
 .mk-rec-row { flex: 1 0 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.mk-rec-row audio { height: 34px; max-width: 100%; }
+.mk-rec-row audio { display: block; height: 34px; max-width: 100%; }
 .mk-rec-note { font-size: 11px; color: var(--ds-ink-3); }
 .mk-tool.is-on { background: #eaf4ef; color: var(--ds-teal); border-color: #bfe0d2; }
 .mk-time {
