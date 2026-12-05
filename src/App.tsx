@@ -1193,22 +1193,10 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                 />
             ))}
             {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
-            {onLetterPage ? null : (
-                <>
-                    {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
-                    <div dir="ltr" className="mk-audio">
-                        <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
-                    </div>
-                </>
-            )}
-            {hasHusary ? (
-                <>
-                    <div className="mk-track-label">تدريب بصوت الشيخ الحصري رحمه الله</div>
-                    <div dir="ltr" className="mk-audio">
-                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} />
-                    </div>
-                </>
-            ) : null}
+            {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
+            <div dir="ltr" className="mk-audio">
+                <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
+            </div>
             <div className="mk-letter-foot">
                 <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
                 <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
