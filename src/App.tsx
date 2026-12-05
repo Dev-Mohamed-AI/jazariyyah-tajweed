@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
 import { clips } from './audio';
+import { fullAudio } from './full';
 
 function useClipUrl(id: string) {
     const [url, setUrl] = useState<string>('');
     useEffect(() => {
+        if (fullAudio[id]) { setUrl(fullAudio[id]); return; }
         const raw = clips[id];
         if (!raw) return;
         const b64 = raw.split(',')[1];
@@ -263,7 +265,7 @@ const groups: MakhrajGroup[] = [
                     { id: 'fa', glyph: 'ف', name: 'الفاء', verse: 'وَمِنْ بَطْنِ الشَّفَهْ فَالْفَا مَعَ أَطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', part: 'فَالْفَا مَعَ أَطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', note: 'من باطن الشفة السفلى مع أطراف الثنايا العليا.', img: [shafaFa], alt: 'لوحة الدرس: مخرج الفاء', episode: 10 },
                     { id: 'waw2', glyph: 'و', name: 'الواو غير المدّية', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'الْوَاوُ', note: 'بانضمام الشفتين إلى الأمام، مع ارتفاع أقصى اللسان من غير تقعر لوسطه.', img: [shafaWaw], alt: 'لوحة الدرس: مخرج الواو غير المدية', episode: 10 },
                     { id: 'ba', glyph: 'ب', name: 'الباء', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'بَاءُ', note: 'بانطباق الشفتين على بعضهما.', img: [shafaBa], alt: 'لوحة الدرس: مخرج الباء', episode: 10 },
-                    { id: 'mim', glyph: 'م', name: 'الميم', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'مِيمْ', note: 'بانطباق الشفتين، ويصاحبها غنة من الخيشوم.', img: [shafaMim, shafaMim2], alt: 'لوحة الدرس: مخرج الميم والغنة المصاحبة لها', episode: 10 },
+                    { id: 'mim', glyph: 'م', name: 'الميم', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءُ مِيمْ', part: 'مِيمْ', note: 'بانطباق الشفتين، ويصاحبها غنة من الخيشوم.', img: [shafaMim2], alt: 'لوحة الدرس: مخرج الميم والغنة المصاحبة لها', episode: 10 },
                 ],
             },
         ],
@@ -531,10 +533,20 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
     const [playing, setPlaying] = useState(false);
     const [pos, setPos] = useState(0);
     const [dur, setDur] = useState(0);
+    const remote = !!fullAudio[id];
+    const [armed, setArmed] = useState(!remote);
+    const [loading, setLoading] = useState(false);
+    useEffect(() => {
+        const a = audioRef.current;
+        if (!armed || !a || !remote) return;
+        a.load();
+        a.play().catch(() => setLoading(false));
+    }, [armed, remote]);
     if (!url) return null;
     const toggle = () => {
         const a = audioRef.current;
         if (!a) return;
+        if (remote && !armed) { setLoading(true); setArmed(true); return; }
         if (a.paused) { a.play().catch(() => {}); } else { a.pause(); }
     };
     const seek = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -550,11 +562,12 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         <div className="mk-player" dir="ltr">
             <audio
                 ref={audioRef}
-                preload="metadata"
-                src={url}
+                preload={remote ? 'none' : 'metadata'}
+                src={remote ? (armed ? url : undefined) : url}
                 aria-label={label}
-                onPlay={() => setPlaying(true)}
+                onPlay={() => { setPlaying(true); setLoading(false); }}
                 onPause={() => setPlaying(false)}
+                onCanPlay={() => setLoading(false)}
                 onEnded={() => { setPlaying(false); setPos(0); }}
                 onTimeUpdate={(e) => setPos(e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
@@ -571,7 +584,7 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
                 ) : (
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.4L12.6 19V5L7.4 9.2H4z"/><path d="M15.6 8.6a5.2 5.2 0 0 1 0 6.8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/><path d="M18 6.4a8.2 8.2 0 0 1 0 11.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
                 )}
-                <span className="mk-play-label">{playing ? 'إيقاف' : 'استمع'}</span>
+                <span className="mk-play-label">{loading ? 'جارٍ التحميل' : playing ? 'إيقاف' : 'استمع'}</span>
             </button>
             <div className="mk-track" onClick={seek} role="presentation">
                 <div className="mk-fill" style={{ width: `${pct}%` }} />
