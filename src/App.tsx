@@ -793,6 +793,14 @@ const EXTRA_SIFAT: Record<string, string[]> = {
     waw2: ['leen'],
     ya: ['leen'],
 };
+// حروف الجوف: صفاتهم من كلامه في الحلقة ٧ — «حروف المد واللين تخرج باهتزاز الأوتار الصوتية في الحنجرة»
+// وهو الجهر، و«الجهر الذي فيهما وهو اهتزاز الوترين الصوتيين»؛ واللين للواو والياء المديتين بس،
+// لأن تعريف اللين عنده (الحلقة ١٧) للواو والياء الساكنتين المفتوح ما قبلهما، فالألف مش داخلة فيه.
+const JAWF_SIFAT: Record<string, string[]> = {
+    alif: ['jahr'],
+    waw: ['jahr', 'leen'],
+    yamadd: ['jahr', 'leen'],
+};
 function buildLetterSifat(): Record<string, string[]> {
     const out: Record<string, string[]> = {};
     Object.keys(LETTER_SET_GLYPH).forEach((id) => {
@@ -810,6 +818,7 @@ function buildLetterSifat(): Record<string, string[]> {
         (EXTRA_SIFAT[id] || []).forEach((x) => list.push(x));
         out[id] = list;
     });
+    Object.keys(JAWF_SIFAT).forEach((id) => { out[id] = JAWF_SIFAT[id].slice(); });
     return out;
 }
 const LETTER_SIFAT: Record<string, string[]> = buildLetterSifat();
