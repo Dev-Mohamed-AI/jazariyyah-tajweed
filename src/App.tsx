@@ -800,7 +800,6 @@ export function App() {
             />
             {groups.map((group) => (
                 <Group key={group.id} id={`g-${group.id}`} label={group.title} heading={group.title}>
-                    <Caption>{group.note}</Caption>
                     {group.subs.map((sub) => (
                         <div key={sub.id} className="mk-sub" id={`s-${sub.id}`}>
                             {group.subs.length > 1 && <div className="mk-subtitle">{sub.title}</div>}
