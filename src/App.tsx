@@ -647,9 +647,59 @@ function plateLabel(groupId: string, name: string) {
 }
 
 // صفحة الحرف: بند المخرج + صفاته من بنود باب الصفات نفسها (نفس المصدر، فأي تصحيح يظهر في المكانين).
-const LETTER_SIFAT: Record<string, string[]> = {
-    qaf: ['jahr', 'shidda', 'istila', 'infitah', 'qalqala', 'ismat'],
+// صفات كل حرف مبنية على مجموعات المتن اللي عدّدها الشيخ في الحلقات ١١-١٧:
+// المهموسة «فحثه شخص سكت»، الشديدة «أجد قط بكت»، البينية «لن عمر»،
+// المستعلية «خص ضغط قظ»، المطبقة «ص ض ط ظ»، المذلقة «فر من لب»،
+// الصفير «صاد وزاي سين»، المقلقلة «قطب جد»؛ والباقي في كل ثنائية هو الضد.
+const SIFAT_SETS: Record<string, string> = {
+    hams: 'فحثهشخصسكت',
+    shidda: 'أجدقطبكت',
+    bayniyya: 'لنعمر',
+    istila: 'خصصضغطقظ',
+    itbaq: 'صضطظ',
+    idhlaq: 'فرمنلب',
+    safeer: 'صسز',
+    qalqala: 'قطبجد',
 };
+// الحرف كما يُكتب في مجموعات المتن، لكل حرف من حروف المخارج.
+const LETTER_SET_GLYPH: Record<string, string> = {
+    hamza: 'أ', ha: 'ه', ain: 'ع', haa: 'ح', ghain: 'غ', kha: 'خ',
+    qaf: 'ق', kaf: 'ك', jeem: 'ج', sheen: 'ش', ya: 'ي', daad: 'ض',
+    lam: 'ل', nun: 'ن', ra: 'ر', ta: 'ط', dal: 'د', taa: 'ت',
+    saad: 'ص', seen: 'س', zay: 'ز', zha: 'ظ', dhal: 'ذ', tha: 'ث',
+    fa: 'ف', waw2: 'و', ba: 'ب', mim: 'م',
+};
+// صفات خاصة بحروف بعينها، من كلامه في الحلقات ١٥-١٧.
+const EXTRA_SIFAT: Record<string, string[]> = {
+    lam: ['inhiraf'],
+    ra: ['inhiraf', 'takreer'],
+    sheen: ['tafashshi'],
+    daad: ['istitala'],
+    nun: ['ghunna2'],
+    mim: ['ghunna2'],
+    waw2: ['leen'],
+    ya: ['leen'],
+};
+function buildLetterSifat(): Record<string, string[]> {
+    const out: Record<string, string[]> = {};
+    Object.keys(LETTER_SET_GLYPH).forEach((id) => {
+        const g = LETTER_SET_GLYPH[id];
+        const list: string[] = [];
+        list.push(SIFAT_SETS.hams.indexOf(g) >= 0 ? 'hams' : 'jahr');
+        if (SIFAT_SETS.shidda.indexOf(g) >= 0) list.push('shidda');
+        else if (SIFAT_SETS.bayniyya.indexOf(g) >= 0) list.push('bayniyya');
+        else list.push('rakhawa');
+        list.push(SIFAT_SETS.istila.indexOf(g) >= 0 ? 'istila' : 'istifal');
+        list.push(SIFAT_SETS.itbaq.indexOf(g) >= 0 ? 'itbaq' : 'infitah');
+        list.push(SIFAT_SETS.idhlaq.indexOf(g) >= 0 ? 'idhlaq' : 'ismat');
+        if (SIFAT_SETS.safeer.indexOf(g) >= 0) list.push('safeer');
+        if (SIFAT_SETS.qalqala.indexOf(g) >= 0) list.push('qalqala');
+        (EXTRA_SIFAT[id] || []).forEach((x) => list.push(x));
+        out[id] = list;
+    });
+    return out;
+}
+const LETTER_SIFAT: Record<string, string[]> = buildLetterSifat();
 
 function findItem(id: string): { letter: Letter; group: MakhrajGroup; sub: SubGroup } | null {
     for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g, sub: sub };
