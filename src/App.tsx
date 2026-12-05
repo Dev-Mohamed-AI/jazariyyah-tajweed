@@ -1364,9 +1364,8 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
                 <a className="mk-bar-btn is-mid" href={'#train-' + group.id}>
-                    <span className="mk-bar-k">المخرج</span>
-                    <span className="mk-bar-n">{group.title}</span>
-                    <span className="mk-bar-n mk-bar-l">{letter.name}</span>
+                    <span className="mk-bar-n">المخرج: {group.title}</span>
+                    <span className="mk-bar-n">الحرف: {letter.name}</span>
                 </a>
                 {nextLetter ? (
                     <a className="mk-bar-btn" href={'#letter-' + nextLetter.letter.id}>
