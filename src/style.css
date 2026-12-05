@@ -1,4 +1,4 @@
-:root {
+html[data-theme="light"], html:not([data-theme]) {
     --ds-page: #f6efe0;
     --ds-ink: #1b2432;
     --ds-ink-2: #8a6a2f;
