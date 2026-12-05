@@ -298,3 +298,7 @@ body { background: var(--ds-page); }
 .mk-details-summary::marker { content: ''; }
 .mk-details[open] .mk-details-summary { background: #eaf4ef; }
 .mk-details .mk-makhraj { margin-top: 6px; }
+
+/* موبايل: شريط التقدم يأخذ عرضًا أساسيًا فيسطر معه باقي الأدوات بدل ما يصغر لدرجة نقطة */
+.mk-player { flex-wrap: wrap; }
+.mk-track { flex: 1 1 120px; }
