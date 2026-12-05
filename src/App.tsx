@@ -657,9 +657,73 @@ const LETTER_SIFAT: Record<string, string[]> = {
     qaf: ['jahr', 'shidda', 'istila', 'infitah', 'qalqala', 'ismat'],
 };
 
-function findItem(id: string): { letter: Letter; group: MakhrajGroup } | null {
-    for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g };
+function findItem(id: string): { letter: Letter; group: MakhrajGroup; sub: SubGroup } | null {
+    for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g, sub: sub };
     return null;
+}
+
+function groupLetterCount(g: MakhrajGroup) {
+    return g.subs.reduce((m, s) => m + s.letters.length, 0);
+}
+
+// مركز التدريب: المخارج الخمسة، ثم أجزاء كل مخرج، ثم الحروف. كل البيانات من الفهرس نفسه.
+function TrainingHome() {
+    return (
+        <div className="mk-tc">
+            <div className="mk-tc-top">
+                <h2 className="mk-tc-h">مركز التدريب</h2>
+                <a className="mk-tc-index" href="#g-jawf">الفهرس الكامل</a>
+            </div>
+            <p className="mk-tc-lead">اختر المخرج، ثم الجزء، ثم الحرف اللي عايز تتدرب عليه.</p>
+            <ul className="mk-tc-grid">
+                {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
+                    <li key={g.id}>
+                        <a className="mk-tc-card" href={'#train-' + g.id}>
+                            <span className="mk-tc-card-title">{g.title}</span>
+                            <span className="mk-tc-card-meta">{groupLetterCount(g)} حرفًا · {g.subs.length > 1 ? g.subs.length + ' أجزاء' : 'جزء واحد'}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function MakhrajPage({ groupId }: { groupId: string }) {
+    const g = groups.filter((x) => x.id === groupId && MAKHRAJ_GROUPS.indexOf(x.id) !== -1)[0];
+    if (!g) return <Caption>المخرج غير موجود.</Caption>;
+    return (
+        <div className="mk-tc">
+            <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
+            <h2 className="mk-tc-h">{g.title}</h2>
+            {g.note ? <p className="mk-tc-lead">{g.note}</p> : null}
+            {g.subs.map((sub) => (
+                <div className="mk-tc-part" key={sub.id}>
+                    <h3 className="mk-lpage-h">{sub.title}</h3>
+                    <ul className="mk-tc-letters">
+                        {sub.letters.map((l) => (
+                            LETTER_SIFAT[l.id] ? (
+                                <li key={l.id}>
+                                    <a className="mk-tc-chip" href={'#letter-' + l.id}>
+                                        <span className="mk-tc-chip-glyph">{l.glyph}</span>
+                                        <span>{l.name}</span>
+                                    </a>
+                                </li>
+                            ) : (
+                                <li key={l.id}>
+                                    <span className="mk-tc-chip is-soon">
+                                        <span className="mk-tc-chip-glyph">{l.glyph}</span>
+                                        <span>{l.name}</span>
+                                        <span className="mk-tc-soon">قريبًا</span>
+                                    </span>
+                                </li>
+                            )
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    );
 }
 
 function LetterPage({ letterId }: { letterId: string }) {
@@ -670,12 +734,12 @@ function LetterPage({ letterId }: { letterId: string }) {
     const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={'#g-' + group.id}>رجوع إلى {group.title}</a>
+            <a className="mk-lpage-back" href={'#train-' + group.id}>رجوع إلى {group.title}</a>
             <div className="mk-lpage-hero">
                 <span className="mk-lpage-glyph">{letter.glyph}</span>
                 <div>
                     <h2 className="mk-lpage-name">{letter.name}</h2>
-                    <div className="mk-lpage-ep">الحلقة {letter.episode}</div>
+                    <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
             <div className="mk-lpage-sec">
@@ -1040,6 +1104,8 @@ export function App() {
         return () => window.removeEventListener('hashchange', onHash);
     }, []);
     const lm = /^#letter-(.+)$/.exec(hash);
+    const tm = /^#train-([a-z]+)$/.exec(hash);
+    const isTrainHome = hash === '#train';
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
     const countOf = (id: string) => {
         const g = groups.find((x) => x.id === id);
@@ -1055,8 +1121,23 @@ export function App() {
             </FileCard>
         );
     }
+    if (tm) {
+        return (
+            <FileCard lang="ar" dir="rtl">
+                <MakhrajPage groupId={tm[1]} />
+            </FileCard>
+        );
+    }
+    if (isTrainHome) {
+        return (
+            <FileCard lang="ar" dir="rtl">
+                <TrainingHome />
+            </FileCard>
+        );
+    }
     return (
         <FileCard lang="ar" dir="rtl">
+            <a className="mk-tc-entry" href="#train">مركز التدريب: تدرّب على مخرج أو حرف</a>
             <ChapterIndex groups={groups} />
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
