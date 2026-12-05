@@ -336,6 +336,29 @@ body { background: var(--ds-page); }
 .mk-lpage-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; }
 .mk-lpage-glyph { font-size: 46px; line-height: 1; color: var(--ds-teal); border: 2px solid var(--ds-hairline); border-radius: 14px; padding: 6px 16px; background: var(--mk-soft); }
 .mk-lpage-name { margin: 0; font-size: 24px; }
+.mk-lpage-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ds-primary);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+}
+.mk-lpage-start svg { flex: none; }
+.mk-lpage-start:hover { filter: brightness(1.08); }
+.mk-lpage-start:active { transform: translateY(1px); }
+.mk-lpage-start:focus-visible { outline: 2px solid var(--ds-ink-2); outline-offset: 3px; }
+.mk-lpage-sec[id] { scroll-margin-top: 72px; }
 .mk-lpage-ep { margin-top: 4px; font-size: 12px; color: var(--ds-ink-2); }
 .mk-lpage-sec { background: var(--mk-card); border: 1px solid var(--ds-hairline); border-radius: 16px; padding: 14px; margin-top: 16px; }
 .mk-lpage-h { margin: 0 0 10px; font-size: 16px; color: var(--ds-teal); border-bottom: 1px solid var(--ds-hairline); padding-bottom: 6px; }
