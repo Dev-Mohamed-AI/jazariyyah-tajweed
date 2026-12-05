@@ -574,6 +574,24 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [makharijOpen, setMakharijOpen] = useState(true);
     const initialActive = useRef(groups[0] ? groups[0].id : '');
+    const indexListRef = useRef<HTMLOListElement | null>(null);
+    useEffect(() => {
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+    }, []);
+    useEffect(() => {
+        const list = indexListRef.current;
+        if (!list) return;
+        const li = list.querySelector('li.is-active') as HTMLElement | null;
+        if (!li) return;
+        const panel = list.closest('.mk-index-body') as HTMLElement | null;
+        if (!panel) return;
+        const pr = panel.getBoundingClientRect();
+        const lr = li.getBoundingClientRect();
+        const pad = 14;
+        if (lr.top < pr.top + pad) panel.scrollTop -= pr.top + pad - lr.top;
+        else if (lr.bottom > pr.bottom - pad) panel.scrollTop += lr.bottom - (pr.bottom - pad);
+    }, [active]);
     const scrollLockUntil = useRef(0);
     useEffect(() => {
         const ids = groups.map((g) => g.id);
@@ -729,7 +747,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                     </div>
                 ) : null}
                 <div className="mk-index-title">الأبواب</div>
-                <ol className="mk-index-list" hidden={!!query}>
+                <ol className="mk-index-list" ref={indexListRef} hidden={!!query}>
                     {makharijGroups.length ? (
                         <li className="mk-index-parent">
                             <button
