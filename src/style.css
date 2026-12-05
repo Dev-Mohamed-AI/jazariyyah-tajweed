@@ -429,6 +429,7 @@ body { background: var(--ds-page); }
 .mk-home-l.is-soon { color: var(--ds-ink-3); }
 
 /* صفحة عن المشروع */
+.mk-about-guide { margin: 0 0 14px; }
 .mk-about-card { background: var(--mk-card); border: 1px solid var(--ds-hairline); border-radius: 16px; padding: 14px 16px; }
 .mk-about-card p { margin: 0 0 12px; font-size: 14px; line-height: 2; color: var(--ds-ink); }
 .mk-about-card p:last-child { margin-bottom: 0; }
