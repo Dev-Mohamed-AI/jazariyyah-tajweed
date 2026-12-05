@@ -547,17 +547,23 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
 
 function LetterBlock({ letter }: { letter: Letter }) {
     const [copied, setCopied] = useState(false);
+    const [failed, setFailed] = useState(false);
     const copyLink = () => {
         const url = window.location.origin + window.location.pathname + '#i-' + letter.id;
-        const done = () => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); };
-        const fallback = () => {
+        const ok = () => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); };
+        const bad = () => { setFailed(true); window.setTimeout(() => setFailed(false), 1600); };
+        const exec = () => {
             const ta = document.createElement('textarea');
-            ta.value = url; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); } catch (e) { }
-            document.body.removeChild(ta); done();
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            let worked = false;
+            try { worked = document.execCommand('copy'); } catch (e) { worked = false; }
+            document.body.removeChild(ta);
+            if (worked) ok(); else bad();
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(fallback);
-        else fallback();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, exec);
+        else exec();
     };
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
@@ -567,7 +573,7 @@ function LetterBlock({ letter }: { letter: Letter }) {
                 <div className="mk-titles">
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
-                        <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : 'نسخ الرابط'}</button>
+                        <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <div className="mk-makhraj">{letter.note}</div>
