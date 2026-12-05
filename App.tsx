@@ -669,6 +669,12 @@ function LetterBlock({ letter }: { letter: Letter }) {
             window.setTimeout(() => { if (!settled) onExec(); }, 1200);
         } else onExec();
     };
+    const reportHref = (() => {
+        const url = window.location.origin + window.location.pathname + '#i-' + letter.id;
+        const title = `خطأ في: ${letter.name}`;
+        const body = `البند: ${letter.name}\nالرابط: ${url}\n\nوصف الخطأ:\n`;
+        return 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    })();
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
     return (
@@ -678,6 +684,13 @@ function LetterBlock({ letter }: { letter: Letter }) {
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
                         <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
+                        <a
+                            className="mk-copy mk-report"
+                            href={reportHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="افتح صفحة بلاغ جديدة على جيتهاب"
+                        >بلّغ عن خطأ</a>
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <div className="mk-makhraj">{letter.note}</div>
