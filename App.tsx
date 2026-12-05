@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
-import { clips } from './audio';
+import { clips, AUDIO_VER } from './audio';
 
 // كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُطلب عند الضغط فقط.
 function useClipUrl(id: string) {
-    return clips[id] || '';
+    const base = clips[id];
+    return base ? base + '?v=' + AUDIO_VER : '';
 }
 
 import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
