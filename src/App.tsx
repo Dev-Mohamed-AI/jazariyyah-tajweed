@@ -868,6 +868,27 @@ function arCount(n: number, one: string, two: string, few: string, many: string)
 function lettersLabel(n: number) { return arCount(n, 'حرف واحد', 'حرفان', 'حروف', 'حرفًا'); }
 function partsLabel(n: number) { return arCount(n, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءًا'); }
 
+// صفحة الاستخدام: تظهر أول زيارة، وبعدها من لينك ثابت.
+function GuidePage() {
+    return (
+        <div className="mk-tc mk-guide">
+            <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
+            <h2 className="mk-tc-h">إزاي تستخدم الموقع</h2>
+            <ol className="mk-guide-list">
+                <li><span className="mk-guide-t">ابدأ من مركز التدريب.</span> اضغط «مركز التدريب» واختار المخرج: الجوف، الحلق، اللسان، الشفتان، الخيشوم.</li>
+                <li><span className="mk-guide-t">اختار الحرف.</span> جوه المخرج هتلاقي أجزاءه، وتحت كل جزء حروفه. اضغط على الحرف.</li>
+                <li><span className="mk-guide-t">استمع للشيخ.</span> في صفحة الحرف اضغط «استماع للشيخ». شريط التشغيل بيظهر، وتقدر تقفله بـ«×» وترجّعه بـ«إظهار شريط التشغيل».</li>
+                <li><span className="mk-guide-t">سجّل نطقك.</span> اضغط «ابدأ التسجيل»، انطق زي ما سمعت، وبعدها «إيقاف التسجيل».</li>
+                <li><span className="mk-guide-t">قارن.</span> اسمع «صوت الشيخ» وبعدها «صوتي»، أو اضغط «تشغيل الاثنين بالتتابع» يشتغلوا ورا بعض.</li>
+                <li><span className="mk-guide-t">قيّم نفسك.</span> «أتقنته» لو نطقك زي الشيخ، أو «محتاج تدريب» لو محتاج تعيد.</li>
+                <li><span className="mk-guide-t">تابع تقدمك.</span> من «تقدمك» تشوف اللي أتقنته والنسبة، و«كمّل من حيث وقفت» يوديك على أول حرف لسه محتاج تدريب.</li>
+            </ol>
+            <p className="mk-guide-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان، ومحدش بيشوفه غيرك.</p>
+            <a className="mk-guide-start" href="#train">ابدأ التدريب</a>
+        </div>
+    );
+}
+
 // تقييم الطالب لنفسه: محفوظ في المتصفح بس (localStorage)، مفيش حسابات ولا رفع لأي مكان.
 type Assess = 'done' | 'need';
 type AssessMap = Record<string, Assess>;
@@ -948,6 +969,7 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                     {nextItem ? 'كمّل من حيث وقفت' : 'شوف تقدمك'}
                 </a>
                 <a className="mk-tc-prog-all" href="#progress">تقدمك</a>
+                <a className="mk-tc-prog-all" href="#guide">إزاي تستخدم الموقع</a>
             </div>
             <p className="mk-tc-lead">اختر المخرج، ثم الجزء، ثم الحرف اللي عايز تتدرب عليه.</p>
             <ul className="mk-tc-grid">
@@ -1410,6 +1432,7 @@ function AboutPage() {
         <div className="mk-lpage">
             <a className="mk-lpage-back" href="#">رجوع إلى الفهرس</a>
             <h2 className="mk-tc-h">عن المشروع</h2>
+            <p><a className="mk-lpage-link" href="#guide">إزاي تستخدم الموقع</a></p>
             <div className="mk-about-card">
                 <p>من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف تحت مخرجه مع بيت المتن الذي ذكره، وصورة مخرجه من لوحات الدرس، وتسجيل من سلسلة «تدريب اللسان على النطق بالحرف» بصوت الشيخ أيمن سويد، ثم صفات الحروف وأحكام التجويد والتفخيم والترقيق والتنبيهات وأحكام الراء وباب اللامات وأزمنة الحروف. اضغط زر التشغيل لتسمع.</p>
                 <p>الأبيات من متن الجزرية كما عرضها الشيخ في لوحاته، والصور والمقاطع الصوتية من دروسه المنشورة، أُعدّت للمراجعة الشخصية.</p>
@@ -1467,6 +1490,15 @@ export function App() {
     });
     const [assess, setAssess] = useState<AssessMap>(loadAssess);
     const onAssess = (id: string, v: Assess) => setAssess((m) => ({ ...m, [id]: m[id] === v ? undefined as any : v }));
+    // أول زيارة: نفتح صفحة الاستخدام تلقائيًا لو مفيش لينك محدد.
+    useEffect(() => {
+        let seen = '1';
+        try { seen = localStorage.getItem('mk-guide-seen') || ''; } catch (e) { seen = '1'; }
+        if (!location.hash && seen !== '1') location.replace('#guide');
+    }, []);
+    useEffect(() => {
+        if (hash === '#guide') { try { localStorage.setItem('mk-guide-seen', '1'); } catch (e) { /* لا شيء */ } }
+    }, [hash]);
     useEffect(() => {
         const onHash = () => setHash(location.hash);
         window.addEventListener('hashchange', onHash);
@@ -1488,6 +1520,7 @@ export function App() {
     const isTrainHome = hash === '#train';
     const isAbout = hash === '#about';
     const isProgress = hash === '#progress';
+    const isGuide = hash === '#guide';
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
     const countOf = (id: string) => {
         const g = groups.find((x) => x.id === id);
@@ -1513,6 +1546,7 @@ export function App() {
     if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
     if (isProgress) return shell(<ProgressPage assess={assess} />);
+    if (isGuide) return shell(<GuidePage />);
     if (isAbout) return shell(<AboutPage />);
     return shell(
         <>

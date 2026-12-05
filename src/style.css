@@ -465,3 +465,11 @@ body { background: var(--ds-page); }
 .mk-prog-glyph { font-size: 20px; width: 26px; text-align: center; }
 .mk-prog-name { flex: 1 1 auto; font-size: 14.5px; }
 .mk-prog-st { font-size: 12px; color: var(--ds-ink-2); }
+
+/* صفحة الاستخدام */
+.mk-guide-list { counter-reset: g; list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.mk-guide-list li { counter-increment: g; position: relative; padding: 11px 42px 11px 12px; border: 1px solid var(--ds-hairline); border-radius: 14px; font-size: 14.5px; line-height: 1.75; color: var(--ds-ink); }
+.mk-guide-list li::before { content: counter(g); position: absolute; inset-inline-start: 10px; top: 11px; width: 22px; height: 22px; border-radius: 50%; background: var(--ds-teal); color: #fff; font-size: 12.5px; display: grid; place-items: center; }
+.mk-guide-t { font-weight: 700; }
+.mk-guide-note { font-size: 13px; color: var(--ds-ink-2); margin: 0 0 14px; }
+.mk-guide-start { display: block; text-align: center; font: inherit; font-size: 15px; padding: 12px; border-radius: 999px; background: var(--ds-teal); color: #fff; text-decoration: none; }
