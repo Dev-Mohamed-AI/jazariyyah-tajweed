@@ -103,10 +103,44 @@ export const tnJeemR = './images/ep28-jeemR.jpg';
 export const tnBaaSakin = './images/ep28-baasakin.jpg';
 export const tnArd = './images/ep28-ard.jpg';
 export const tnHarka = './images/ep28-harka.jpg';
-export const tnQadQamat = './images/ep28-qadqamat.jpg';
 export const rJumal = './images/ep29-jumal.jpg';
 export const rTarqiq = './images/ep29-tarqiq.jpg';
 export const rFirq = './images/ep29-firq.jpg';
 export const rSabia = './images/ep29-sabia.jpg';
 export const rFarun = './images/ep29-farun.jpg';
 export const rMisr = './images/ep29-misr.jpg';
+
+// صفحات كتاب «مخارج الحروف العربية» للشيخ أيمن رشدي سويد (معهد الغوثاني)، مقصوصة صفحة لكل مخرج/حرف.
+export const bookPages: Record<string, string> = {
+    overview: './images/book/00-overview.jpg',
+    jawfAlif: './images/book/jawf-alif.jpg',
+    jawfWaw: './images/book/jawf-waw.jpg',
+    jawfYa: './images/book/jawf-ya.jpg',
+    halqHamzaHa: './images/book/halq-hamza-ha.jpg',
+    halqAinHaa: './images/book/halq-ain-haa.jpg',
+    halqGhainKha: './images/book/halq-ghain-kha.jpg',
+    lisanQaf: './images/book/lisan-qaf.jpg',
+    lisanKaf: './images/book/lisan-kaf.jpg',
+    lisanJeem: './images/book/lisan-jeem.jpg',
+    lisanSheen: './images/book/lisan-sheen.jpg',
+    lisanYa: './images/book/lisan-ya-ghair-maddiyya.jpg',
+    lisanDaad: './images/book/lisan-daad.jpg',
+    lisanDaadPalate: './images/book/lisan-daad-palate.jpg',
+    lisanLam: './images/book/lisan-lam.jpg',
+    lisanNun: './images/book/lisan-nun.jpg',
+    lisanRaMuraqqaqa: './images/book/lisan-ra-muraqqaqa.jpg',
+    lisanRaMufakhkhama: './images/book/lisan-ra-mufakhkhama.jpg',
+    tipTa: './images/book/tip-ta.jpg',
+    tipDalTaa: './images/book/tip-dal-taa.jpg',
+    tipSaad: './images/book/tip-saad.jpg',
+    tipSeenZay: './images/book/tip-seen-zay.jpg',
+    tipZha: './images/book/tip-zha.jpg',
+    tipDhalTha: './images/book/tip-dhal-tha.jpg',
+    shafaFa: './images/book/shafa-fa.jpg',
+    shafaWaw: './images/book/shafa-waw.jpg',
+    shafaMim: './images/book/shafa-mim.jpg',
+    shafaBa: './images/book/shafa-ba.jpg',
+    khayshumNun: './images/book/khayshum-nun.jpg',
+    khayshumMim: './images/book/khayshum-mim.jpg',
+};
+export const BOOK_SOURCE = 'من كتاب «مخارج الحروف العربية» للشيخ أيمن رشدي سويد، معهد الغوثاني للدراسات القرآنية';
