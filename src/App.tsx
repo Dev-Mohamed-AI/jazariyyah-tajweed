@@ -1233,6 +1233,9 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
 }
 
 // سطر هادي في آخر صفحة الحرف: نسخ الرابط وبلّغ عن خطأ.
+const REPORT_HREF = 'https://docs.google.com/forms/d/e/1FAIpQLSeHLkBuywBu6qmks7Qg7bT5Yel0DmeoXuNcPlqnG_dAot2fEQ/viewform?usp=pp_url&entry.583950456=%D8%AE%D8%B7%D8%A3+%D9%81%D9%8A+%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89';
+const SUGGEST_HREF = 'https://docs.google.com/forms/d/e/1FAIpQLSeHLkBuywBu6qmks7Qg7bT5Yel0DmeoXuNcPlqnG_dAot2fEQ/viewform?usp=pp_url&entry.583950456=%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD';
+
 function PageFoot({ letter }: { letter: Letter }) {
     const [copied, setCopied] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -1256,13 +1259,11 @@ function PageFoot({ letter }: { letter: Letter }) {
         else exec();
     };
     const link = window.location.origin + window.location.pathname + '#letter-' + letter.id;
-    const reportHref = 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent('خطأ في: ' + letter.name) + '&body=' + encodeURIComponent('البند: ' + letter.name + '\nالرابط: ' + link + '\n\nوصف الخطأ:\n');
-    const suggestHref = 'https://wa.me/201024538257?text=' + encodeURIComponent('اقتراح لصفحة الجزرية\nالبند: ' + letter.name + '\nالرابط: ' + link + '\n\nاقتراحي:\n');
     return (
         <div className="mk-letter-foot">
             <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
-            <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
-            <a className="mk-foot-btn" href={suggestHref} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
+            <a className="mk-foot-btn" href={REPORT_HREF} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
+            <a className="mk-foot-btn" href={SUGGEST_HREF} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
         </div>
     );
 }
@@ -1292,13 +1293,6 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
             window.setTimeout(() => { if (!settled) onExec(); }, 1200);
         } else onExec();
     };
-    const reportHref = (() => {
-        const url = window.location.origin + window.location.pathname + '#i-' + letter.id;
-        const title = `خطأ في: ${letter.name}`;
-        const body = `البند: ${letter.name}\nالرابط: ${url}\n\nوصف الخطأ:\n`;
-        return 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    })();
-    const suggestHref = 'https://wa.me/201024538257?text=' + encodeURIComponent('اقتراح لصفحة الجزرية\nالبند: ' + letter.name + '\nالرابط: ' + window.location.origin + window.location.pathname + '#i-' + letter.id + '\n\nاقتراحي:\n');
     const hasHusary = !!clips['husary-' + letter.id];
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
@@ -1337,8 +1331,8 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
             </div>
             <div className="mk-letter-foot">
                 <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
-                <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
-                <a className="mk-foot-btn" href={suggestHref} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
+                <a className="mk-foot-btn" href={REPORT_HREF} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
+                <a className="mk-foot-btn" href={SUGGEST_HREF} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
             </div>
         </div>
     );
