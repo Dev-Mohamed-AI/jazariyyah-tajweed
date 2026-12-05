@@ -458,6 +458,7 @@ body { background: var(--ds-page); }
 
 /* سطر المصدر تحت الرسم */
 .mk-plate-src { max-width: 500px; margin: 6px auto 0; font-size: 11px; line-height: 1.7; color: var(--ds-ink-3); text-align: center; }
+.mk-plate-note { max-width: 520px; margin: 8px auto 0; font-size: 12.5px; line-height: 1.95; color: var(--ds-ink-2); text-align: center; }
 
 /* كارت التدريب: استمع، سجّل، قارن */
 .mk-train { border: 1px solid var(--ds-hairline); border-radius: 18px; padding: 16px; margin: 16px 0; }

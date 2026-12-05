@@ -113,6 +113,9 @@ export const rMisr = './images/ep29-misr.jpg';
 // صفحات كتاب «مخارج الحروف العربية» للشيخ أيمن رشدي سويد (معهد الغوثاني)، مقصوصة صفحة لكل مخرج/حرف.
 export const bookPages: Record<string, string> = {
     overview: './images/book/00-overview.jpg',
+    lisanSections: './images/book/lisan-sections.jpg',
+    asnan32: './images/book/asnan-32.jpg',
+    hanakAala: './images/book/hanak-aala.jpg',
     jawfAlif: './images/book/jawf-alif.jpg',
     jawfWaw: './images/book/jawf-waw.jpg',
     jawfYa: './images/book/jawf-ya.jpg',
