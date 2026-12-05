@@ -546,13 +546,29 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
 }
 
 function LetterBlock({ letter }: { letter: Letter }) {
+    const [copied, setCopied] = useState(false);
+    const copyLink = () => {
+        const url = window.location.origin + window.location.pathname + '#i-' + letter.id;
+        const done = () => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); };
+        const fallback = () => {
+            const ta = document.createElement('textarea');
+            ta.value = url; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) { }
+            document.body.removeChild(ta); done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(fallback);
+        else fallback();
+    };
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
     return (
         <div className="mk-letter" id={`i-${letter.id}`}>
             <div className="mk-head">
                 <div className="mk-titles">
-                    <div className="mk-name">{letter.name}</div>
+                    <div className="mk-name-row">
+                        <span className="mk-name">{letter.name}</span>
+                        <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : 'نسخ الرابط'}</button>
+                    </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <div className="mk-makhraj">{letter.note}</div>
                 </div>
@@ -641,6 +657,8 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         e.preventDefault();
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + 'g-' + g.id);
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + id);
         setOpen(false);
     };
     const query = normText(q);
