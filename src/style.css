@@ -166,7 +166,8 @@ body { background: var(--ds-page); }
 .mk-index-items a {
     display: block;
     padding: 3px 4px;
-    font-size: 13px;
+    font-size: 15px;
+    line-height: 1.55;
     color: #4a4a44;
     text-decoration: none;
 }
