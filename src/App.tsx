@@ -405,16 +405,12 @@ const groupsRaw: MakhrajGroup[] = [
     },
 ];
 
-// «قواعد الأداء»: باب التجويد باسمه الجديد، و«ختام باب التجويد» بند جوّاه
+// «قواعد الأداء»: باب التجويد باسمه الجديد، وبنود ختامه بنود جوّاه
 const tajweedGroup = groupsRaw.find((g) => g.id === 'tajweed');
 const khatmGroup = groupsRaw.find((g) => g.id === 'khatm');
 if (tajweedGroup && khatmGroup) {
     tajweedGroup.title = 'قواعد الأداء';
-    tajweedGroup.subs.push({
-        id: 'khatm-bab',
-        title: 'ختام باب التجويد',
-        letters: khatmGroup.subs.flatMap((s) => s.letters),
-    });
+    khatmGroup.subs.forEach((sub) => tajweedGroup.subs.push(sub));
     groupsRaw.splice(groupsRaw.indexOf(khatmGroup), 1);
 }
 const groups: MakhrajGroup[] = groupsRaw;
