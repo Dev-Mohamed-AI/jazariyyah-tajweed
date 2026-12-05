@@ -133,6 +133,8 @@ body { background: var(--ds-page); }
 .mk-plate img {
     display: block;
     width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
     height: auto;
     background: var(--mk-plate);
     border-radius: 10px;
@@ -406,3 +408,6 @@ body { background: var(--ds-page); }
 
 /* جوه صفحة الحرف: البند مش محتاج كارت جوه كارت */
 .mk-lpage-sec .mk-letter { border: 0; padding: 0; margin: 0; background: transparent; border-radius: 0; }
+
+/* سطر المصدر تحت الرسم */
+.mk-plate-src { max-width: 500px; margin: 6px auto 0; font-size: 11px; line-height: 1.7; color: var(--ds-ink-3); text-align: center; }

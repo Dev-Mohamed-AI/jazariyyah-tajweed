@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
 import { clips, AUDIO_VER } from './audio';
+import { bookPages, BOOK_SOURCE } from './images';
 
 // كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُطلب عند الضغط فقط.
 function useClipUrl(id: string) {
@@ -111,7 +112,7 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'حافة اللسان',
                 letters: [
                     { id: 'daad', glyph: 'ض', name: 'الضاد', verse: 'وَالضَّادُ مِنْ حَافَتِهِ إِذْ وَلِيَا الْأَضْرَاسَ مِنْ أَيْسَرَ أَوْ يُمْنَاهَا', part: 'وَالضَّادُ مِنْ حَافَتِهِ', note: 'حرف الضاد يخرج من حافة اللسان اليمنى أو اليسرى أو منهما معًا، مع ما يجاورها من الأضراس العليا. وكل هذه المنطقة تنقفل كلها، ولا يبقى مجال للصوت أن يمر؛ فلما ينقفل، الهواء الخارج من القصبة الهوائية يدفع اللسان، ويصير خلف اللسان هواء ضاغط بقوة ضاغطة، فيضغط الهواء اللسان قليلًا إلى الأمام، فيندفع رأس اللسان إلى منطقة التقاء اللحم بالأسنان من الداخل، فكمية الهواء المحجوزة خلف اللسان تستطيل وتربو وتزيد، ومن هنا جاءت صفة الاستطالة.', img: [lisanDaad], alt: 'لوحة الدرس: مخرج الضاد من حافة اللسان', episode: 8 },
-                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', plateCaptions: ['صورة مخرج اللام: من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى', 'صورة شكل اللسان عند النطق باللام المفخمة والمرققة'], episode: 9 },
+                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', plateCaptions: ['صورة مخرج اللام'], episode: 9 },
                 ],
             },
                         {
@@ -119,7 +120,7 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'طرف اللسان: النون والراء',
                 letters: [
                     { id: 'nun', glyph: 'ن', name: 'النون', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ', note: 'النون تخرج من طرف اللسان مع ما يحاذيه من اللثة تحت مخرج اللام بقليل، ويصاحبها غنة من الخيشوم؛ والنون نصفان: نصف مكمل وهو الجزء الفموي أو اللساني، ونصف مكمل وهو الجزء الخيشومي يعني الغنة، ومجموع هذين الجزئين يشكل حرف النون.', img: [lisanNun], alt: 'لوحة الدرس: مخرج النون من طرف اللسان', episode: 9 },
-                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['صورة مخرج الراء: من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون', 'صورة الفجوة التي يمر منها جزء الصوت عند نطق الراء'], episode: 9 },
+                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ أَدْخِلُوا', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['صورة مخرج الراء المرققة', 'صورة مخرج الراء المفخمة'], episode: 9 },
                 ],
             },
             {
@@ -640,6 +641,22 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
     );
 }
 
+
+// صفحة الكتاب لكل حرف: هي الرسم الأساسي بدل لوحة الفيديو.
+const BOOK_FOR_LETTER: Record<string, string[]> = {
+    alif: ['jawfAlif'], waw: ['jawfWaw'], yamadd: ['jawfYa'],
+    hamza: ['halqHamzaHa'], ha: ['halqHamzaHa'],
+    ain: ['halqAinHaa'], haa: ['halqAinHaa'],
+    ghain: ['halqGhainKha'], kha: ['halqGhainKha'],
+    qaf: ['lisanQaf'], kaf: ['lisanKaf'], jeem: ['lisanJeem'], sheen: ['lisanSheen'], ya: ['lisanYa'],
+    daad: ['lisanDaad'], lam: ['lisanLam'], nun: ['lisanNun'],
+    ra: ['lisanRaMuraqqaqa', 'lisanRaMufakhkhama'],
+    ta: ['tipTa'], dal: ['tipDalTaa'], taa: ['tipDalTaa'],
+    saad: ['tipSaad'], seen: ['tipSeenZay'], zay: ['tipSeenZay'],
+    zha: ['tipZha'], dhal: ['tipDhalTha'], tha: ['tipDhalTha'],
+    fa: ['shafaFa'], waw2: ['shafaWaw'], ba: ['shafaBa'], mim: ['shafaMim'],
+};
+
 const MAKHRAJ_GROUPS = ['jawf', 'halq', 'lisan', 'shafatain', 'khaishoum'];
 function plateLabel(groupId: string, name: string) {
     if (MAKHRAJ_GROUPS.indexOf(groupId) !== -1) return 'صورة مخرج ' + name;
@@ -768,6 +785,8 @@ function MakhrajPage({ groupId }: { groupId: string }) {
             <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
             <h2 className="mk-tc-h">{g.title}</h2>
             {g.note ? <p className="mk-tc-lead">{g.note}</p> : null}
+            <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
+            <div className="mk-plate-src">{BOOK_SOURCE}</div>
             {g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
                     <h3 className="mk-lpage-h">{sub.title}</h3>
@@ -908,15 +927,16 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
-            {letter.img.map((src, i) => (
+            {(BOOK_FOR_LETTER[letter.id] || []).map((k, i, arr) => (
                 <Plate
-                    key={i}
-                    src={src}
+                    key={k}
+                    src={bookPages[k]}
                     alt={letter.alt}
-                    caption={(letter.plateCaptions && letter.plateCaptions[i]) || plate || letter.name}
+                    caption={(arr.length > 1 && letter.plateCaptions && letter.plateCaptions[i]) || plate || letter.name}
                     eager={!!(letter as any).eager && i === 0}
                 />
             ))}
+            {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
