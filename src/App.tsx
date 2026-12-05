@@ -475,6 +475,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const modelRef = useRef<HTMLAudioElement>(null);
     const recRef = useRef<MediaRecorder | null>(null);
     const inSequence = useRef(false); // هل شغالين «الاثنين بالتتابع»؟
+    const seqTimer = useRef<number | null>(null); // مؤقت التشغيل المؤجل بعد نهاية النموذج
     const alive = useRef(true);
     const barRef = useRef<'sheikh' | 'model' | 'mine' | null>(null);
     const [mine, setMine] = useState('');           // رابط تسجيلك المؤقت
@@ -484,6 +485,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const [pos, setPos] = useState(0);
     const [dur, setDur] = useState(0);
     const [playing, setPlaying] = useState(false);
+    const [seqMsg, setSeqMsg] = useState('');
 
     // لما تخرج من الصفحة: اقفل الميكروفون.
     useEffect(() => {
@@ -491,6 +493,21 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         return () => {
             alive.current = false;
             if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop();
+        };
+    }, []);
+    // التشغيل المؤجل بيتلغي لو الصفحة اتخفت أو المستخدم خرج منها.
+    useEffect(() => {
+        const cancel = () => {
+            if (seqTimer.current !== null) { clearTimeout(seqTimer.current); seqTimer.current = null; }
+            inSequence.current = false;
+        };
+        const onVis = () => { if (document.hidden) cancel(); };
+        document.addEventListener('visibilitychange', onVis);
+        window.addEventListener('pagehide', cancel);
+        return () => {
+            document.removeEventListener('visibilitychange', onVis);
+            window.removeEventListener('pagehide', cancel);
+            cancel();
         };
     }, []);
     // امسح التسجيل القديم من الذاكرة لما يتغير.
@@ -505,12 +522,40 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const elFor = (v: 'sheikh' | 'model' | 'mine') => (v === 'mine' ? mineRef.current : v === 'model' ? modelRef.current : sheikhRef.current);
     const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
 
+    const cancelSeq = () => {
+        if (seqTimer.current !== null) { clearTimeout(seqTimer.current); seqTimer.current = null; }
+    };
+    // نهاية النموذج: استنى نص ثانية وبعدين شغّل تسجيل المستخدم.
+    const runSequence = () => {
+        cancelSeq();
+        const next = mineRef.current;
+        if (!mine || !next || !next.getAttribute('src')) {
+            inSequence.current = false;
+            setSeqMsg('مفيش تسجيل لسه. سجّل نطقك في الخطوة ٢، وبعدها شغّل الاثنين ورا بعض.');
+            return;
+        }
+        setSeqMsg('النموذج خلص، تسجيلك جاي بعد نص ثانية...');
+        seqTimer.current = window.setTimeout(() => {
+            seqTimer.current = null;
+            if (!alive.current) return;
+            const el = mineRef.current;
+            if (!el || !el.getAttribute('src')) {
+                inSequence.current = false;
+                setSeqMsg('التسجيل مش موجود. سجّل تاني وشغّل الاثنين ورا بعض.');
+                return;
+            }
+            setSeqMsg('');
+            play('mine');
+        }, 500);
+    };
+
     // المقارنة بتحصل مع نموذج الحرف؛ ولو الحرف مالوش نموذج نرجع للتسجيل الكامل.
     const refKind: 'sheikh' | 'model' = model ? 'model' : 'sheikh';
 
     const play = (which: 'sheikh' | 'model' | 'mine', sequence = false) => {
         const el = elFor(which);
         if (!el) return;
+        cancelSeq();
         pauseAll();
         inSequence.current = sequence;
         openBar(which);
@@ -577,7 +622,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     };
 
     return (
-        <section className="mk-train">
+        <section className="mk-train" onClickCapture={() => { cancelSeq(); inSequence.current = false; }}>
             <h3 className="mk-train-title">تدريب {title}</h3>
 
             <div className="mk-train-step">
@@ -612,6 +657,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                 <button type="button" className="mk-train-btn is-main" onClick={recording ? stop : start}>
                     {recording ? 'إيقاف التسجيل' : mine ? 'سجّل من جديد' : 'ابدأ التسجيل'}
                 </button>
+                <p className="mk-train-instr">ردّد كل اللي سمعته في النموذج</p>
                 {error ? <p className="mk-train-note" role="alert">{error}</p> : null}
             </div>
 
@@ -622,6 +668,8 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                     <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play('mine')}>صوتي</button>
                 </div>
                 <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play(refKind, true)}>تشغيل الاثنين بالتتابع</button>
+                {!mine ? <p className="mk-train-note">سجّل نطقك الأول في الخطوة ٢، وبعدها تقدر تشغّل الاتنين ورا بعض.</p> : null}
+                {seqMsg ? <p className="mk-train-note" role="status">{seqMsg}</p> : null}
                 <p className="mk-train-note">المقارنة بتحصل مع نموذج الحرف (المقطع القصير) مش مع التسجيل الكامل. تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
             </div>
 
@@ -638,13 +686,13 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                    onPlay={() => onPlay('sheikh')} onPause={() => onPause('sheikh')}
                    onTimeUpdate={onTime('sheikh')} onLoadedMetadata={onMeta('sheikh')}
                    onEnded={() => {
-                       if (inSequence.current) play('mine');
+                       if (inSequence.current) runSequence();
                        else onPause('sheikh');
                    }} />
             <audio ref={modelRef} src={model || undefined} preload="none"
                    onPlay={() => onPlay('model')} onPause={() => onPause('model')}
                    onTimeUpdate={onTime('model')} onLoadedMetadata={onMeta('model')}
-                   onEnded={() => onPause('model')} />
+                   onEnded={() => { if (inSequence.current) runSequence(); else onPause('model'); }} />
             <audio ref={mineRef} src={mine || undefined}
                    onPlay={() => onPlay('mine')} onPause={() => onPause('mine')}
                    onTimeUpdate={onTime('mine')} onLoadedMetadata={onMeta('mine')}
