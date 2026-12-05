@@ -27,6 +27,8 @@ body { background: var(--ds-page); }
     cursor: pointer;
 }
 .mk-copy:hover { background: #eaf4ef; }
+.mk-report { color: var(--ds-ink-2); text-decoration: none; }
+.mk-report:hover { background: #f3f1ec; color: var(--ds-ink); }
 .mk-makhraj { font-size: 13px; color: var(--ds-ink-2); margin-top: 2px; }
 .mk-player { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 14px; }
 .mk-player audio { display: none; }
