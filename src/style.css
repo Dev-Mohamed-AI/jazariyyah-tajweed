@@ -525,3 +525,6 @@ body { background: var(--ds-page); }
 
 /* سطر توضيحي صغير تحت عنوان القسم في صفحة الحرف */
 .mk-lpage-lead { margin: 0 0 10px; font-size: 13px; color: var(--ds-ink-2); line-height: 1.7; }
+.mk-rec-live { display: flex; align-items: center; gap: 8px; opacity: 1; font-weight: 600; }
+.mk-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #e5484d; animation: mk-rec-pulse 1s infinite; }
+@keyframes mk-rec-pulse { 50% { opacity: .25; } }
