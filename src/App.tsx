@@ -652,6 +652,53 @@ function plateLabel(groupId: string, name: string) {
     return 'صورة ' + name;
 }
 
+// صفحة الحرف: بند المخرج + صفاته من بنود باب الصفات نفسها (نفس المصدر، فأي تصحيح يظهر في المكانين).
+const LETTER_SIFAT: Record<string, string[]> = {
+    qaf: ['jahr', 'shidda', 'istila', 'infitah', 'qalqala', 'ismat'],
+};
+
+function findItem(id: string): { letter: Letter; group: MakhrajGroup } | null {
+    for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g };
+    return null;
+}
+
+function LetterPage({ letterId }: { letterId: string }) {
+    const hit = findItem(letterId);
+    if (!hit) return <Caption>الحرف غير موجود.</Caption>;
+    const letter = hit.letter;
+    const group = hit.group;
+    const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    return (
+        <div className="mk-lpage">
+            <a className="mk-lpage-back" href={'#g-' + group.id}>رجوع إلى {group.title}</a>
+            <div className="mk-lpage-hero">
+                <span className="mk-lpage-glyph">{letter.glyph}</span>
+                <div>
+                    <h2 className="mk-lpage-name">{letter.name}</h2>
+                    <div className="mk-lpage-ep">الحلقة {letter.episode}</div>
+                </div>
+            </div>
+            <div className="mk-lpage-sec">
+                <h3 className="mk-lpage-h">المخرج</h3>
+                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} />
+            </div>
+            <div className="mk-lpage-sec">
+                <h3 className="mk-lpage-h">صفاته من كلام الشيخ</h3>
+                <ul className="mk-lpage-sifat">
+                    {sifat.map((x) => (
+                        <li key={x.letter.id}>
+                            <a className="mk-lpage-sifa" href={'#i-' + x.letter.id}>
+                                <span className="mk-lpage-sifa-name">{x.letter.name}</span>
+                                <span className="mk-lpage-sifa-note">{x.letter.note}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    );
+}
+
 function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
     const [copied, setCopied] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -693,6 +740,7 @@ function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
                     <div className="mk-name-row">
                         <span className="mk-name">{letter.name}</span>
                         <button type="button" className="mk-copy" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
+                        {LETTER_SIFAT[letter.id] ? <a className="mk-copy mk-lpage-link" href={'#letter-' + letter.id}>صفحة الحرف</a> : null}
                         <a
                             className="mk-copy mk-report"
                             href={reportHref}
@@ -985,6 +1033,13 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
 }
 
 export function App() {
+    const [hash, setHash] = useState(typeof location !== 'undefined' ? location.hash : '');
+    useEffect(() => {
+        const onHash = () => setHash(location.hash);
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
+    const lm = /^#letter-(.+)$/.exec(hash);
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
     const countOf = (id: string) => {
         const g = groups.find((x) => x.id === id);
@@ -993,6 +1048,13 @@ export function App() {
     const huruf = countOf('halq') + countOf('lisan') + countOf('shafatain');
     const madd = countOf('jawf');
     const sifatCount = countOf('sifat');
+    if (lm) {
+        return (
+            <FileCard lang="ar" dir="rtl">
+                <LetterPage letterId={lm[1]} />
+            </FileCard>
+        );
+    }
     return (
         <FileCard lang="ar" dir="rtl">
             <ChapterIndex groups={groups} />

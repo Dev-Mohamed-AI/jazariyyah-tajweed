@@ -302,3 +302,19 @@ body { background: var(--ds-page); }
 /* موبايل: شريط التقدم يأخذ عرضًا أساسيًا فيسطر معه باقي الأدوات بدل ما يصغر لدرجة نقطة */
 .mk-player { flex-wrap: wrap; }
 .mk-track { flex: 1 1 120px; }
+
+/* صفحة الحرف */
+.mk-lpage { padding: 4px 0 26px; }
+.mk-lpage-back { display: inline-block; margin: 6px 0 12px; font-size: 13px; color: #1f6f5c; text-decoration: none; }
+.mk-lpage-hero { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; }
+.mk-lpage-glyph { font-size: 46px; line-height: 1; color: #1f6f5c; border: 2px solid #cfe3dd; border-radius: 14px; padding: 6px 16px; background: #f6fbf9; }
+.mk-lpage-name { margin: 0; font-size: 24px; }
+.mk-lpage-ep { margin-top: 4px; font-size: 12px; color: #6b7b76; }
+.mk-lpage-sec { margin-top: 18px; }
+.mk-lpage-h { margin: 0 0 10px; font-size: 16px; color: #1f6f5c; border-bottom: 1px solid #e3ede9; padding-bottom: 6px; }
+.mk-lpage-sifat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mk-lpage-sifa { display: block; padding: 10px 12px; border: 1px solid #e3ede9; border-radius: 12px; background: #fbfdfc; text-decoration: none; color: inherit; }
+.mk-lpage-sifa:active { background: #f2f8f5; }
+.mk-lpage-sifa-name { display: block; font-weight: 700; font-size: 14px; color: #1f6f5c; margin-bottom: 4px; }
+.mk-lpage-sifa-note { display: block; font-size: 13px; line-height: 1.85; color: #33413d; }
+.mk-lpage-link { text-decoration: none; }
