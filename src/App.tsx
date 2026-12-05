@@ -456,7 +456,7 @@ function stopOthers(el: HTMLAudioElement) {
     });
 }
 
-const RATES = [0.75, 1, 1.25, 1.5];
+const RATES = [0.5, 0.75, 1, 1.25, 1.5];
 let GLOBAL_RATE = 1;
 const rateSubs = new Set<(r: number) => void>();
 function useGlobalRate(): [number, (r: number) => void] {
@@ -466,6 +466,140 @@ function useGlobalRate(): [number, (r: number) => void] {
         return () => { rateSubs.delete(setR); };
     }, []);
     return [r, (v: number) => { GLOBAL_RATE = v; rateSubs.forEach((f) => f(v)); }];
+}
+
+// شريط تقدّم قابل للسحب بالإصبع والماوس.
+function Scrubber({ pct, onSeek, className }: { pct: number; onSeek: (p: number) => void; className?: string }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const dragging = useRef(false);
+    const apply = (clientX: number) => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        onSeek(Math.min(1, Math.max(0, (clientX - r.left) / r.width)));
+    };
+    const down = (e: React.PointerEvent<HTMLDivElement>) => {
+        dragging.current = true;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+        apply(e.clientX);
+    };
+    const move = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (!dragging.current) return;
+        e.preventDefault();
+        apply(e.clientX);
+    };
+    const up = (e: React.PointerEvent<HTMLDivElement>) => {
+        dragging.current = false;
+        try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+    return (
+        <div
+            ref={ref}
+            className={'mk-scrub' + (className ? ' ' + className : '')}
+            role="slider"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(pct)}
+            tabIndex={0}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+            onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); onSeek(Math.max(0, pct / 100 - 0.02)); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); onSeek(Math.min(1, pct / 100 + 0.02)); }
+            }}
+        >
+            <span className="mk-scrub-rail" aria-hidden="true" />
+            <span className="mk-scrub-fill" style={{ width: pct + '%' }} aria-hidden="true" />
+            <span className="mk-scrub-knob" style={{ left: pct + '%' }} aria-hidden="true" />
+        </div>
+    );
+}
+
+// قائمة السرعة.
+function RateMenu({ rate, onRate }: { rate: number; onRate: (r: number) => void }) {
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (!open) return;
+        const close = () => setOpen(false);
+        window.addEventListener('pointerdown', close);
+        return () => window.removeEventListener('pointerdown', close);
+    }, [open]);
+    return (
+        <div className="mk-rate" onPointerDown={(e) => e.stopPropagation()}>
+            <button
+                type="button"
+                className={'mk-tool' + (rate !== 1 ? ' is-on' : '')}
+                aria-haspopup="true"
+                aria-expanded={open}
+                aria-label="سرعة التشغيل"
+                title="سرعة التشغيل"
+                onClick={() => setOpen((v) => !v)}
+            >{rate}×</button>
+            {open ? (
+                <div className="mk-rate-menu" role="menu">
+                    {RATES.map((r) => (
+                        <button
+                            key={r}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={r === rate}
+                            className={'mk-rate-opt' + (r === rate ? ' is-on' : '')}
+                            onClick={() => { onRate(r); setOpen(false); }}
+                        >{r}×</button>
+                    ))}
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+// زرار التكرار بأيقونة.
+function LoopButton({ loop, onToggle }: { loop: boolean; onToggle: () => void }) {
+    return (
+        <button
+            type="button"
+            className={'mk-tool mk-tool-ic' + (loop ? ' is-on' : '')}
+            aria-pressed={loop}
+            aria-label="تكرار المقطع"
+            title="تكرار المقطع"
+            onClick={onToggle}
+        >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 2.5l3.5 3.5L17 9.5" />
+                <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13" />
+                <path d="M7 21.5L3.5 18 7 14.5" />
+                <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13" />
+            </svg>
+        </button>
+    );
+}
+
+// مواضع فصل الشطرين في الأبيات (عدد كلمات الشطر الأول).
+const VERSE_SPLIT: { [k: string]: number } = {
+    "فَأَلِفُ الْجَوْفِ وَأُخْتَاهَا وَهِيَ حُرُوفُ مَدٍّ لِلْهَوَاءِ تَنْتَهِي": 4,
+    "وَالضَّادُ مِنْ حَافَتِهِ إِذْ وَلِيَا لَاضْرَاسَ مِنْ أَيْسَرَ أَوْ يُمْنَاهَا": 5,
+    "وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ": 5,
+    "وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا": 5,
+    "وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى": 2,
+    "وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا": 4,
+    "وَمِنْ بَطْنِ الشَّفَهْ فَالْفَا مَعَ اطْرَافِ الثَّنَايَا الْمُشْرِفَهْ": 3,
+    "وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا قَبْلَهُمَا": 4,
+    "وَالِانْحِرَافُ صُحِّحَا فِي اللَّامِ وَالرَّا": 2,
+    "وَهُوَ إِعْطَاءُ الْحُرُوفِ حَقَّهَا مِنْ صِفَةٍ لَهَا وَمُسْتَحَقَّهَا": 4,
+    "وَرَدُّ كُلِّ وَاحِدٍ لِأَصْلِهِ وَاللَّفْظُ فِي نَظِيرِهِ كَمِثْلِهِ": 4,
+    "فَرَقِّقَنْ مُسْتَفِلًا مِنْ أَحْرُفِ وَحَاذِرَنْ تَفْخِيمَ لَفْظِ الْأَلِفِ": 4,
+    "وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ": 5,
+    "وَفَخِّمِ اللَّامَ مِنِ اسْمِ اللَّهِ عَنْ فَتْحٍ اَوْ ضَمٍّ كَعَبْدُ اللَّهِ": 5,
+    "وَالْقَافُ أَقْصَى اللِّسَانِ فَوْقُ ثُمَّ الْكَافُ أَسْفَلُ": 4,
+};
+function verseHalves(v: string): string[] {
+    const k = VERSE_SPLIT[v];
+    if (!k) return [v];
+    const w = v.split(' ');
+    if (k <= 0 || k >= w.length) return [v];
+    return [w.slice(0, k).join(' '), w.slice(k).join(' ')];
 }
 
 const fmtR = (x: number) => fmtTime(Math.round(x));
@@ -522,6 +656,8 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const [dur, setDur] = useState(0);
     const [durs, setDurs] = useState<{ ref: number; mine: number }>({ ref: 0, mine: 0 });
     const [playing, setPlaying] = useState(false);
+    const [loop, setLoop] = useState(false);
+    const [rate, setRate] = useGlobalRate();
 
     // المقارنة بتحصل مع نموذج الحرف؛ ولو الحرف مالوش نموذج نرجع للتسجيل الكامل.
     const refKind: 'sheikh' | 'model' = model ? 'model' : 'sheikh';
@@ -687,11 +823,9 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         if (v) elsFor(v).forEach((e) => e.pause());
         openBar(null);
     };
-    const seek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const seekTo = (p: number) => {
         const v = barRef.current;
         if (!v || !dur) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
         if (v === 'seq') {
             const refEl = refKind === 'model' ? modelRef.current : sheikhRef.current;
             const dr = durOf(refEl, false);
@@ -762,6 +896,14 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         if (typeof indexedDB !== 'undefined') recPut('take-' + title, null).catch(() => {});
     };
 
+    useEffect(() => {
+        const els = [sheikhRef.current, modelRef.current, mineRef.current];
+        els.forEach((el) => { if (el) el.loop = loop && barRef.current !== 'seq'; });
+    }, [loop, mine, bar]);
+    useEffect(() => {
+        const els = [sheikhRef.current, modelRef.current, mineRef.current];
+        els.forEach((el) => { if (el) el.playbackRate = rate; });
+    }, [rate, mine, bar]);
     const onAudio = () => { syncPlaying(); syncPos(); refreshDur(); };
     const onEnd = (which: 'ref' | 'mine') => () => {
         if (barRef.current === 'seq' && seqPhase.current === which) {
@@ -790,10 +932,10 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
                             )}
                         </button>
-                        <div className="mk-train-track" onClick={seek} role="presentation">
-                            <div className="mk-train-fill" style={{ width: pct + '%' }} />
-                        </div>
+                        <Scrubber pct={pct} onSeek={seekTo} className="mk-train-track" />
                         <span className="mk-train-time">{fmtR(pos)} / {fmtR(dur)}</span>
+                        <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
+                        <RateMenu rate={rate} onRate={setRate} />
                         <span className="mk-train-src">{bar === 'seq' ? 'النموذج وصوتي' : bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
                         <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
                     </div>
@@ -875,13 +1017,11 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
     const [rate, setRate] = useGlobalRate();
     useEffect(() => { const a = audioRef.current; if (a) a.loop = loop; }, [loop, armed]);
     useEffect(() => { const a = audioRef.current; if (a) a.playbackRate = rate; }, [rate, armed]);
-    const nextRate = () => setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]);
-    const seek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const seekTo = (p: number) => {
         const a = audioRef.current;
         if (!a || !dur) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        a.currentTime = p * dur;
+        const d = isFinite(a.duration) && a.duration > 0 ? a.duration : dur;
+        a.currentTime = Math.min(p * d, Math.max(0, d - 0.02));
         setPos(a.currentTime);
     };
     const pct = dur ? Math.min(100, (pos / dur) * 100) : 0;
@@ -913,23 +1053,10 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
                 )}
                 <span className="mk-play-label">{loading ? 'جارٍ التحميل' : playing ? 'إيقاف' : 'استمع'}</span>
             </button>
-            <div className="mk-track" onClick={seek} role="presentation">
-                <div className="mk-fill" style={{ width: `${pct}%` }} />
-            </div>
+            <Scrubber pct={pct} onSeek={seekTo} className="mk-track" />
             <span className="mk-time">{fmtTime(pos)} / {fmtTime(dur)}</span>
-            <button
-                type="button"
-                className={'mk-tool' + (loop ? ' is-on' : '')}
-                aria-pressed={loop}
-                title="تكرار المقطع"
-                onClick={() => setLoop((v) => !v)}
-            >تكرار</button>
-            <button
-                type="button"
-                className={'mk-tool' + (rate !== 1 ? ' is-on' : '')}
-                title="سرعة التشغيل"
-                onClick={nextRate}
-            >{rate}x</button>
+            <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
+            <RateMenu rate={rate} onRate={setRate} />
         </div>
     );
 }
@@ -1310,7 +1437,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
             </div>
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج والشرح</h3>
-                {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
+                {letter.verse ? <div className="mk-verse">{verseHalves(letter.verse).map((h, i) => <span className="mk-hemi" key={i}>{h}</span>)}</div> : null}
                 <details className="mk-details" id={`d-${letter.id}`}>
                     <summary className="mk-details-summary">
                         <svg className="mk-chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -1450,7 +1577,7 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                         <span className="mk-name">{letter.name}</span>
                         {LETTER_SIFAT[letter.id] && !onLetterPage ? <a className="mk-copy mk-lpage-link" href={'#letter-' + letter.id}>صفحة الحرف</a> : null}
                     </div>
-                    {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
+                    {letter.verse ? <div className="mk-verse">{verseHalves(letter.verse).map((h, i) => <span className="mk-hemi" key={i}>{h}</span>)}</div> : null}
                     <details className="mk-details" id={`d-${letter.id}`}>
                         <summary className="mk-details-summary">
                             <svg className="mk-chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
