@@ -130,6 +130,9 @@ export const clips: Record<string, string> = {
 
 // مقاطع «نموذج الحرف»: دورة نطق كاملة لو موجودة، وإلا أنضف نطق منفرد، من نفس تسجيل الشيخ.
 export const modelClips: Record<string, string> = {
+    "yamadd": "./audio/model/yamadd.mp3",
+    "waw": "./audio/model/waw.mp3",
+    "alif": "./audio/model/alif.mp3",
     "ain": "./audio/model/ain.mp3",
     "ba": "./audio/model/ba.mp3",
     "daad": "./audio/model/daad.mp3",
