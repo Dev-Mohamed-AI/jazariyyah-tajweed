@@ -1,0 +1,13 @@
+.pg-card { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; color: var(--ds-ink); font-family: "Segoe UI", Tahoma, sans-serif; }
+.pg-title { font-size: 26px; line-height: 1.5; margin: 0 0 8px; }
+.pg-sub { color: var(--ds-ink-2); margin: 0 0 6px; font-size: 15px; line-height: 1.8; }
+.pg-meta { color: var(--ds-ink-2); font-size: 13px; margin-bottom: 24px; }
+.pg-group { margin: 32px 0; }
+.pg-group-title { font-size: 20px; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ds-hairline); }
+.pg-caption { color: var(--ds-ink-2); font-size: 14px; line-height: 1.9; margin: 0 0 8px; }
+.pg-figure { margin: 12px 0; }
+.pg-figure img { max-width: 100%; border-radius: 10px; display: block; }
+.pg-closing { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ds-hairline); color: var(--ds-ink-2); font-size: 13px; line-height: 1.9; }
+
+.pg-notice { background: #fff8e6; border-bottom: 1px solid var(--ds-hairline); color: var(--ds-ink-2); font-size: 13px; line-height: 1.8; padding: 10px 16px; text-align: center; }
+.pg-notice a { color: var(--ds-teal); }
