@@ -9,7 +9,7 @@ const res = await esbuild.build({
     entryPoints: ['pages/entry.tsx'],
     bundle: true, minify: true, format: 'iife', target: ['es2020'],
     alias: { '@instinct/files': './pages/stubs.tsx' },
-    loader: { '.jpg': 'dataurl', '.png': 'dataurl' },
+
     outdir: 'dist/_tmp', write: false, logLevel: 'warning',
 });
 js = res.outputFiles.find((f) => f.path.endsWith('.js')).text;
