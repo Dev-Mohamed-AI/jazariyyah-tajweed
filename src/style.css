@@ -473,3 +473,6 @@ body { background: var(--ds-page); }
 .mk-guide-t { font-weight: 700; }
 .mk-guide-note { font-size: 13px; color: var(--ds-ink-2); margin: 0 0 14px; }
 .mk-guide-start { display: block; text-align: center; font: inherit; font-size: 15px; padding: 12px; border-radius: 999px; background: var(--ds-teal); color: #fff; text-decoration: none; }
+
+/* سطر توضيحي صغير تحت عنوان القسم في صفحة الحرف */
+.mk-lpage-lead { margin: 0 0 10px; font-size: 13px; color: var(--ds-ink-2); line-height: 1.7; }

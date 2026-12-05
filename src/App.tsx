@@ -1049,6 +1049,8 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
     const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     const letterClip = useClipUrl(letter.id);
     const modelClip = useModelUrl(letter.id);
+    const hasHusary = !!clips['husary-' + letter.id];
+    const plates = BOOK_FOR_LETTER[letter.id] || [];
     return (
         <div className="mk-lpage">
             <a className="mk-lpage-back" href={'#train-' + group.id}>رجوع إلى {group.title}</a>
@@ -1059,11 +1061,40 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
-            <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             <div className="mk-lpage-sec">
-                <h3 className="mk-lpage-h">المخرج</h3>
-                <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} onLetterPage />
+                <h3 className="mk-lpage-h">المخرج والشرح</h3>
+                {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
+                <details className="mk-details" id={`d-${letter.id}`}>
+                    <summary className="mk-details-summary">
+                        <svg className="mk-chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        <span>الشرح</span>
+                    </summary>
+                    <div className="mk-makhraj">{letter.note}</div>
+                </details>
+                {plates.map((k, i, arr) => (
+                    <Plate
+                        key={k}
+                        src={bookPages[k]}
+                        alt={letter.alt}
+                        caption={(arr.length > 1 && letter.plateCaptions && letter.plateCaptions[i]) || plateLabel(group.id, letter.name)}
+                    />
+                ))}
+                {plates.length ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             </div>
+            <div className="mk-lpage-sec">
+                <h3 className="mk-lpage-h">تدريب على نطق الحرف</h3>
+                <p className="mk-lpage-lead">تسمع نطق الشيخ أيمن سويد للحرف، وتسجّل نطقك، وتقارن بينهم، وتقيّم نفسك.</p>
+                <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
+            </div>
+            {hasHusary ? (
+                <div className="mk-lpage-sec">
+                    <h3 className="mk-lpage-h">تدريب على الترتيل</h3>
+                    <p className="mk-lpage-lead">تلاوة الشيخ الحصري رحمه الله: تسمع الحرف داخل الترتيل بعد ما تخلص نطقه لوحده.</p>
+                    <div dir="ltr" className="mk-audio">
+                        <ClipAudio id={`husary-${letter.id}`} label={`تلاوة الحصري في ${letter.name}`} />
+                    </div>
+                </div>
+            ) : null}
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">صفاته من كلام الشيخ</h3>
                 <ul className="mk-lpage-sifat">
