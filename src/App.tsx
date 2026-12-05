@@ -1041,6 +1041,19 @@ function MakhrajPage({ groupId }: { groupId: string }) {
     );
 }
 
+// صفحة بند مفرد (بنود الصفات وغيرها) — كانت بتفتح على كارت في الرئيسية، والرئيسية بقت فهرس بس.
+function ItemPage({ itemId }: { itemId: string }) {
+    const hit = findItem(itemId);
+    if (!hit) return <Caption>البند غير موجود.</Caption>;
+    const hasLetterPage = !!LETTER_SIFAT[itemId];
+    return (
+        <div className="mk-lpage">
+            <a className="mk-lpage-back" href={hasLetterPage ? '#letter-' + itemId : '#'}>{hasLetterPage ? 'صفحة الحرف' : 'الصفحة الرئيسية'}</a>
+            <LetterBlock letter={hit.letter} plate={plateLabel(hit.group.id, hit.letter.name)} onLetterPage={hasLetterPage} />
+        </div>
+    );
+}
+
 function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const hit = findItem(letterId);
     if (!hit) return <Caption>الحرف غير موجود.</Caption>;
@@ -1591,7 +1604,9 @@ export function App() {
             {children}
         </FileCard>
     );
+    const im = /^#i-(.+)$/.exec(hash);
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
+    if (im) return shell(<ItemPage itemId={im[1]} />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
     if (isProgress) return shell(<ProgressPage assess={assess} />);
