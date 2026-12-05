@@ -445,6 +445,18 @@ function stopOthers(el: HTMLAudioElement) {
     });
 }
 
+const RATES = [0.75, 1, 1.25, 1.5];
+let GLOBAL_RATE = 1;
+const rateSubs = new Set<(r: number) => void>();
+function useGlobalRate(): [number, (r: number) => void] {
+    const [r, setR] = useState(GLOBAL_RATE);
+    useEffect(() => {
+        rateSubs.add(setR);
+        return () => { rateSubs.delete(setR); };
+    }, []);
+    return [r, (v: number) => { GLOBAL_RATE = v; rateSubs.forEach((f) => f(v)); }];
+}
+
 function ClipAudio({ id, label }: { id: string; label: string }) {
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
@@ -468,11 +480,10 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         if (a.paused) { stopOthers(a); a.play().catch(() => {}); } else { a.pause(); }
     };
     const [loop, setLoop] = useState(false);
-    const [rate, setRate] = useState(1);
+    const [rate, setRate] = useGlobalRate();
     useEffect(() => { const a = audioRef.current; if (a) a.loop = loop; }, [loop, armed]);
     useEffect(() => { const a = audioRef.current; if (a) a.playbackRate = rate; }, [rate, armed]);
-    const RATES = [0.75, 1, 1.25, 1.5];
-    const nextRate = () => setRate((r) => RATES[(RATES.indexOf(r) + 1) % RATES.length]);
+    const nextRate = () => setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]);
     const seek = (e: React.MouseEvent<HTMLDivElement>) => {
         const a = audioRef.current;
         if (!a || !dur) return;
