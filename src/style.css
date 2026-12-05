@@ -35,7 +35,6 @@ body { background: var(--ds-page); }
 .mk-play {
     flex: 0 0 auto;
     min-width: 46px; height: 46px;
-    padding: 0 15px;
     gap: 8px;
     border-radius: 999px;
     font: inherit;
@@ -45,7 +44,7 @@ body { background: var(--ds-page); }
     background: var(--ds-teal); color: #fff;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
-    padding: 0;
+    padding: 0 14px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.18);
 }
 .mk-play svg { width: 19px; height: 19px; fill: currentColor; flex: 0 0 auto; }
