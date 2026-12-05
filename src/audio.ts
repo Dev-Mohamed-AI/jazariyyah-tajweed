@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '13';
+export const AUDIO_VER = '14';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
