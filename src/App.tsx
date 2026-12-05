@@ -455,7 +455,7 @@ function useGlobalRate(): [number, (r: number) => void] {
 }
 
 // كارت التدريب: ١ استمع، ٢ سجّل، ٣ قارن.
-function TrainCard({ title, original }: { title: string; original: string }) {
+function TrainCard({ title, original, mark, onMark }: { title: string; original: string; mark?: Assess; onMark: (v: Assess) => void }) {
     const sheikhRef = useRef<HTMLAudioElement>(null);
     const mineRef = useRef<HTMLAudioElement>(null);
     const recRef = useRef<MediaRecorder | null>(null);
@@ -602,6 +602,15 @@ function TrainCard({ title, original }: { title: string; original: string }) {
                 </div>
                 <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('sheikh', true)}>تشغيل الاثنين بالتتابع</button>
                 <p className="mk-train-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
+            </div>
+
+            <div className="mk-train-step">
+                <h4>٤. قيّم نفسك</h4>
+                <div className="mk-train-row">
+                    <button type="button" className={'mk-train-btn' + (mark === 'done' ? ' is-main' : '')} aria-pressed={mark === 'done'} onClick={() => onMark('done')}>أتقنته</button>
+                    <button type="button" className={'mk-train-btn' + (mark === 'need' ? ' is-need' : '')} aria-pressed={mark === 'need'} onClick={() => onMark('need')}>محتاج تدريب</button>
+                </div>
+                <p className="mk-train-note">تقييمك محفوظ على جهازك بس.</p>
             </div>
 
             <audio ref={sheikhRef} src={original || undefined} preload="none"
@@ -859,13 +868,86 @@ function arCount(n: number, one: string, two: string, few: string, many: string)
 function lettersLabel(n: number) { return arCount(n, 'حرف واحد', 'حرفان', 'حروف', 'حرفًا'); }
 function partsLabel(n: number) { return arCount(n, 'جزء واحد', 'جزءان', 'أجزاء', 'جزءًا'); }
 
+// تقييم الطالب لنفسه: محفوظ في المتصفح بس (localStorage)، مفيش حسابات ولا رفع لأي مكان.
+type Assess = 'done' | 'need';
+type AssessMap = Record<string, Assess>;
+const ASSESS_KEY = 'mk-assess';
+function loadAssess(): AssessMap {
+    try {
+        const raw = localStorage.getItem(ASSESS_KEY);
+        const o = raw ? JSON.parse(raw) : {};
+        return o && typeof o === 'object' ? o : {};
+    } catch (e) { return {}; }
+}
+// الحروف اللي ليها صفحة تدريب، بترتيب الموقع.
+function assessLetters() {
+    return LETTER_ORDER.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter; group: MakhrajGroup; sub: SubGroup }[];
+}
+// أول حرف لسه مش متقن، عشان «كمّل من حيث وقفت».
+function nextLetterId(assess: AssessMap) {
+    const x = assessLetters().filter((l) => assess[l.letter.id] !== 'done')[0];
+    return x ? x.letter.id : '';
+}
+
+function ProgressPage({ assess }: { assess: AssessMap }) {
+    const items = assessLetters();
+    const done = items.filter((x) => assess[x.letter.id] === 'done');
+    const need = items.filter((x) => assess[x.letter.id] === 'need');
+    const pct = items.length ? Math.round((done.length / items.length) * 100) : 0;
+    const nextId = nextLetterId(assess);
+    const nextItem = nextId ? findItem(nextId) : null;
+    return (
+        <div className="mk-tc">
+            <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
+            <h2 className="mk-tc-h">تقدمك</h2>
+            <div className="mk-prog">
+                <div className="mk-prog-pct">{pct}%</div>
+                <div className="mk-prog-bar"><div className="mk-prog-bar-fill" style={{ width: pct + '%' }} /></div>
+                <div className="mk-prog-line">{lettersLabel(done.length)} متقنة من {lettersLabel(items.length)}</div>
+            </div>
+            <div className="mk-prog-pills">
+                <span className="mk-prog-pill is-done">أتقنته: {done.length}</span>
+                <span className="mk-prog-pill is-need">محتاج تدريب: {need.length}</span>
+            </div>
+            <a className="mk-prog-continue" href={nextItem ? '#letter-' + nextItem.letter.id : '#progress'}>
+                {nextItem ? 'كمّل من حيث وقفت · ' + nextItem.letter.name : 'خلصت كل الحروف، ما شاء الله'}
+            </a>
+            <ul className="mk-prog-list">
+                {items.map((x) => {
+                    const st = assess[x.letter.id];
+                    return (
+                        <li key={x.letter.id}>
+                            <a className="mk-prog-item" href={'#letter-' + x.letter.id} data-st={st || 'none'}>
+                                <span className="mk-prog-glyph">{x.letter.glyph}</span>
+                                <span className="mk-prog-name">{x.letter.name}</span>
+                                <span className="mk-prog-st">{st === 'done' ? 'أتقنته' : st === 'need' ? 'محتاج تدريب' : 'لم يُقيَّم'}</span>
+                            </a>
+                        </li>
+                    );
+                })}
+            </ul>
+        </div>
+    );
+}
+
 // مركز التدريب: المخارج الخمسة، ثم أجزاء كل مخرج، ثم الحروف. كل البيانات من الفهرس نفسه.
-function TrainingHome() {
+function TrainingHome({ assess }: { assess: AssessMap }) {
+    const items = assessLetters();
+    const done = items.filter((x) => assess[x.letter.id] === 'done').length;
+    const nextId = nextLetterId(assess);
+    const nextItem = nextId ? findItem(nextId) : null;
     return (
         <div className="mk-tc">
             <div className="mk-tc-top">
                 <h2 className="mk-tc-h">مركز التدريب</h2>
                 <a className="mk-tc-index" href="#g-jawf">الفهرس الكامل</a>
+            </div>
+            <div className="mk-tc-prog">
+                <span className="mk-tc-prog-n">{done} / {items.length}</span>
+                <a className="mk-tc-prog-cont" href={nextItem ? '#letter-' + nextItem.letter.id : '#progress'}>
+                    {nextItem ? 'كمّل من حيث وقفت' : 'شوف تقدمك'}
+                </a>
+                <a className="mk-tc-prog-all" href="#progress">تقدمك</a>
             </div>
             <p className="mk-tc-lead">اختر المخرج، ثم الجزء، ثم الحرف اللي عايز تتدرب عليه.</p>
             <ul className="mk-tc-grid">
@@ -921,7 +1003,7 @@ function MakhrajPage({ groupId }: { groupId: string }) {
     );
 }
 
-function LetterPage({ letterId }: { letterId: string }) {
+function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const hit = findItem(letterId);
     if (!hit) return <Caption>الحرف غير موجود.</Caption>;
     const letter = hit.letter;
@@ -941,7 +1023,7 @@ function LetterPage({ letterId }: { letterId: string }) {
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
-            <TrainCard key={letter.id} title={letter.name} original={letterClip} />
+            <TrainCard key={letter.id} title={letter.name} original={letterClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
                 <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} onLetterPage />
@@ -1383,6 +1465,8 @@ export function App() {
     const [fs, setFs] = useState<number>(() => {
         try { return Number(localStorage.getItem('mk-fs') || 1) || 1; } catch (e) { return 1; }
     });
+    const [assess, setAssess] = useState<AssessMap>(loadAssess);
+    const onAssess = (id: string, v: Assess) => setAssess((m) => ({ ...m, [id]: m[id] === v ? undefined as any : v }));
     useEffect(() => {
         const onHash = () => setHash(location.hash);
         window.addEventListener('hashchange', onHash);
@@ -1393,6 +1477,9 @@ export function App() {
         try { localStorage.setItem('mk-theme', theme); } catch (e) { /* لا شيء */ }
     }, [theme]);
     useEffect(() => {
+        try { localStorage.setItem(ASSESS_KEY, JSON.stringify(assess)); } catch (e) { /* لا شيء */ }
+    }, [assess]);
+    useEffect(() => {
         document.documentElement.style.setProperty('--mk-zoom', String(fs));
         try { localStorage.setItem('mk-fs', String(fs)); } catch (e) { /* لا شيء */ }
     }, [fs]);
@@ -1400,6 +1487,7 @@ export function App() {
     const tm = /^#train-([a-z]+)$/.exec(hash);
     const isTrainHome = hash === '#train';
     const isAbout = hash === '#about';
+    const isProgress = hash === '#progress';
     const count = (g: MakhrajGroup) => g.subs.reduce((m, s) => m + s.letters.length, 0);
     const countOf = (id: string) => {
         const g = groups.find((x) => x.id === id);
@@ -1421,9 +1509,10 @@ export function App() {
             {children}
         </FileCard>
     );
-    if (lm) return shell(<LetterPage letterId={lm[1]} />);
+    if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
-    if (isTrainHome) return shell(<TrainingHome />);
+    if (isTrainHome) return shell(<TrainingHome assess={assess} />);
+    if (isProgress) return shell(<ProgressPage assess={assess} />);
     if (isAbout) return shell(<AboutPage />);
     return shell(
         <>
