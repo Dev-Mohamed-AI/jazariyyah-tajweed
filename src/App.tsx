@@ -562,8 +562,13 @@ function LetterBlock({ letter }: { letter: Letter }) {
             document.body.removeChild(ta);
             if (worked) ok(); else bad();
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, exec);
-        else exec();
+        let settled = false;
+        const onOk = () => { if (settled) return; settled = true; ok(); };
+        const onExec = () => { if (settled) return; settled = true; exec(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(onOk, onExec);
+            window.setTimeout(() => { if (!settled) onExec(); }, 1200);
+        } else onExec();
     };
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
