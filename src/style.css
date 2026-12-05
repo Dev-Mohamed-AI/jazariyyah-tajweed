@@ -182,3 +182,33 @@ body { background: var(--ds-page); }
     }
     .mk-index-list > li .mk-index-items { display: block; }
 }
+
+/* بحث الفهرس */
+.mk-index-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    margin: 0 0 10px;
+    border: 1px solid #d8d2c4;
+    border-radius: 8px;
+    background: #fff;
+    color: #2b2a26;
+    font: inherit;
+    font-size: 14px;
+}
+.mk-index-search:focus { outline: 2px solid #bfe0d2; outline-offset: 1px; }
+.mk-index-results { list-style: none; margin: 0 0 10px; padding: 0; }
+.mk-index-results a {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    color: #2b2a26;
+    text-decoration: none;
+    font-size: 14px;
+}
+.mk-index-results a:hover { background: #eaf4ef; }
+.mk-index-hit { font-weight: 600; }
+.mk-index-chap { color: #8a8272; font-size: 11px; }
+.mk-index-empty { color: #8a8272; font-size: 13px; padding: 6px; }
