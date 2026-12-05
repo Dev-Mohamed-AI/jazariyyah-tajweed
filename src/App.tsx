@@ -1059,6 +1059,19 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 <div>
                     <h2 className="mk-lpage-name">{letter.name}</h2>
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
+                    <button
+                        type="button"
+                        className="mk-lpage-start"
+                        onClick={() => {
+                            const el = document.getElementById('start-' + letter.id);
+                            if (!el) return;
+                            const soft = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            el.scrollIntoView({ behavior: soft ? 'smooth' : 'auto', block: 'start' });
+                        }}
+                    >
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        <span>ابدأ التدريب</span>
+                    </button>
                 </div>
             </div>
             <div className="mk-lpage-sec">
@@ -1081,7 +1094,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 ))}
                 {plates.length ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             </div>
-            <div className="mk-lpage-sec">
+            <div className="mk-lpage-sec" id={'start-' + letter.id}>
                 <h3 className="mk-lpage-h">تدريب على نطق الحرف</h3>
                 <p className="mk-lpage-lead">تسمع نطق الشيخ أيمن سويد للحرف، وتسجّل نطقك، وتقارن بينهم، وتقيّم نفسك.</p>
                 <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
