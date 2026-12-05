@@ -901,8 +901,10 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         els.forEach((el) => { if (el) el.loop = loop && barRef.current !== 'seq'; });
     }, [loop, mine, bar]);
     useEffect(() => {
+        // السرعة تخص سماع المستخدم لنفسه؛ صوت الشيخ في المقارنة دايماً 1×.
+        const inCompare = barRef.current === 'seq';
         const els = [sheikhRef.current, modelRef.current, mineRef.current];
-        els.forEach((el) => { if (el) el.playbackRate = rate; });
+        els.forEach((el) => { if (el) el.playbackRate = inCompare ? 1 : rate; });
     }, [rate, mine, bar]);
     const onAudio = () => { syncPlaying(); syncPos(); refreshDur(); };
     const onEnd = (which: 'ref' | 'mine') => () => {
