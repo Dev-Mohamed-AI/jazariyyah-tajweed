@@ -496,6 +496,9 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     const elFor = (v: 'sheikh' | 'model' | 'mine') => (v === 'mine' ? mineRef.current : v === 'model' ? modelRef.current : sheikhRef.current);
     const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
 
+    // المقارنة بتحصل مع نموذج الحرف؛ ولو الحرف مالوش نموذج نرجع للتسجيل الكامل.
+    const refKind: 'sheikh' | 'model' = model ? 'model' : 'sheikh';
+
     const play = (which: 'sheikh' | 'model' | 'mine', sequence = false) => {
         const el = elFor(which);
         if (!el) return;
@@ -606,11 +609,11 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
             <div className="mk-train-step">
                 <h4>٣. قارن بين التسجيلين</h4>
                 <div className="mk-train-row">
-                    <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play('sheikh')}>صوت الشيخ</button>
+                    <button type="button" className="mk-train-btn" disabled={recording} onClick={() => play(refKind)}>نموذج الحرف</button>
                     <button type="button" className="mk-train-btn" disabled={!mine || recording} onClick={() => play('mine')}>صوتي</button>
                 </div>
-                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play('sheikh', true)}>تشغيل الاثنين بالتتابع</button>
-                <p className="mk-train-note">تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
+                <button type="button" className="mk-train-btn is-main" disabled={!mine || recording} onClick={() => play(refKind, true)}>تشغيل الاثنين بالتتابع</button>
+                <p className="mk-train-note">المقارنة بتحصل مع نموذج الحرف (المقطع القصير) مش مع التسجيل الكامل. تسجيلك على جهازك بس، مش بيترفع لأي مكان.</p>
             </div>
 
             <div className="mk-train-step">
@@ -1096,7 +1099,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
             </div>
             <div className="mk-lpage-sec" id={'start-' + letter.id}>
                 <h3 className="mk-lpage-h">تدريب على نطق الحرف</h3>
-                <p className="mk-lpage-lead">تسمع نطق الشيخ أيمن سويد للحرف، وتسجّل نطقك، وتقارن بينهم، وتقيّم نفسك.</p>
+                <p className="mk-lpage-lead">تسمع نطق الشيخ أيمن سويد للحرف، وتسجّل نطقك، وتقارن نطقك بنموذج الحرف، وتقيّم نفسك.</p>
                 <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             </div>
             {hasHusary ? (
