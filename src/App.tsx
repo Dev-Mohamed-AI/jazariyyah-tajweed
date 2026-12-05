@@ -717,38 +717,6 @@ const LETTER_ORDER: string[] = (() => {
     return out;
 })();
 
-function LetterNav({ letterId }: { letterId: string }) {
-    const i = LETTER_ORDER.indexOf(letterId);
-    if (i === -1) return null;
-    const prev = i > 0 ? findItem(LETTER_ORDER[i - 1]) : null;
-    const next = i < LETTER_ORDER.length - 1 ? findItem(LETTER_ORDER[i + 1]) : null;
-    return (
-        <nav className="mk-lpage-nav" aria-label="التنقل بين الحروف">
-            {prev ? (
-                <a className="mk-lpage-nav-btn" href={'#letter-' + prev.letter.id} rel="prev">
-                    <svg className="mk-lpage-nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-                        <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span className="mk-lpage-nav-txt">
-                        <span className="mk-lpage-nav-k">الحرف السابق</span>
-                        <span className="mk-lpage-nav-n">{prev.letter.name}</span>
-                    </span>
-                </a>
-            ) : <span className="mk-lpage-nav-btn is-off" aria-hidden="true" />}
-            {next ? (
-                <a className="mk-lpage-nav-btn" href={'#letter-' + next.letter.id} rel="next">
-                    <span className="mk-lpage-nav-txt is-end">
-                        <span className="mk-lpage-nav-k">الحرف التالي</span>
-                        <span className="mk-lpage-nav-n">{next.letter.name}</span>
-                    </span>
-                    <svg className="mk-lpage-nav-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-                        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                </a>
-            ) : <span className="mk-lpage-nav-btn is-off" aria-hidden="true" />}
-        </nav>
-    );
-}
 
 function findItem(id: string): { letter: Letter; group: MakhrajGroup; sub: SubGroup } | null {
     for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g, sub: sub };
@@ -834,6 +802,9 @@ function LetterPage({ letterId }: { letterId: string }) {
     if (!hit) return <Caption>الحرف غير موجود.</Caption>;
     const letter = hit.letter;
     const group = hit.group;
+    const oi = LETTER_ORDER.indexOf(letterId);
+    const prevLetter = oi > 0 ? findItem(LETTER_ORDER[oi - 1]) : null;
+    const nextLetter = oi >= 0 && oi < LETTER_ORDER.length - 1 ? findItem(LETTER_ORDER[oi + 1]) : null;
     const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     return (
         <div className="mk-lpage">
@@ -845,7 +816,6 @@ function LetterPage({ letterId }: { letterId: string }) {
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
-            <LetterNav letterId={letterId} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
                 <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} />
@@ -863,7 +833,24 @@ function LetterPage({ letterId }: { letterId: string }) {
                     ))}
                 </ul>
             </div>
-            <LetterNav letterId={letterId} />
+            <nav className="mk-lpage-bar" aria-label="التنقل بين الحروف">
+                {prevLetter ? (
+                    <a className="mk-bar-btn" href={'#letter-' + prevLetter.letter.id}>
+                        <span className="mk-bar-k">السابق</span>
+                        <span className="mk-bar-n">{prevLetter.letter.name}</span>
+                    </a>
+                ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+                <a className="mk-bar-btn is-mid" href={'#train-' + group.id}>
+                    <span className="mk-bar-k">المخرج</span>
+                    <span className="mk-bar-n">{group.title}</span>
+                </a>
+                {nextLetter ? (
+                    <a className="mk-bar-btn" href={'#letter-' + nextLetter.letter.id}>
+                        <span className="mk-bar-k">التالي</span>
+                        <span className="mk-bar-n">{nextLetter.letter.name}</span>
+                    </a>
+                ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+            </nav>
         </div>
     );
 }
@@ -1218,13 +1205,42 @@ function AboutPage() {
     );
 }
 
+function ViewBar({ theme, fs, onTheme, onFs }: { theme: string; fs: number; onTheme: () => void; onFs: () => void }) {
+    return (
+        <div className="mk-viewbar">
+            <button type="button" className="mk-view-btn" onClick={onTheme} aria-pressed={theme === 'dark'} title="الوضع الليلي">
+                {theme === 'dark' ? 'نهاري' : 'ليلي'}
+            </button>
+            <button type="button" className="mk-view-btn" onClick={onFs} title="تكبير الخط" aria-label="تكبير الخط">
+                <span aria-hidden="true">أ+</span>
+            </button>
+        </div>
+    );
+}
+
+const FS_STEPS = [1, 1.12, 1.25];
+
 export function App() {
     const [hash, setHash] = useState(typeof location !== 'undefined' ? location.hash : '');
+    const [theme, setTheme] = useState<string>(() => {
+        try { return localStorage.getItem('mk-theme') || 'light'; } catch (e) { return 'light'; }
+    });
+    const [fs, setFs] = useState<number>(() => {
+        try { return Number(localStorage.getItem('mk-fs') || 1) || 1; } catch (e) { return 1; }
+    });
     useEffect(() => {
         const onHash = () => setHash(location.hash);
         window.addEventListener('hashchange', onHash);
         return () => window.removeEventListener('hashchange', onHash);
     }, []);
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('mk-theme', theme); } catch (e) { /* لا شيء */ }
+    }, [theme]);
+    useEffect(() => {
+        document.documentElement.style.setProperty('--mk-zoom', String(fs));
+        try { localStorage.setItem('mk-fs', String(fs)); } catch (e) { /* لا شيء */ }
+    }, [fs]);
     const lm = /^#letter-(.+)$/.exec(hash);
     const tm = /^#train-([a-z]+)$/.exec(hash);
     const isTrainHome = hash === '#train';
@@ -1237,36 +1253,23 @@ export function App() {
     const huruf = countOf('halq') + countOf('lisan') + countOf('shafatain');
     const madd = countOf('jawf');
     const sifatCount = countOf('sifat');
-    if (lm) {
-        return (
-            <FileCard lang="ar" dir="rtl">
-                <LetterPage letterId={lm[1]} />
-            </FileCard>
-        );
-    }
-    if (tm) {
-        return (
-            <FileCard lang="ar" dir="rtl">
-                <MakhrajPage groupId={tm[1]} />
-            </FileCard>
-        );
-    }
-    if (isTrainHome) {
-        return (
-            <FileCard lang="ar" dir="rtl">
-                <TrainingHome />
-            </FileCard>
-        );
-    }
-    if (isAbout) {
-        return (
-            <FileCard lang="ar" dir="rtl">
-                <AboutPage />
-            </FileCard>
-        );
-    }
-    return (
+    const shell = (children: React.ReactNode) => (
         <FileCard lang="ar" dir="rtl">
+            <ViewBar
+                theme={theme}
+                fs={fs}
+                onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                onFs={() => setFs(FS_STEPS[(FS_STEPS.indexOf(fs) + 1) % FS_STEPS.length])}
+            />
+            {children}
+        </FileCard>
+    );
+    if (lm) return shell(<LetterPage letterId={lm[1]} />);
+    if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
+    if (isTrainHome) return shell(<TrainingHome />);
+    if (isAbout) return shell(<AboutPage />);
+    return shell(
+        <>
             <ChapterIndex groups={groups} />
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
@@ -1289,6 +1292,6 @@ export function App() {
                 </Group>
             ))}
             <Closing>الأبيات من متن الجزرية كما عرضها الشيخ في لوحاته، والصور والمقاطع الصوتية من دروسه المنشورة، أُعدّت للمراجعة الشخصية.</Closing>
-        </FileCard>
+        </>
     );
 }
