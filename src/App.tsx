@@ -32,6 +32,7 @@ type Letter = {
 type SubGroup = {
     id: string;
     title: string;
+    plate?: { src: string; caption: string; note?: string };
     letters: Letter[];
 };
 
@@ -39,6 +40,7 @@ type MakhrajGroup = {
     id: string;
     title: string;
     note: string;
+    intro?: { src: string; caption: string };
     subs: SubGroup[];
 };
 
@@ -94,10 +96,12 @@ const groupsRaw: MakhrajGroup[] = [
         id: 'lisan',
         title: 'اللسان',
         note: 'أكثر المخارج حروفًا: من أقصاه ووسطه وحافته وطرفه.',
+        intro: { src: bookPages.lisanSections, caption: 'صورة أقسام اللسان' },
         subs: [
             {
                 id: 'lisan-aqsa',
                 title: 'أقصى اللسان',
+                plate: { src: bookPages.hanakAala, caption: 'صورة أقسام الحنك الأعلى' },
                 letters: [
                     { id: 'qaf', glyph: 'ق', name: 'القاف', verse: 'وَالْقَافُ أَقْصَى اللِّسَانِ فَوْقُ ثُمَّ الْكَافُ أَسْفَلُ', part: 'وَالْقَافُ أَقْصَى اللِّسَانِ فَوْقُ', note: 'القاف كما نرى في اللوحة تخرج من أقصى اللسان مع ما يحاذيها من الحنك اللحمي. ولاحظوا بأن هذه المنطقة ترتفع: منطقة أقصى اللسان ترتفع كما نرى في اللوحة وتقرع المنطقة التي اسمها الحنك اللحمي. وإذا قيل: كيفما كانت القاف، ساكنة أو مفتوحة أو مضمومة أو مكسورة، فإن مكان خروجها هو هذا المكان الذي نراه بين أقصى اللسان وبين الحنك اللحمي.', img: [lisanQaf], alt: 'لوحة الدرس: مخرج القاف من أقصى اللسان', episode: 8 },
                     { id: 'kaf', glyph: 'ك', name: 'الكاف', verse: 'وَالْقَافُ أَقْصَى اللِّسَانِ فَوْقُ ثُمَّ الْكَافُ أَسْفَلُ', part: 'ثُمَّ الْكَافُ أَسْفَلُ', note: 'ثم الكاف أسفل. ما معنى أسفل؟ يعني بعدها وأقرب إلى مقدمة الفم. ومخرج الكاف من أقصى اللسان ولكن مع الحنك اللحمي والعظمي، يعني أقرب من القاف؛ فمكان الكاف مقدَّم على مخرج القاف كما رأينا في اللوحة.', img: [lisanKaf], alt: 'لوحة الدرس: مخرج الكاف', episode: 8 },
@@ -131,6 +135,11 @@ const groupsRaw: MakhrajGroup[] = [
             {
                 id: 'lisan-thana',
                 title: 'طرف اللسان مع أصول الثنايا',
+                plate: {
+                    src: bookPages.asnan32,
+                    caption: 'صورة الأسنان (٣٢)',
+                    note: 'المواضع التي يعتمد عليها المتن في هذه الحروف الثلاثة: أصول الثنايا العليا للطاء والدال والتاء، وأطراف الثنايا العليا للظاء والذال والثاء، وأسفل الصفحة الداخلية للثنايا السفلى للصاد والسين والزاي.',
+                },
                 letters: [
                     { id: 'ta', glyph: 'ط', name: 'الطاء', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالطَّاءُ', note: 'الطاء تخرج من طرف اللسان مع أصول الثنايا العليا؛ ولاحظوا بأن طرفًا من اللسان قد أغلق المكان الأمامي للفم إغلاقًا كاملًا، وأقصى اللسان في الطاء مرتفع بخلاف الدال والتاء.', img: [tipTa], alt: 'لوحة الدرس: مخرج الطاء', episode: 10 },
                     { id: 'dal', glyph: 'د', name: 'الدال', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالدَّالُ', note: 'الدال تخرج من طرف اللسان ومن أصول الثنايا العليا، من غير ارتفاع لأقصى اللسان؛ واللسان يقرع عند نطقه للدال المكان نفسه الذي يقرعه عند نطقه للطاء، ولكن مؤخرة اللسان يختلف شكلها.', img: [tipDal], alt: 'لوحة الدرس: مخرج الدال والتاء', episode: 10 },
@@ -1012,9 +1021,22 @@ function MakhrajPage({ groupId }: { groupId: string }) {
             {g.note ? <p className="mk-tc-lead">{g.note}</p> : null}
             <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
             <div className="mk-plate-src">{BOOK_SOURCE}</div>
+            {g.intro ? (
+                <>
+                    <Plate src={g.intro.src} alt={g.intro.caption} caption={g.intro.caption} />
+                    <div className="mk-plate-src">{BOOK_SOURCE}</div>
+                </>
+            ) : null}
             {g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
                     <h3 className="mk-lpage-h">{sub.title}</h3>
+                    {sub.plate ? (
+                        <>
+                            <Plate src={sub.plate.src} alt={sub.plate.caption} caption={sub.plate.caption} />
+                            {sub.plate.note ? <p className="mk-plate-note">{sub.plate.note}</p> : null}
+                            <div className="mk-plate-src">{BOOK_SOURCE}</div>
+                        </>
+                    ) : null}
                     <ul className="mk-tc-letters">
                         {sub.letters.map((l) => (
                             LETTER_SIFAT[l.id] ? (
