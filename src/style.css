@@ -1,0 +1,67 @@
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); }
+
+.mk-letter { border-top: 1px solid var(--ds-hairline); padding: 20px 0 4px; }
+.mk-letter:first-of-type { border-top: 0; padding-top: 12px; }
+.mk-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.mk-glyph {
+    flex: 0 0 auto;
+    min-width: 56px; height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; line-height: 1;
+    color: var(--ds-teal); font-weight: 600;
+    border: 1px solid var(--ds-hairline); border-radius: 12px;
+    white-space: nowrap; padding: 0 10px; box-sizing: border-box;
+}
+.mk-name { font-weight: 600; font-size: 16px; color: var(--ds-ink); }
+.mk-makhraj { font-size: 13px; color: var(--ds-ink-2); margin-top: 2px; }
+.mk-player { display: flex; align-items: center; gap: 12px; margin: 12px 0 14px; }
+.mk-player audio { display: none; }
+.mk-play {
+    flex: 0 0 auto;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--ds-teal); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+.mk-play svg { width: 20px; height: 20px; fill: currentColor; }
+.mk-play:active { transform: scale(0.94); }
+.mk-play:focus-visible { outline: 2px solid var(--ds-teal); outline-offset: 2px; }
+.mk-track {
+    flex: 1 1 auto;
+    height: 22px;
+    display: flex; align-items: center;
+    cursor: pointer;
+}
+.mk-track::before {
+    content: '';
+    display: block;
+    width: 100%; height: 5px;
+    border-radius: 3px;
+    background: var(--ds-hairline);
+}
+.mk-fill {
+    position: absolute;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ds-teal);
+    width: 0;
+    pointer-events: none;
+}
+.mk-track { position: relative; }
+.mk-time {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--ds-ink-2);
+    font-variant-numeric: tabular-nums;
+    min-width: 76px;
+    text-align: left;
+}
+.mk-sub { margin-bottom: 8px; }
+.mk-subtitle { font-weight: 700; font-size: 17px; margin: 18px 0 10px; }
+.mk-verse { font-size: 15px; line-height: 1.9; opacity: 0.85; }
+.mk-ep { font-size: 12px; opacity: 0.6; white-space: nowrap; }
