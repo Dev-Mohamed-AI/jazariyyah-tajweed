@@ -79,7 +79,6 @@ export const maqTaqatu = './images/maq-taqatu.jpg';
 export const maqMadd = './images/maq-madd.jpg';
 export const maqAlhan = './images/maq-alhan.jpg';
 export const maqKitab = './images/maq-kitab.jpg';
-export const maqMazura = './images/maq-mazura.jpg';
 export const maqMukh13 = './images/maq-mukh13.jpg';
 export const maqMukh79 = './images/maq-mukh79.jpg';
 export const maqMukh1011 = './images/maq-mukh1011.jpg';

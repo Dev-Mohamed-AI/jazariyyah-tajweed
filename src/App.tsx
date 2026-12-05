@@ -7,7 +7,7 @@ function useClipUrl(id: string) {
     return clips[id] || '';
 }
 
-import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMazura, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfLahja, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, tnQadQamat, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
+import { jawfAlif, jawfWaw, jawfYa, halqHamza, halqHa, halqAin, halqHaa, halqGhain, halqKha, lisanQaf, lisanKaf, lisanJeem, lisanSheen, lisanYa, lisanDaad, lisanLam, lisanLam2, lisanNun, lisanRa, lisanRa3, tipTa, tipDal, tipSaad, tipSeen, tipZha, tipDhal, shafaFa, shafaWaw, shafaBa, shafaMim, shafaMim2, ghunnaImg, sifatHams, sifatJahr, sifatShidda, sifatRakhawa, sifatBayniyya, sifatIstila, sifatIstifal, sifatItbaq, sifatInfitah, sifatIdhlaq, sifatIsmat, sifatSafeer, sifatQalqala, sifatLeen, sifatInhiraf, sifatTakreer, sifatTafashshi, sifatIstitala, sifatGhunna2, tajweedHukm, tajweedJali, tajweedKhafi, tajweedNaql, tajweedMarahil, tajweed2Isnad, tajweed2Ijazah, tajweed2Book, tajweed2Speeds, tajweed2Raa, rTaf3, rTaf456, rTaf78, rTarq34, rTakrir, lamHukm, lamTongue, khatmHaqq, khatmMustaq, khatmQaida, khatmTakalluf, khatmRiyada, maqMawdoo, maqMukh, maqTaqatu, maqMadd, maqAlhan, maqKitab, maqMukh13, maqMukh79, maqMukh1011, asnSabaa, asnAzmina, asnMizan, asnAthar, asnAsnaf, asnMaqam, asnShir, asnManaa, tfLahja, tfTarqiq, tfTafkhim, tfHaikal, tfAlifMarqaq, tfAlifMuf, tfAthar, tnShade, tnBaa, tnJeem, tnJeemR, tnBaaSakin, tnArd, tnHarka, tnQadQamat, rJumal, rTarqiq, rFirq, rSabia, rFarun, rMisr } from './images';
 
 type Letter = {
     id: string;
@@ -240,14 +240,13 @@ const groups: MakhrajGroup[] = [
     {
         id: 'zaman',
         title: 'أزمنة الحروف',
-        note: 'بحث زمن الحرف وضبط مقادير الحركات والمدود بكلام الشيخ أيمن سويد: ميزان المدود المبني على حركة الحرف، والمازورة التي تُقاس بها الأزمنة. كل بند بلوحة الشيخ وصوته.',
+        note: 'بحث زمن الحرف وضبط مقادير الحركات والمدود بكلام الشيخ أيمن سويد: ميزان المدود المبني على زمن الحركة الواحدة. البند بلوحة الشيخ وصوته.',
         subs: [
             {
                 id: 'zaman-mizan',
                 title: 'ميزان الحركات والمدود',
                 letters: [
                     { id: 't5Mizan', glyph: 'ميزان', name: 'ميزان المدود والحركات', verse: 'زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ', part: 'بِأَصْوَاتِكُمْ', note: 'للمدود ميزان: زمن الحركة الواحدة معلوم عند أهل التجويد، ويُقاس عليه المد، كما تُقاس النوتات بالمازورة عند أهل الموسيقى.', img: [asnMizan], alt: 'الشيخ أيمن سويد يشرح ميزان المدود', episode: 26 },,
-                    { id: 't4Mazura', glyph: 'مازورة', name: 'مقياس الأزمنة الموسيقية', verse: 'وَقَدْ أُمِرْنَا بِقِرَاءَةِ الْقُرْآنِ الْكَرِيمِ بِأَلْحَانِ الْعَرَبِ وَأَصْوَاتِهَا', part: 'بِأَلْحَانِ الْعَرَبِ', note: 'المازورة الرباعية ومقادير النوتات فيها (النواز والكرش ودول كرش)، ويقابلها في التلاوة أزمنة الحركات والمدود المنضبطة.', img: [maqMazura], alt: 'لوحة الدرس: مقياس الأزمنة الموسيقية - المازورة الرباعية', episode: 25 },,
                 ],
             },
         ],
