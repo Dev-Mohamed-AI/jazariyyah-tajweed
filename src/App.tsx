@@ -633,6 +633,7 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
     }, [show]);
     return (
         <figure className="mk-plate" ref={ref as any}>
+            {caption ? <figcaption className="mk-plate-cap">{caption}</figcaption> : null}
             {failed ? (
                 <div className="mk-plate-fallback">{alt || caption}</div>
             ) : show ? (
@@ -640,12 +641,18 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
             ) : (
                 <div className="mk-plate-skel" aria-hidden="true" />
             )}
-            {caption ? <figcaption className="mk-plate-cap">{caption}</figcaption> : null}
         </figure>
     );
 }
 
-function LetterBlock({ letter }: { letter: Letter }) {
+const MAKHRAJ_GROUPS = ['jawf', 'halq', 'lisan', 'shafatain', 'khaishoum'];
+function plateLabel(groupId: string, name: string) {
+    if (MAKHRAJ_GROUPS.indexOf(groupId) !== -1) return 'صورة مخرج ' + name;
+    if (groupId === 'sifat') return 'صورة صفة ' + name.replace(/\s*صفة\s*$/, '');
+    return 'صورة ' + name;
+}
+
+function LetterBlock({ letter, plate }: { letter: Letter; plate?: string }) {
     const [copied, setCopied] = useState(false);
     const [failed, setFailed] = useState(false);
     const copyLink = () => {
@@ -696,13 +703,16 @@ function LetterBlock({ letter }: { letter: Letter }) {
                     </div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
                     <details className="mk-details" id={`d-${letter.id}`}>
-                        <summary className="mk-details-summary">الشرح</summary>
+                        <summary className="mk-details-summary">
+                            <svg className="mk-chev" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                            <span>الشرح</span>
+                        </summary>
                         <div className="mk-makhraj">{letter.note}</div>
                     </details>
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
-            {letter.img.map((src, i) => <Plate key={i} src={src} alt={letter.alt} caption={letter.name} eager={!!(letter as any).eager} />)}
+            {letter.img.map((src, i) => <Plate key={i} src={src} alt={letter.alt} caption={plate || letter.name} eager={!!(letter as any).eager} />)}
             {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
@@ -997,7 +1007,7 @@ export function App() {
                     {group.subs.map((sub) => (
                         <div key={sub.id} className="mk-sub" id={`s-${sub.id}`}>
                             {group.subs.length > 1 && <div className="mk-subtitle">{sub.title}</div>}
-                            {sub.letters.map((letter) => <LetterBlock key={letter.name} letter={letter} />)}
+                            {sub.letters.map((letter) => <LetterBlock key={letter.name} letter={letter} plate={plateLabel(group.id, letter.name)} />)}
                         </div>
                     ))}
                 </Group>
