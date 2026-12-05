@@ -1,11 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
-import { clips, AUDIO_VER } from './audio';
+import { clips, AUDIO_VER, modelClips } from './audio';
 import { bookPages, BOOK_SOURCE } from './images';
 
 // كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُطلب عند الضغط فقط.
 function useClipUrl(id: string) {
     const base = clips[id];
+    return base ? base + '?v=' + AUDIO_VER : '';
+}
+// مقطع «نموذج الحرف» من نفس التسجيل.
+function useModelUrl(id: string) {
+    const base = modelClips[id];
     return base ? base + '?v=' + AUDIO_VER : '';
 }
 
@@ -455,17 +460,18 @@ function useGlobalRate(): [number, (r: number) => void] {
 }
 
 // كارت التدريب: ١ استمع، ٢ سجّل، ٣ قارن.
-function TrainCard({ title, original, mark, onMark }: { title: string; original: string; mark?: Assess; onMark: (v: Assess) => void }) {
+function TrainCard({ title, original, model, mark, onMark }: { title: string; original: string; model?: string; mark?: Assess; onMark: (v: Assess) => void }) {
     const sheikhRef = useRef<HTMLAudioElement>(null);
     const mineRef = useRef<HTMLAudioElement>(null);
+    const modelRef = useRef<HTMLAudioElement>(null);
     const recRef = useRef<MediaRecorder | null>(null);
     const inSequence = useRef(false); // هل شغالين «الاثنين بالتتابع»؟
     const alive = useRef(true);
-    const barRef = useRef<'sheikh' | 'mine' | null>(null);
+    const barRef = useRef<'sheikh' | 'model' | 'mine' | null>(null);
     const [mine, setMine] = useState('');           // رابط تسجيلك المؤقت
     const [recording, setRecording] = useState(false);
     const [error, setError] = useState('');
-    const [bar, setBar] = useState<'sheikh' | 'mine' | null>(null); // شريط التشغيل الظاهر
+    const [bar, setBar] = useState<'sheikh' | 'model' | 'mine' | null>(null); // شريط التشغيل الظاهر
     const [pos, setPos] = useState(0);
     const [dur, setDur] = useState(0);
     const [playing, setPlaying] = useState(false);
@@ -481,16 +487,16 @@ function TrainCard({ title, original, mark, onMark }: { title: string; original:
     // امسح التسجيل القديم من الذاكرة لما يتغير.
     useEffect(() => () => { if (mine) URL.revokeObjectURL(mine); }, [mine]);
 
-    const openBar = (v: 'sheikh' | 'mine' | null) => {
+    const openBar = (v: 'sheikh' | 'model' | 'mine' | null) => {
         barRef.current = v;
         setBar(v);
         setPos(0);
         if (!v) { setPlaying(false); setDur(0); }
     };
-    const elFor = (v: 'sheikh' | 'mine') => (v === 'mine' ? mineRef.current : sheikhRef.current);
+    const elFor = (v: 'sheikh' | 'model' | 'mine') => (v === 'mine' ? mineRef.current : v === 'model' ? modelRef.current : sheikhRef.current);
     const pauseAll = () => document.querySelectorAll('audio').forEach((a) => a.pause());
 
-    const play = (which: 'sheikh' | 'mine', sequence = false) => {
+    const play = (which: 'sheikh' | 'model' | 'mine', sequence = false) => {
         const el = elFor(which);
         if (!el) return;
         pauseAll();
@@ -549,12 +555,12 @@ function TrainCard({ title, original, mark, onMark }: { title: string; original:
     };
     const stop = () => { if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop(); };
 
-    const onPlay = (which: 'sheikh' | 'mine') => { if (barRef.current === which) setPlaying(true); };
-    const onPause = (which: 'sheikh' | 'mine') => { if (barRef.current === which) setPlaying(false); };
-    const onTime = (which: 'sheikh' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
+    const onPlay = (which: 'sheikh' | 'model' | 'mine') => { if (barRef.current === which) setPlaying(true); };
+    const onPause = (which: 'sheikh' | 'model' | 'mine') => { if (barRef.current === which) setPlaying(false); };
+    const onTime = (which: 'sheikh' | 'model' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
         if (barRef.current === which) setPos(e.currentTarget.currentTime);
     };
-    const onMeta = (which: 'sheikh' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
+    const onMeta = (which: 'sheikh' | 'model' | 'mine') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
         if (barRef.current === which) setDur(e.currentTarget.duration || 0);
     };
 
@@ -564,7 +570,10 @@ function TrainCard({ title, original, mark, onMark }: { title: string; original:
 
             <div className="mk-train-step">
                 <h4>١. استمع إلى النموذج</h4>
-                <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>
+                <div className="mk-train-row">
+                    <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>
+                    {model ? <button type="button" className="mk-train-btn" onClick={() => play('model')}>نموذج الحرف</button> : null}
+                </div>
                 {bar ? (
                     <div className="mk-train-bar" dir="ltr">
                         <button type="button" className="mk-train-pbtn" onClick={toggleBar} aria-label={playing ? 'إيقاف' : 'تشغيل'} aria-pressed={playing}>
@@ -578,7 +587,7 @@ function TrainCard({ title, original, mark, onMark }: { title: string; original:
                             <div className="mk-train-fill" style={{ width: pct + '%' }} />
                         </div>
                         <span className="mk-train-time">{fmtTime(pos)} / {fmtTime(dur)}</span>
-                        <span className="mk-train-src">{bar === 'mine' ? 'صوتي' : 'الشيخ'}</span>
+                        <span className="mk-train-src">{bar === 'mine' ? 'صوتي' : bar === 'model' ? 'النموذج' : 'الشيخ'}</span>
                         <button type="button" className="mk-train-x" onClick={closeBar} aria-label="إخفاء شريط التشغيل">×</button>
                     </div>
                 ) : (
@@ -620,6 +629,10 @@ function TrainCard({ title, original, mark, onMark }: { title: string; original:
                        if (inSequence.current) play('mine');
                        else onPause('sheikh');
                    }} />
+            <audio ref={modelRef} src={model || undefined} preload="none"
+                   onPlay={() => onPlay('model')} onPause={() => onPause('model')}
+                   onTimeUpdate={onTime('model')} onLoadedMetadata={onMeta('model')}
+                   onEnded={() => onPause('model')} />
             <audio ref={mineRef} src={mine || undefined}
                    onPlay={() => onPlay('mine')} onPause={() => onPause('mine')}
                    onTimeUpdate={onTime('mine')} onLoadedMetadata={onMeta('mine')}
@@ -1035,6 +1048,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
     const nextLetter = oi >= 0 && oi < LETTER_ORDER.length - 1 ? findItem(LETTER_ORDER[oi + 1]) : null;
     const sifat = (LETTER_SIFAT[letterId] || []).map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     const letterClip = useClipUrl(letter.id);
+    const modelClip = useModelUrl(letter.id);
     return (
         <div className="mk-lpage">
             <a className="mk-lpage-back" href={'#train-' + group.id}>رجوع إلى {group.title}</a>
@@ -1045,7 +1059,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                     <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
                 </div>
             </div>
-            <TrainCard key={letter.id} title={letter.name} original={letterClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
+            <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">المخرج</h3>
                 <LetterBlock letter={letter} plate={plateLabel(group.id, letter.name)} onLetterPage />

@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '4';
+export const AUDIO_VER = '5';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -126,4 +126,36 @@ export const clips: Record<string, string> = {
     "husary-ba": './audio/trimmed/husary-ba.mp3',
     "husary-mim": './audio/trimmed/husary-mim.mp3',
     "husary-waw2": './audio/trimmed/husary-waw2.mp3',
+};
+
+// مقاطع «نموذج الحرف»: دورة نطق كاملة لو موجودة، وإلا أنضف نطق منفرد، من نفس تسجيل الشيخ.
+export const modelClips: Record<string, string> = {
+    "ain": "./audio/model/ain.mp3",
+    "ba": "./audio/model/ba.mp3",
+    "daad": "./audio/model/daad.mp3",
+    "dal": "./audio/model/dal.mp3",
+    "dhal": "./audio/model/dhal.mp3",
+    "fa": "./audio/model/fa.mp3",
+    "ghain": "./audio/model/ghain.mp3",
+    "ha": "./audio/model/ha.mp3",
+    "haa": "./audio/model/haa.mp3",
+    "hamza": "./audio/model/hamza.mp3",
+    "jeem": "./audio/model/jeem.mp3",
+    "kaf": "./audio/model/kaf.mp3",
+    "kha": "./audio/model/kha.mp3",
+    "lam": "./audio/model/lam.mp3",
+    "mim": "./audio/model/mim.mp3",
+    "nun": "./audio/model/nun.mp3",
+    "qaf": "./audio/model/qaf.mp3",
+    "ra": "./audio/model/ra.mp3",
+    "saad": "./audio/model/saad.mp3",
+    "seen": "./audio/model/seen.mp3",
+    "sheen": "./audio/model/sheen.mp3",
+    "ta": "./audio/model/ta.mp3",
+    "taa": "./audio/model/taa.mp3",
+    "tha": "./audio/model/tha.mp3",
+    "waw2": "./audio/model/waw2.mp3",
+    "ya": "./audio/model/ya.mp3",
+    "zay": "./audio/model/zay.mp3",
+    "zha": "./audio/model/zha.mp3",
 };
