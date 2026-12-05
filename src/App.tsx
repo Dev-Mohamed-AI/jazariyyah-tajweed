@@ -538,7 +538,6 @@ function LetterBlock({ letter }: { letter: Letter }) {
     return (
         <div className="mk-letter" id={`i-${letter.id}`}>
             <div className="mk-head">
-                <span className="mk-glyph" style={{ fontSize: gs }} aria-hidden="true">{g}</span>
                 <div className="mk-titles">
                     <div className="mk-name">{letter.name}</div>
                     {letter.verse ? <div className="mk-verse">{letter.verse}</div> : null}
