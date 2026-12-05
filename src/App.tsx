@@ -657,7 +657,6 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
         e.preventDefault();
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + 'g-' + g.id);
         if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + id);
         setOpen(false);
     };
@@ -693,6 +692,7 @@ function ChapterIndex({ groups }: { groups: MakhrajGroup[] }) {
                                         setExpanded((v) => ({ ...v, [g.id]: !isOpen }));
                                         const el = document.getElementById(`g-${g.id}`);
                                         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + 'g-' + g.id);
                                     }}
                                 >
                                     <span className="mk-index-num">{num}</span>
