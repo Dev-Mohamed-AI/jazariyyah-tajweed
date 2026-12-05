@@ -410,6 +410,7 @@ body { background: var(--ds-page); }
 .mk-home-btn.is-primary { flex: 2 1 0; padding: 15px 14px; font-size: 16px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16); }
 
 /* فهرس الرئيسية: أسماء الحروف بس */
+.mk-home { padding-top: 52px; }
 .mk-home-index { display: grid; gap: 16px; margin: 18px 0 6px; }
 .mk-home-gh { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--ds-ink-2); }
 .mk-home-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -442,6 +443,7 @@ body { background: var(--ds-page); }
 
 /* شريط ثابت أسفل صفحة الحرف */
 .mk-lpage { padding-bottom: 92px; }
+.mk-lpage .mk-letter-foot { margin-top: 20px; }
 .mk-lpage-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 58; display: flex; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--mk-card); border-top: 1px solid var(--ds-hairline); box-shadow: 0 -2px 14px rgba(0,0,0,0.07); }
 .mk-bar-btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 6px; border-radius: 12px; text-decoration: none; color: var(--ds-ink); background: var(--mk-soft); border: 1px solid var(--ds-hairline); }
 .mk-bar-btn.is-mid { background: var(--ds-primary); border-color: transparent; color: #fff; }

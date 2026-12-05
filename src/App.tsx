@@ -1137,6 +1137,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                     ))}
                 </ul>
             </div>
+            <PageFoot letter={letter} />
             <nav className="mk-lpage-bar" aria-label="التنقل بين الحروف">
                 {prevLetter ? (
                     <a className="mk-bar-btn" href={'#letter-' + prevLetter.letter.id}>
@@ -1155,6 +1156,39 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
             </nav>
+        </div>
+    );
+}
+
+// سطر هادي في آخر صفحة الحرف: نسخ الرابط وبلّغ عن خطأ.
+function PageFoot({ letter }: { letter: Letter }) {
+    const [copied, setCopied] = useState(false);
+    const [failed, setFailed] = useState(false);
+    const done = (okv: boolean) => {
+        if (okv) { setCopied(true); window.setTimeout(() => setCopied(false), 1600); }
+        else { setFailed(true); window.setTimeout(() => setFailed(false), 1600); }
+    };
+    const copyLink = () => {
+        const url = window.location.origin + window.location.pathname + '#letter-' + letter.id;
+        const exec = () => {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            let worked = false;
+            try { worked = document.execCommand('copy'); } catch (e) { worked = false; }
+            document.body.removeChild(ta);
+            done(worked);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => done(true), exec);
+        else exec();
+    };
+    const link = window.location.origin + window.location.pathname + '#letter-' + letter.id;
+    const reportHref = 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent('خطأ في: ' + letter.name) + '&body=' + encodeURIComponent('البند: ' + letter.name + '\nالرابط: ' + link + '\n\nوصف الخطأ:\n');
+    return (
+        <div className="mk-letter-foot">
+            <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
+            <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
         </div>
     );
 }
