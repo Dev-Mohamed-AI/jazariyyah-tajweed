@@ -1257,10 +1257,12 @@ function PageFoot({ letter }: { letter: Letter }) {
     };
     const link = window.location.origin + window.location.pathname + '#letter-' + letter.id;
     const reportHref = 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent('خطأ في: ' + letter.name) + '&body=' + encodeURIComponent('البند: ' + letter.name + '\nالرابط: ' + link + '\n\nوصف الخطأ:\n');
+    const suggestHref = 'https://wa.me/201024538257?text=' + encodeURIComponent('اقتراح لصفحة الجزرية\nالبند: ' + letter.name + '\nالرابط: ' + link + '\n\nاقتراحي:\n');
     return (
         <div className="mk-letter-foot">
             <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
             <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
+            <a className="mk-foot-btn" href={suggestHref} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
         </div>
     );
 }
@@ -1296,6 +1298,7 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
         const body = `البند: ${letter.name}\nالرابط: ${url}\n\nوصف الخطأ:\n`;
         return 'https://github.com/Dev-Mohamed-AI/jazariyyah-tajweed/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
     })();
+    const suggestHref = 'https://wa.me/201024538257?text=' + encodeURIComponent('اقتراح لصفحة الجزرية\nالبند: ' + letter.name + '\nالرابط: ' + window.location.origin + window.location.pathname + '#i-' + letter.id + '\n\nاقتراحي:\n');
     const hasHusary = !!clips['husary-' + letter.id];
     const g = letter.glyph;
     const gs = g.length <= 3 ? 34 : g.length === 4 ? 24 : g.length === 5 ? 20 : 17;
@@ -1335,6 +1338,7 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
             <div className="mk-letter-foot">
                 <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
                 <a className="mk-foot-btn" href={reportHref} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
+                <a className="mk-foot-btn" href={suggestHref} target="_blank" rel="noopener noreferrer">اقترح تحسين</a>
             </div>
         </div>
     );
