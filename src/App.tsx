@@ -1191,6 +1191,14 @@ const SIFAT_GROUP = groups.filter((g) => g.id === 'sifat')[0];
 const SIFAT_ORDER: string[] = SIFAT_GROUP
     ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
     : [];
+// الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
+const SIFAT_PAIRS: string[][] = [
+    ['hams', 'jahr'],
+    ['shidda', 'rakhawa', 'bayniyya'],
+    ['istila', 'istifal'],
+    ['itbaq', 'infitah'],
+    ['idhlaq', 'ismat'],
+];
 
 // ترتيب الحروف للتنقل: نفس ترتيب الموقع (المخارج الخمسة، ثم أجزاؤها، ثم الحروف)،
 // وللحروف اللي ليها صفحة جاهزة بس، عشان «التالي» ما يوديش على حرف لسه «قريبًا».
@@ -1398,7 +1406,28 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                             <div className="mk-plate-src">{BOOK_SOURCE}</div>
                         </>
                     ) : null}
-                    <ul className="mk-tc-letters">
+                    {g.id === 'sifat' && sub.id === 'sifat-modaada' ? (
+                        <div className="mk-pairs">
+                            {SIFAT_PAIRS.map((pair) => (
+                                <div className="mk-pair" key={pair.join('-')}>
+                                    <div className={'mk-pair-row' + (pair.length > 2 ? ' is-three' : '')}>
+                                        {pair.map((id) => {
+                                            const l = sub.letters.filter((x) => x.id === id)[0];
+                                            if (!l) return null;
+                                            return (
+                                                <a className="mk-pair-item" key={id} href={'#i-' + id}>
+                                                    <span className="mk-pair-glyph">{l.glyph}</span>
+                                                    <span className="mk-pair-name">{l.name}</span>
+                                                </a>
+                                            );
+                                        })}
+                                    </div>
+                                    <div className="mk-pair-slot" aria-hidden="true" />
+                                </div>
+                            ))}
+                        </div>
+                    ) : null}
+                    <ul className={'mk-tc-letters' + (g.id === 'sifat' && sub.id === 'sifat-modaada' ? ' is-hidden' : '')}>
                         {sub.letters.map((l) => (
                             (LETTER_SIFAT[l.id] || LETTER_SET_GLYPH[l.id] || l.id === 'ghunna' || findItem(l.id)) ? (
                                 <li key={l.id}>
