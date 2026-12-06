@@ -127,7 +127,7 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'حافة اللسان',
                 letters: [
                     { id: 'daad', glyph: 'ض', name: 'الضاد', verse: 'وَالضَّادُ مِنْ حَافَتِهِ إِذْ وَلِيَا لَاضْرَاسَ مِنْ أَيْسَرَ أَوْ يُمْنَاهَا', part: 'وَالضَّادُ مِنْ حَافَتِهِ', note: 'حرف الضاد يخرج من حافة اللسان اليمنى أو اليسرى أو منهما معًا، مع ما يجاورها من الأضراس العليا. وكل هذه المنطقة تنقفل كلها، ولا يبقى مجال للصوت أن يمر؛ فلما ينقفل، الهواء الخارج من القصبة الهوائية يدفع اللسان، ويصير خلف اللسان هواء ضاغط بقوة ضاغطة، فيضغط الهواء اللسان قليلًا إلى الأمام، فيندفع رأس اللسان إلى منطقة التقاء اللحم بالأسنان من الداخل، فكمية الهواء المحجوزة خلف اللسان تستطيل وتربو وتزيد، ومن هنا جاءت صفة الاستطالة.', img: [lisanDaad], alt: 'لوحة الدرس: مخرج الضاد من حافة اللسان', episode: 8 },
-                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', plateCaptions: ['صورة مخرج اللام'], episode: 9 },
+                    { id: 'lam', glyph: 'ل', name: 'اللام', verse: 'وَاللَّامُ أَدْنَاهَا لِمُنْتَهَاهَا', part: 'وَاللَّامُ أَدْنَاهَا', note: 'اللام تخرج من أدنى حافتي اللسان إلى منتهى طرفه، مع ما يحاذيهما من الحنك الأعلى؛ والمنطقة الصفراء في الصورة الوسطى تبين لنا مكان التصادم في حرف اللام.', img: [lisanLam, lisanLam2], alt: 'لوحة الدرس: مخرج اللام وشكل اللسان في اللام المفخمة والمرققة', plateCaptions: ['لوحة اللام'], episode: 9 },
                 ],
             },
                         {
@@ -135,12 +135,12 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'طرف اللسان: النون والراء',
                 letters: [
                     { id: 'nun', glyph: 'ن', name: 'النون', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ', part: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ', note: 'النون تخرج من طرف اللسان مع ما يحاذيه من اللثة تحت مخرج اللام بقليل، ويصاحبها غنة من الخيشوم؛ والنون نصفان: نصف مكمل وهو الجزء الفموي أو اللساني، ونصف مكمل وهو الجزء الخيشومي يعني الغنة، ومجموع هذين الجزئين يشكل حرف النون.', img: [lisanNun], alt: 'لوحة الدرس: مخرج النون من طرف اللسان', episode: 9 },
-                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['صورة مخرج الراء المرققة', 'صورة مخرج الراء المفخمة'], episode: 9 },
+                    { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['لوحة الراء المرققة', 'لوحة الراء المفخمة'], episode: 9 },
                 ],
             },
             {
                 id: 'lisan-thana',
-                title: 'طرف اللسان مع أصول الثنايا',
+                title: 'الطاء والدال والتاء',
                 plate: {
                     src: bookPages.asnan32,
                     caption: 'صورة الأسنان (٣٢)',
@@ -163,7 +163,7 @@ const groupsRaw: MakhrajGroup[] = [
             },
             {
                 id: 'lisan-lathawiyya',
-                title: 'الحروف اللثوية',
+                title: 'الظاء والذال والثاء',
                 letters: [
                     { id: 'zha', glyph: 'ظ', name: 'الظاء', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالظَّاءُ', note: 'الظاء تخرج من طرف اللسان مع أطراف الثنايا العليا؛ واللسان قد وضع منتهى الطرف على منتهى أطراف الثنايا العليا، الطرف على الطرف. وأقصى اللسان عند نطق الظاء مرتفع، ويرجع لسان المزمار قليلًا.', img: [tipZha], alt: 'لوحة الدرس: مخرج الظاء', episode: 10 },
                     { id: 'dhal', glyph: 'ذ', name: 'الذال', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالذَّالُ', note: 'الذال تخرج من طرف اللسان مع أطراف الثنايا العليا؛ وعلى القارئ أن يضع طرف لسانه على طرف أسنانه الأمامية وهي الثنايا العليا، ولكن مؤخرة اللسان لا ترتفع، فليس ثمة في الذال والثاء ارتفاع لأقصى اللسان.', img: [tipDhal], alt: 'لوحة الدرس: مخرج الذال والثاء', episode: 10 },
@@ -1224,7 +1224,7 @@ const BOOK_FOR_LETTER: Record<string, string[]> = {
 
 const MAKHRAJ_GROUPS = ['jawf', 'halq', 'lisan', 'shafatain', 'khaishoum'];
 function plateLabel(groupId: string, name: string) {
-    if (MAKHRAJ_GROUPS.indexOf(groupId) !== -1) return 'صورة مخرج ' + name;
+    if (MAKHRAJ_GROUPS.indexOf(groupId) !== -1) return 'لوحة ' + name;
     if (groupId === 'sifat') return 'صورة صفة ' + name.replace(/\s*صفة\s*$/, '');
     return 'صورة ' + name;
 }
@@ -1748,15 +1748,15 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }], after: [{ src: bookPages.lamTafkhimPlate, caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }] },
-    'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif', lead: [{ src: bookPages.nunTarifPlate, caption: 'مخرج النون' }] },
+    'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif', lead: [{ src: bookPages.nunTarifPlate, caption: 'لوحة النون' }] },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
     'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'], tarif: 'makhraj-tdt-tarif', lead: [{ src: bookPages.tdtComparePlate, caption: 'مقارنة بين الطاء والدال والتاء' }] },
     'safeer': { title: 'طرف اللسان مع الثنايا السفلى', group: 'lisan', letters: [], children: ['saad', 'seen', 'zay'] },
-    'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'مخرج الصاد' }] },
+    'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'لوحة الصاد' }] },
     'seen': { title: 'السين', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['seen'] },
     'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
-    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthZhaPlate, caption: 'مخرج الظاء' }, { src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
-    'fa': { title: 'الفاء', group: 'shafatain', letters: ['fa'] },
+    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthZhaPlate, caption: 'لوحة الظاء' }, { src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
+    'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif', lead: [{ src: bookPages.faTarifPlate, caption: 'لوحة الفاء' }] },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'] },
     'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
@@ -1769,6 +1769,8 @@ const SUB_TO_MAKHRAJ: Record<string, string[]> = {
     'lisan-aqsa': ['lisan-aqsa'], 'lisan-wasat': ['lisan-wasat'], 'lisan-hafa': ['lisan-hafa'], 'lisan-taraf': ['lisan-taraf'],
     'lisan-thana': ['tdt'], 'lisan-safeer': ['safeer'], 'lisan-lathawiyya': ['zdth'], 'shafa-main': ['shafatain'], 'khaishoum-main': ['khaishoum'],
 };
+const LETTER_PAGE: Record<string, string> = {};
+MAKHRAJ_ORDER.forEach((pid) => { const c = MAKHRAJ_SUB_PAGES[pid]; const ls: string[] = c.children ? c.children.reduce((a: string[], k) => a.concat(MAKHRAJ_SUB_PAGES[k].letters), [] as string[]) : c.letters; ls.forEach((l) => { LETTER_PAGE[l] = pid; }); });
 const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
@@ -1798,7 +1800,12 @@ const TANBIHAT: Record<string, Tanbih[]> = {
 };
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
 
+function Soon() {
+    return <div className="mk-soon">قريباً</div>;
+}
+
 function MakhrajClip({ tarif, tarifStart }: { tarif?: string; tarifStart?: number }) {
+    if (!tarif) return <Soon />;
     return (
         <div dir="ltr" className="mk-audio">
             {tarif ? (
@@ -1835,13 +1842,13 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     <div className="mk-lpage-ep">{cfg.ep || (g ? g.title : '')}</div>
                 </div>
             </div>
-            {kids.length ? (cfg.blocks ? kids.map((k) => {
+            {kids.length ? (true ? kids.map((k) => {
                 const kLetters = k.cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
                 return (
                     <div key={k.id}>
                         <div className="mk-lpage-sec">
                             <h3 className="mk-lpage-h">{k.cfg.title}</h3>
-                            {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                            {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}
                         </div>
                         <div className="mk-lpage-sec">
                             <h3 className="mk-lpage-h">تعريف المخرج</h3>
@@ -1881,7 +1888,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                         </div>
                     ))}
                     <div className="mk-lpage-sec">
-                        {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                        {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}
                     </div>
                     <div className="mk-lpage-sec">
                         <h3 className="mk-lpage-h">تعريف المخرج</h3>
@@ -1889,7 +1896,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </div>
                 </>
             )}
-            {letters.length && !(kids.length && cfg.blocks) ? (
+            {letters.length && !kids.length ? (
                 <div className="mk-lpage-sec">
                     <h3 className="mk-lpage-h">حروف المخرج</h3>
                     <ul className="mk-tc-grid">
@@ -2100,12 +2107,12 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
     const plates = BOOK_FOR_LETTER[letter.id] || [];
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={'#train-' + group.id}>رجوع إلى {group.title}</a>
+            <a className="mk-lpage-back" href={LETTER_PAGE[letter.id] ? '#makhraj-' + LETTER_PAGE[letter.id] : '#train-' + group.id}>رجوع إلى {LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : group.title}</a>
             <div className="mk-lpage-hero">
                 <span className="mk-lpage-glyph">{letter.glyph}</span>
                 <div>
                     <h2 className="mk-lpage-name">{letter.name}</h2>
-                    <div className="mk-lpage-ep">{hit.sub.title} · الحلقة {letter.episode}</div>
+                    <div className="mk-lpage-ep">{(LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : hit.sub.title)} · الحلقة {letter.episode}</div>
                     <button
                         type="button"
                         className="mk-lpage-start"
@@ -2201,8 +2208,8 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                         <span className="mk-bar-n">{prevLetter.letter.name}</span>
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
-                <a className="mk-bar-btn is-mid" href={'#train-' + group.id}>
-                    <span className="mk-bar-n">المخرج: {group.title}</span>
+                <a className="mk-bar-btn is-mid" href={LETTER_PAGE[letter.id] ? '#makhraj-' + LETTER_PAGE[letter.id] : '#train-' + group.id}>
+                    <span className="mk-bar-n">المخرج: {LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : group.title}</span>
                     <span className="mk-bar-n">الحرف: {letter.name}</span>
                 </a>
                 {nextLetter ? (
@@ -2773,6 +2780,7 @@ export function App() {
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
     const mm = /^#makhraj-([a-z-]+)$/.exec(hash);
+    if (mm && PARENT_OF[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + PARENT_OF[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
     if (mm) return shell(<MakhrajSubPage subId={mm[1]} />);
     if (hash === '#train-makharij') return shell(<MakharijHome />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} assess={assess} onAssess={onAssess} />);
