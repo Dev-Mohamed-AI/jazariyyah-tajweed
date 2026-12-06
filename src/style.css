@@ -641,3 +641,5 @@ body { background: var(--ds-page); }
 .mk-tc-card.is-big { background: var(--ds-primary); border-color: var(--ds-primary); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
 .mk-tc-card.is-big .mk-tc-card-title { color: #fff; }
 .mk-tc-card.is-big:active { background: var(--ds-primary); opacity: 0.92; }
+.mk-inline-letter { display: grid; gap: 12px; }
+.mk-inline-letter .mk-lpage-lead { margin: 0; }
