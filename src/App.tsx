@@ -1650,6 +1650,14 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                                 </li>
                             )
                         ))}
+                        {g.id === 'sifat' && sub.id === 'sifat-ghair' ? (
+                            <li>
+                                <a className="mk-tc-chip" href="#i-ghunna">
+                                    <span className="mk-tc-chip-glyph">غن</span>
+                                    <span>الغنة</span>
+                                </a>
+                            </li>
+                        ) : null}
                     </ul>
                 </div>
             ))}
@@ -2335,7 +2343,7 @@ export function App() {
     };
     const huruf = countOf('halq') + countOf('lisan') + countOf('shafatain');
     const madd = countOf('jawf');
-    const sifatCount = countOf('sifat');
+    const sifatCount = countOf('sifat') + 1; // + الغنة: صفحتها في الخيشوم بس بتتحسب مع الصفات
     const shell = (children: React.ReactNode) => (
         <FileCard lang="ar" dir="rtl">
             <ViewBar
