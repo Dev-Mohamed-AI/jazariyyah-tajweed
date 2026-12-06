@@ -1764,7 +1764,8 @@ const LETTER_MAKHRAJ: Record<string, string> = {};
 MAKHRAJ_ORDER.forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh' };
-const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal' };
+const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal' };
+const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' } };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
     const cfg = MAKHRAJ_SUB_PAGES[subId];
@@ -2066,6 +2067,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 {plates.length ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             </div>
             <div className="mk-lpage-sec">
+                {LETTER_PLATE[letter.id] ? <Plate src={bookPages[LETTER_PLATE[letter.id].key]} alt={LETTER_PLATE[letter.id].caption} caption={LETTER_PLATE[letter.id].caption} /> : null}
                 <h3 className="mk-lpage-h">شرح كيفية خروج الحرف</h3>
                 <div dir="ltr" className="mk-audio">
                     {LETTER_SHARH[letter.id] ? (
