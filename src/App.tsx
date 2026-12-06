@@ -1422,7 +1422,6 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                                             );
                                         })}
                                     </div>
-                                    <div className="mk-pair-slot" aria-hidden="true" />
                                 </div>
                             ))}
                         </div>
