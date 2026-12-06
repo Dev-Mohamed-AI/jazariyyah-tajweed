@@ -1331,7 +1331,6 @@ const SIFAT_TABLES: Record<string, string[][]> = {
 // صور عريضة في صفحة الصفة (بعد الجدول).
 const SIFAT_WIDE: Record<string, string[]> = {
     infitah: ['./images/sifat-anat-infitah-kaf-qaf-ta.jpg'],
-    itbaq: ['./images/sifat-anat-itbaq-3panels.jpg'],
     istifal: ['./images/sifat-anat-istifal-kaf-qaf.jpg'],
     istitala: ['./images/sifat-anat-istitala-daad-full.jpg'],
     takreer: ['./images/sifat-anat-takreer-ra-full.jpg'],
