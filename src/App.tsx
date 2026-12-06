@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
+
+// صفحات قديمة اتشالت: اللينك القديم يتحول قبل ما التطبيق يقرأ العنوان.
+const LEGACY_HASH: Record<string, string> = { '#i-ghunna2': '#i-ghunna' };
+if (typeof location !== 'undefined' && LEGACY_HASH[location.hash]) {
+    try { history.replaceState(null, '', LEGACY_HASH[location.hash]); } catch (e) { /* لا شيء */ }
+}
 import { clips, AUDIO_VER, modelClips } from './audio';
 import { bookPages, BOOK_SOURCE } from './images';
 
@@ -192,7 +198,7 @@ const groupsRaw: MakhrajGroup[] = [
                 id: 'khaishoum-main',
                 title: 'الغنة',
                 letters: [
-                    { id: 'ghunna', glyph: 'غن', name: 'الغنّة', verse: 'وَغُنَّةٌ مَخْرَجُهَا الْخَيْشُومُ', part: 'وَغُنَّةٌ مَخْرَجُهَا الْخَيْشُومْ', note: 'صوت يخرج من الخيشوم، وهي النصف المكمل للنون والميم.', img: [ghunnaImg], alt: 'لوحة الدرس: مخرج الغنة من الخيشوم', episode: 10 },
+                    { id: 'ghunna', glyph: 'غن', name: 'صفة الغنة', verse: '', part: '', note: 'صوت يخرج من الخيشوم، وهي النصف المكمل للنون والميم.', img: [ghunnaImg], alt: 'لوحة الدرس: مخرج الغنة من الخيشوم', episode: 10 },
                 ],
             },
         ],
@@ -230,7 +236,6 @@ const groupsRaw: MakhrajGroup[] = [
                     { id: 'takreer', glyph: 'كرر', name: 'التكرير', verse: 'وَبِتَكْرِيرٍ جُعِلْ', part: 'وَبِتَكْرِيرٍ جُعِلْ', note: 'التكرير هو ارتعاد طرف اللسان بالراء ارتعادًا خفيًّا نتيجة ضيق مخرجها، وليحذر القارئ من المبالغة في التكرير المؤدي إلى ظهور أكثر من راء.', img: [sifatTakreer], alt: 'لوحة الدرس: تعريف التكرير', episode: 17 },
                     { id: 'tafashshi', glyph: 'تفش', name: 'التفشّي', verse: 'وَلِلتَّفَشِّي الشِّينُ ضَادًا اسْتَطِلْ', part: 'وَلِلتَّفَشِّي الشِّينُ', note: 'التفشي هو انتشار صوت الشين من مخرجه حتى يصطدم بالصفحة الداخلية للأسنان العليا والسفلى.', img: [sifatTafashshi], alt: 'لوحة الدرس: تعريف التفشي', episode: 18 },
                     { id: 'istitala', glyph: 'طول', name: 'الاستطالة', verse: 'وَلِلتَّفَشِّي الشِّينُ ضَادًا اسْتَطِلْ', part: 'ضَادًا اسْتُطِلْ', note: 'الاستطالة هي اندفاع اللسان عند نطق الضاد من مؤخرة الفم إلى مقدمته حتى يلامس رأس اللسان أصول الثنيتين العليين، تحت تأثير الهواء الضاغط خلف اللسان.', img: [sifatIstitala], alt: 'لوحة الدرس: تعريف الاستطالة', episode: 18 },
-                    { id: 'ghunna2', glyph: 'غنة', name: 'الغنة صفة', verse: 'وَغُنَّةٌ مَخْرَجُهَا الْخَيْشُومُ', part: 'وَغُنَّةٌ مَخْرَجُهَا الْخَيْشُومْ', note: 'الغنة صفة للنون والميم، تحركتا أو سكنتا، ظاهرتين أو مدغمتين أو مخفاتين، إلا أن طولها يختلف بحسب وضعهما.', img: [sifatGhunna2], alt: 'لوحة الدرس: الغنة من حيث كونها صفة', episode: 18 },
                 ],
             },
         ],
@@ -281,7 +286,7 @@ const groupsRaw: MakhrajGroup[] = [
                 id: 'zaman-mizan',
                 title: 'ميزان الحركات والمدود',
                 letters: [
-                    { id: 't5Mizan', glyph: 'ميزان', name: 'ميزان المدود والحركات', verse: 'زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ', part: 'بِأَصْوَاتِكُمْ', note: 'فعندنا ميزان للمدود مبني على حركة الحرف: المقياس في التطويل والتقصير للمدود ما يسمى بالحركة، والحركة هي الفترة الزمنية اللازمة للنطق بفتحة أو ضمة أو كسرة؛ وزمن الحركة عند أهل التجويد واحد، فزمن نطق الحرف المفتوح يساوي زمن نطق الحرف المضموم يساوي زمن نطق الحرف المكسور؛ ولو ضربناه باثنين يخرج ما يسمى بالمد الطبيعي.', img: [], alt: 'الشيخ أيمن سويد يشرح ميزان المدود', episode: 26 },,
+                    { id: 't5Mizan', glyph: 'ميزان', name: 'ميزان المدود والحركات', verse: 'زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ', part: 'بِأَصْوَاتِكُمْ', note: 'فعندنا ميزان للمدود مبني على حركة الحرف: المقياس في التطويل والتقصير للمدود ما يسمى بالحركة، والحركة هي الفترة الزمنية اللازمة للنطق بفتحة أو ضمة أو كسرة؛ وزمن الحركة عند أهل التجويد واحد، فزمن نطق الحرف المفتوح يساوي زمن نطق الحرف المضموم يساوي زمن نطق الحرف المكسور؛ ولو ضربناه باثنين يخرج ما يسمى بالمد الطبيعي.', img: [], alt: 'الشيخ أيمن سويد يشرح ميزان المدود', episode: 26 },
                 ],
             },
         ],
@@ -1152,8 +1157,8 @@ const EXTRA_SIFAT: Record<string, string[]> = {
     ra: ['inhiraf', 'takreer'],
     sheen: ['tafashshi'],
     daad: ['istitala'],
-    nun: ['ghunna2'],
-    mim: ['ghunna2'],
+    nun: ['ghunna'],
+    mim: ['ghunna'],
     waw2: ['leen'],
     ya: ['leen'],
 };
@@ -1936,17 +1941,6 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                     ))}
                 </div>
             ) : null}
-            {SIFAT_SECTION[letter.id] ? SIFAT_SECTION[letter.id].map((sec) => (
-                <section key={sec.title} className="mk-sec">
-                    <h3 className="mk-sec-h">{sec.title}</h3>
-                    {sec.img ? (
-                        <div className="mk-anat-wide">
-                            <img className="mk-anat-wide-img" src={sec.img} alt={sec.alt || sec.title} loading="lazy" />
-                        </div>
-                    ) : null}
-                    <div className="mk-sec-body" />
-                </section>
-            )) : null}
             {(BOOK_FOR_LETTER[letter.id] || []).map((k, i, arr) => (
                 <Plate
                     key={k}
@@ -1961,6 +1955,17 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
             <div dir="ltr" className="mk-audio">
                 <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
             </div>
+            {SIFAT_SECTION[letter.id] ? SIFAT_SECTION[letter.id].map((sec) => (
+                <section key={sec.title} className="mk-sec">
+                    <h3 className="mk-sec-h">{sec.title}</h3>
+                    {sec.img ? (
+                        <div className="mk-anat-wide">
+                            <img className="mk-anat-wide-img" src={sec.img} alt={sec.alt || sec.title} loading="lazy" />
+                        </div>
+                    ) : null}
+                    <div className="mk-sec-body" />
+                </section>
+            )) : null}
             <div className="mk-letter-foot">
                 <button type="button" className="mk-foot-btn" onClick={copyLink}>{copied ? 'تم النسخ' : failed ? 'مش قادر أنسخ' : 'نسخ الرابط'}</button>
                 <a className="mk-foot-btn" href={REPORT_HREF} target="_blank" rel="noopener noreferrer">بلّغ عن خطأ</a>
