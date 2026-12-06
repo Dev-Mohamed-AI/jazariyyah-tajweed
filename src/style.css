@@ -704,6 +704,12 @@ html[data-theme="dark"] .mk-tc-act.is-primary { background: #2a1820; border-colo
 .mk-anat-wide-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--ds-hairline); background: var(--mk-plate); }
 html[data-theme="dark"] .mk-stab th { color: #e3a8b6; }
 
+/* بنود إضافية تحت الصفة: عنوان وجدول/صورة، والشرح بيتساب فاضي لحد ما يجي */
+.mk-sec { margin: 16px 0 12px; }
+.mk-sec-h { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #6b2233; padding-bottom: 8px; border-bottom: 1px solid var(--ds-hairline); }
+.mk-sec-body:empty { display: none; }
+html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
+
 /* الرسومات التشريحية داخل صفحة الصفة */
 .mk-anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0 12px; }
 .mk-anat-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--ds-hairline); background: var(--mk-plate); }

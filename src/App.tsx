@@ -1347,6 +1347,11 @@ const SIFAT_ANAT: Record<string, string[]> = {
     jahr: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
 };
 
+// بنود إضافية تحت الصفة: عنوان + صورة. مكان الشرح مسيب فاضي لحد ما يجي من كلام الشيخ.
+const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
+    qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
+};
+
 const SIFAT_PAIRS: string[][] = [
     ['hams', 'jahr'],
     ['shidda', 'bayniyya', 'rakhawa'],
@@ -1930,6 +1935,17 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                     ))}
                 </div>
             ) : null}
+            {SIFAT_SECTION[letter.id] ? SIFAT_SECTION[letter.id].map((sec) => (
+                <section key={sec.title} className="mk-sec">
+                    <h3 className="mk-sec-h">{sec.title}</h3>
+                    {sec.img ? (
+                        <div className="mk-anat-wide">
+                            <img className="mk-anat-wide-img" src={sec.img} alt={sec.alt || sec.title} loading="lazy" />
+                        </div>
+                    ) : null}
+                    <div className="mk-sec-body" />
+                </section>
+            )) : null}
             {(BOOK_FOR_LETTER[letter.id] || []).map((k, i, arr) => (
                 <Plate
                     key={k}
