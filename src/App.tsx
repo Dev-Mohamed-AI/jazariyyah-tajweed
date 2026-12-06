@@ -1362,7 +1362,6 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
         <div className="mk-tc">
             <div className="mk-tc-top">
                 <h2 className="mk-tc-h">مركز التدريب</h2>
-                <a className="mk-tc-index" href="#g-jawf">الفهرس الكامل</a>
             </div>
             <div className="mk-tc-acts">
                 <a className="mk-tc-act is-primary" href={nextItem ? '#letter-' + nextItem.letter.id : '#progress'}>
