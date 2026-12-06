@@ -1192,6 +1192,31 @@ const SIFAT_ORDER: string[] = SIFAT_GROUP
     ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
     : [];
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
+// جداول الصفات كما وردت في شرائح الشيخ أيمن سويد (نص الشريحة حرفيًا).
+const SIFAT_TABLES: Record<string, string[][]> = {
+    shidda: [
+        ['لغة', 'القوة والمتانة'],
+        ['اصطلاحا', 'انحباس جريان الصوت عند النطق بالحروف الشديدة'],
+        ['الأحرف', 'أجد قط بكت'],
+        ['الشاهد', 'شَدِيدُهَا لَفْظُ [أَجِدْ قَطٍ بَكَتْ]'],
+        ['القوة أو الضعف', 'صفة قوية'],
+    ],
+    bayniyya: [
+        ['لغة', 'الاعتدال'],
+        ['اصطلاحا', 'جريان الصوت جريانًا بينيًا او معتدلًا عند النطق بالحرف'],
+        ['الأحرف', 'لن عمر'],
+        ['الشاهد', 'وَبَيْنَ رِخْوٍ وَالشَّدِيدِ [لِنْ عُمَرْ]'],
+        ['القوة أو الضعف', 'لا توصف بقوة ولا بضعف حيث إنها صفة متوسطة'],
+    ],
+    rakhawa: [
+        ['لغة', 'اللين'],
+        ['اصطلاحا', 'الجريان التام لصوت الحرف الرخو عند مروره في المخرج'],
+        ['الأحرف', 'باقي الأحرف بعد استبعاد حروف الشدة والتوسط'],
+        ['الشاهد', 'صِفَاتُهَا جَهْرٌ وَرَخْو……'],
+        ['القوة أو الضعف', 'صفة ضعيفة'],
+    ],
+};
+
 // رسومات تشريحية لكل صفة، مقتصّة من شرائح الشيخ أيمن سويد.
 const SIFAT_ANAT: Record<string, string[]> = {
     hams: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
@@ -1755,6 +1780,18 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
+            {SIFAT_TABLES[letter.id] ? (
+                <table className="mk-stab">
+                    <tbody>
+                        {SIFAT_TABLES[letter.id].map((row) => (
+                            <tr key={row[0]}>
+                                <th scope="row">{row[0]}</th>
+                                <td>{row[1]}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            ) : null}
             {SIFAT_ANAT[letter.id] ? (
                 <div className="mk-anat">
                     {SIFAT_ANAT[letter.id].map((src) => (
