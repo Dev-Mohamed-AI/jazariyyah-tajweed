@@ -1334,7 +1334,7 @@ const SIFAT_WIDE: Record<string, string[]> = {
     istifal: ['./images/sifat-anat-istifal-kaf-qaf.jpg'],
     istitala: ['./images/sifat-anat-istitala-daad-full.jpg'],
     takreer: ['./images/sifat-anat-takreer-ra-full.jpg'],
-    ghunna: ['./images/sifat-anat-ghunna-mim-nun.jpg'],
+    ghunna: ['./images/sifat-anat-ghunna-mim-nun-full.jpg'],
     inhiraf: ['./images/sifat-anat-inhiraf-ra-lam-full.jpg'],
     safeer: ['./images/sifat-anat-safeer-seen-zay.jpg'],
     rakhawa: ['./images/sifat-anat-rakhawa-sheen.jpg'],
