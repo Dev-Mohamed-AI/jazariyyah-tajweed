@@ -1548,7 +1548,14 @@ function SifatBlocks({ items }: { items: { letter: Letter }[] }) {
                             <span className="mk-sblock-name">{x.letter.name}</span>
                             <span className="mk-sblock-hint">اضغط لترى الشرح</span>
                         </button>
-                        {isOpen ? <p className="mk-sblock-note">{x.letter.note}</p> : null}
+                        {isOpen ? (
+                            <div className="mk-sblock-body">
+                                <p className="mk-sblock-note">{x.letter.note}</p>
+                                <a className="mk-sblock-more" href={'#i-' + x.letter.id}>
+                                    للمزيد من الشرح اذهب إلى صفحة شرح صفة {x.letter.name}
+                                </a>
+                            </div>
+                        ) : null}
                     </div>
                 );
             })}
