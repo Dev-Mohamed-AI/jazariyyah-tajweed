@@ -699,6 +699,9 @@ html[data-theme="dark"] .mk-tc-act.is-primary { background: #2a1820; border-colo
 .mk-stab th, .mk-stab td { border-bottom: 1px solid var(--ds-hairline); padding: 9px 12px; text-align: right; vertical-align: top; line-height: 1.9; }
 .mk-stab th { width: 30%; font-weight: 800; color: #6b2233; background: var(--mk-plate); white-space: nowrap; }
 .mk-stab tr:last-child th, .mk-stab tr:last-child td { border-bottom: 0; }
+.mk-stab th.mk-stab-span { width: auto; text-align: center; white-space: normal; font-size: 15px; }
+.mk-anat-wide { margin: 12px 0 12px; }
+.mk-anat-wide-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--ds-hairline); background: var(--mk-plate); }
 html[data-theme="dark"] .mk-stab th { color: #e3a8b6; }
 
 /* الرسومات التشريحية داخل صفحة الصفة */
