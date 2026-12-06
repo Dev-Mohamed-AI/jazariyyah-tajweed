@@ -1357,7 +1357,11 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                 </a>
                 <a className="mk-tc-act" href="#progress">
                     <span className="mk-tc-act-l">تقدمك</span>
-                    <span className="mk-tc-act-n">{done} / {items.length}</span>
+                    <span className="mk-tc-count">
+                        <span className="mk-tc-act-n">{done}</span>
+                        <span className="mk-tc-act-sep">من</span>
+                        <span className="mk-tc-act-n">{items.length}</span>
+                    </span>
                 </a>
                 <a className="mk-tc-act" href="#guide">إزاي تستخدم الموقع</a>
             </div>
