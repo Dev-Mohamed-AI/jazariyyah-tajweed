@@ -1732,13 +1732,17 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 }
 
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
-type MakhrajCfg = { title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = { children?: string[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'] },
+    'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'] },
+    'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
+    'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
+    'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
     'qaf': { title: 'القاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['qaf'], tarif: 'makhraj-qaf-tarif', lead: [{ src: bookPages.qafMakhraj, caption: 'مخرج القاف' }] },
     'kaf': { title: 'الكاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['kaf'], tarif: 'makhraj-kaf-tarif', lead: [{ src: bookPages.kafMakhraj, caption: 'مخرج الكاف' }] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
@@ -1753,15 +1757,17 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'] },
     'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
-const MAKHRAJ_ORDER = ['overview', 'jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'qaf', 'kaf', 'lisan-wasat', 'daad', 'lam', 'nun', 'ra', 'tdt', 'safeer', 'zdth', 'fa', 'wbm', 'khaishoum'];
+const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'tdt', 'safeer', 'zdth', 'shafatain', 'khaishoum'];
+const PARENT_OF: Record<string, string> = {};
+Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { (MAKHRAJ_SUB_PAGES[id].children || []).forEach((c) => { PARENT_OF[c] = id; }); });
 // أي مستوى فرعي في صفحة الباب يفتح أي صفحات مخارج.
 const SUB_TO_MAKHRAJ: Record<string, string[]> = {
     'jawf-main': ['jawf'], 'halq-aqsa': ['halq-aqsa'], 'halq-wasat': ['halq-wasat'], 'halq-adna': ['halq-adna'],
-    'lisan-aqsa': ['qaf', 'kaf'], 'lisan-wasat': ['lisan-wasat'], 'lisan-hafa': ['daad', 'lam'], 'lisan-taraf': ['nun', 'ra'],
-    'lisan-thana': ['tdt'], 'lisan-safeer': ['safeer'], 'lisan-lathawiyya': ['zdth'], 'shafa-main': ['fa', 'wbm'], 'khaishoum-main': ['khaishoum'],
+    'lisan-aqsa': ['lisan-aqsa'], 'lisan-wasat': ['lisan-wasat'], 'lisan-hafa': ['lisan-hafa'], 'lisan-taraf': ['lisan-taraf'],
+    'lisan-thana': ['tdt'], 'lisan-safeer': ['safeer'], 'lisan-lathawiyya': ['zdth'], 'shafa-main': ['shafatain'], 'khaishoum-main': ['khaishoum'],
 };
 const LETTER_MAKHRAJ: Record<string, string> = {};
-MAKHRAJ_ORDER.forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
+Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh' };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal' };
@@ -1769,40 +1775,63 @@ const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 
 const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true };
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' } };
 
+function MakhrajClip({ cfg }: { cfg: MakhrajCfg }) {
+    return (
+        <div dir="ltr" className="mk-audio">
+            {cfg.tarif ? (
+                <ClipAudio id={cfg.tarif} label="تعريف المخرج" startAt={cfg.tarifStart} />
+            ) : (
+                <button type="button" className="mk-play" disabled aria-label="تعريف المخرج">
+                    <span className="mk-play-label">استمع</span>
+                </button>
+            )}
+        </div>
+    );
+}
+
 function MakhrajSubPage({ subId }: { subId: string }) {
     const cfg = MAKHRAJ_SUB_PAGES[subId];
     if (!cfg) return <Caption>المخرج غير موجود.</Caption>;
     const g = groups.filter((x) => x.id === cfg.group)[0];
-    const letters = cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
-    const mi = MAKHRAJ_ORDER.indexOf(subId);
+    const kids = (cfg.children || []).map((c) => ({ id: c, cfg: MAKHRAJ_SUB_PAGES[c] })).filter((k) => !!k.cfg);
+    const letterIds = kids.length ? kids.reduce((acc: string[], k) => acc.concat(k.cfg.letters), [] as string[]) : cfg.letters;
+    const letters = letterIds.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    const parentId = PARENT_OF[subId];
+    const navId = parentId || subId;
+    const mi = MAKHRAJ_ORDER.indexOf(navId);
     const prevP = mi > 0 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi - 1]] : null;
     const nextP = mi >= 0 && mi < MAKHRAJ_ORDER.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi + 1]] : null;
+    const backHref = parentId ? '#makhraj-' + parentId : cfg.group === 'jawf' ? '#train-makharij' : '#train-' + cfg.group;
+    const backLabel = parentId ? 'رجوع إلى ' + MAKHRAJ_SUB_PAGES[parentId].title : cfg.group === 'jawf' ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '');
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={cfg.group === 'jawf' ? '#train-makharij' : '#train-' + cfg.group}>{cfg.group === 'jawf' ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '')}</a>
+            <a className="mk-lpage-back" href={backHref}>{backLabel}</a>
             <div className="mk-lpage-hero">
                 <div>
                     <h2 className="mk-lpage-name">{cfg.title}</h2>
                     <div className="mk-lpage-ep">{cfg.ep || (g ? g.title : '')}</div>
                 </div>
             </div>
-            <div className="mk-lpage-sec">
-                {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
-            </div>
-            <div className="mk-lpage-sec">
-                <h3 className="mk-lpage-h">تعريف المخرج</h3>
-                <div dir="ltr" className="mk-audio">
-                    {cfg.tarif ? (
-                        <ClipAudio id={cfg.tarif} label="تعريف المخرج" startAt={cfg.tarifStart} />
-                    ) : (
-                        <button type="button" className="mk-play" disabled aria-label="تعريف المخرج">
-                            <span className="mk-play-label">استمع</span>
-                        </button>
-                    )}
+            {kids.length ? kids.map((k) => (
+                <div className="mk-lpage-sec" key={k.id}>
+                    <h3 className="mk-lpage-h">{k.cfg.title}</h3>
+                    {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                    <MakhrajClip cfg={k.cfg} />
                 </div>
-            </div>
+            )) : (
+                <>
+                    <div className="mk-lpage-sec">
+                        {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                    </div>
+                    <div className="mk-lpage-sec">
+                        <h3 className="mk-lpage-h">تعريف المخرج</h3>
+                        <MakhrajClip cfg={cfg} />
+                    </div>
+                </>
+            )}
             {letters.length ? (
                 <div className="mk-lpage-sec">
+                    <h3 className="mk-lpage-h">حروف المخرج</h3>
                     <ul className="mk-tc-grid">
                         {letters.map(({ letter }) => (
                             <li key={letter.id}>
