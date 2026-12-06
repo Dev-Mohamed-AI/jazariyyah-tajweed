@@ -154,7 +154,7 @@ const groupsRaw: MakhrajGroup[] = [
             },
             {
                 id: 'lisan-safeer',
-                title: 'الصفير: طرف اللسان مع الثنايا السفلى',
+                title: 'طرف اللسان مع الثنايا السفلى',
                 letters: [
                     { id: 'saad', glyph: 'ص', name: 'الصاد', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج الصاد من منتهى طرف اللسان، وإن شئت فقل رأس اللسان، مع أسفل الصفحة الداخلية للثنايا السفلى؛ والهواء ينضغط ويخرج فيجد الطريق أمامه مفتوحًا من بين الثنايا العليا والسفلى، وجزء من الصوت المحصور في الفم يصطدم أيضًا بالثنايا العليا وبمنبت الثنايا العليا، وأقصى اللسان في الصاد مرتفع.', img: [tipSaad], alt: 'لوحة الدرس: مخرج الصاد', episode: 10 },
                     { id: 'seen', glyph: 'س', name: 'السين', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج السين والزاي هو أيضًا من منتهى طرف اللسان مع أسفل الصفحة الداخلية للثنايا السفلى، فيخرج الصوت من فوقها مارًّا بين الثنايا العليا والسفلى، وأقصى اللسان ومؤخرة اللسان لا ترتفع في السين والزاي.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
@@ -1753,8 +1753,11 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif', lead: [{ src: bookPages.nunTarifPlate, caption: 'مخرج النون' }] },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
     'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'], tarif: 'makhraj-tdt-tarif', lead: [{ src: bookPages.tdtComparePlate, caption: 'مقارنة بين الطاء والدال والتاء' }] },
-    'safeer': { title: 'حروف الصفير', group: 'lisan', ep: 'الصفير', letters: ['saad', 'seen', 'zay'], subs: [{ title: 'الصاد', tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'مخرج الصاد' }] }] },
-    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'] },
+    'safeer': { title: 'طرف اللسان مع الثنايا السفلى', group: 'lisan', letters: [], children: ['saad', 'seen', 'zay'] },
+    'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'مخرج الصاد' }] },
+    'seen': { title: 'السين', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['seen'] },
+    'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
+    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthZhaPlate, caption: 'مخرج الظاء' }, { src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
     'fa': { title: 'الفاء', group: 'shafatain', letters: ['fa'] },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'] },
     'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
@@ -1781,6 +1784,9 @@ const TANBIHAT: Record<string, Tanbih[]> = {
     saad: [
         { title: 'تنبيه: الصور الخاطئة في كتب بعض المعاصرين', clip: 'sad-tanbih-1' },
         { title: 'تنبيه: عيب إعمال الشفتين في نطق الصاد', clip: 'sad-tanbih-2' },
+    ],
+    zha: [
+        { title: 'تنبيه: لا يصح أن يبقي الإنسان لسانه داخل الفم', clip: 'letter-zha-tanbih-1' },
     ],
     ha: [
         { title: 'تنبيه: لا تباعد بين الوترين في نطق الهاء', clip: 'makhraj-halq-aqsa-tanbih-1' },
