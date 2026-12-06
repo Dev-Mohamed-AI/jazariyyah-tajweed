@@ -1525,6 +1525,33 @@ function ItemPage({ itemId }: { itemId: string }) {
     );
 }
 
+// صفات الحرف: كل صفة في بلوك، والضغط عليها يفتح شرحها مكانها.
+function SifatBlocks({ items }: { items: { letter: Letter }[] }) {
+    const [open, setOpen] = useState<string>('');
+    if (!items.length) return null;
+    return (
+        <div className="mk-sblocks">
+            {items.map((x) => {
+                const isOpen = open === x.letter.id;
+                return (
+                    <div className={'mk-sblock' + (isOpen ? ' is-open' : '')} key={x.letter.id}>
+                        <button
+                            type="button"
+                            className="mk-sblock-btn"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpen(isOpen ? '' : x.letter.id)}
+                        >
+                            <span className="mk-sblock-name">{x.letter.name}</span>
+                            <span className="mk-sblock-hint">اضغط لترى الشرح</span>
+                        </button>
+                        {isOpen ? <p className="mk-sblock-note">{x.letter.note}</p> : null}
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
 function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const hit = findItem(letterId);
     if (!hit) return <Caption>الحرف غير موجود.</Caption>;
@@ -1596,17 +1623,8 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 </div>
             ) : null}
             <div className="mk-lpage-sec">
-                <h3 className="mk-lpage-h">صفاته من كلام الشيخ</h3>
-                <ul className="mk-lpage-sifat">
-                    {sifat.map((x) => (
-                        <li key={x.letter.id}>
-                            <a className="mk-lpage-sifa" href={'#i-' + x.letter.id}>
-                                <span className="mk-lpage-sifa-name">{x.letter.name}</span>
-                                <span className="mk-lpage-sifa-note">{x.letter.note}</span>
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+                <h3 className="mk-lpage-h">صفات الحرف</h3>
+                <SifatBlocks items={sifat} />
             </div>
             <PageFoot letter={letter} />
             <nav className="mk-lpage-bar" aria-label="التنقل بين الحروف">
