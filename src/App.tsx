@@ -1377,7 +1377,12 @@ const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
 };
 
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string; audio?: string }[]> = {
-    qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
+    qalqala: [
+        { title: 'تعريف مراتب القلقلة', img: './images/maratib-qalqala-full.png?v=27', alt: 'لوحة مراتب القلقلة', audio: 'maratib-qalqala-tarif' },
+        { title: '١- كبرى: عند الوقف على الحرف المقلقل', img: './images/maratib-qalqala-full.png?v=27', alt: 'لوحة مراتب القلقلة', audio: 'maratib-qalqala-1' },
+        { title: '٢- صغرى: وسط الكلمة أو الكلام', img: './images/maratib-qalqala-2.png?v=27', alt: 'المرتبة الصغرى', audio: 'maratib-qalqala-2' },
+        { title: 'الوصل والوقف', img: './images/maratib-qalqala-3.png?v=27', alt: 'الوصل والوقف', audio: 'maratib-qalqala-3' },
+    ],
     ghunna: [
         { title: 'تعريف مراتب الغنة', img: './images/maratib-ghunna-full.png?v=26', alt: 'لوحة مراتب الغنة كاملة', audio: 'maratib-ghunna-tarif' },
         { title: '١- أكمل ما تكون', img: './images/maratib-ghunna-1.png?v=26', alt: 'المرتبة الأولى: أكمل ما تكون', audio: 'maratib-ghunna-1' },

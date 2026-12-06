@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '25';
+export const AUDIO_VER = '26';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -83,6 +83,10 @@ export const clips: Record<string, string> = {
     "maratib-ghunna-3": './audio/maratib-ghunna-3.mp3',
     "maratib-ghunna-4": './audio/maratib-ghunna-4.mp3',
     "maratib-ghunna-tanbih": './audio/maratib-ghunna-tanbih.mp3',
+    "maratib-qalqala-tarif": './audio/maratib-qalqala-tarif.mp3',
+    "maratib-qalqala-1": './audio/maratib-qalqala-1.mp3',
+    "maratib-qalqala-2": './audio/maratib-qalqala-2.mp3',
+    "maratib-qalqala-3": './audio/maratib-qalqala-3.mp3',
     "istila": './audio/istila.mp3',
     "istifal": './audio/istifal.mp3',
     "itbaq": './audio/itbaq.mp3',
