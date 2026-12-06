@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '20';
+export const AUDIO_VER = '21';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -48,6 +48,19 @@ export const clips: Record<string, string> = {
     "sifat-shidda-natq": './audio/sifat-shidda-natq.mp3',
     "sifat-bayniyya-tarif": './audio/sifat-bayniyya-tarif.mp3',
     "sifat-bayniyya-natq": './audio/sifat-bayniyya-natq.mp3',
+    "sifat-rakhawa-tarif": './audio/sifat-rakhawa-tarif.mp3',
+    "sifat-rakhawa-natq": './audio/sifat-rakhawa-natq.mp3',
+    "sifat-istila-tarif": './audio/sifat-istila-tarif.mp3',
+    "sifat-istila-natq": './audio/sifat-istila-natq.mp3',
+    "sifat-istifal-tarif": './audio/sifat-istifal-tarif.mp3',
+    "sifat-istifal-natq": './audio/sifat-istifal-natq.mp3',
+    "sifat-itbaq-tarif": './audio/sifat-itbaq-tarif.mp3',
+    "sifat-itbaq-natq": './audio/sifat-itbaq-natq.mp3',
+    "sifat-infitah-tarif": './audio/sifat-infitah-tarif.mp3',
+    "sifat-infitah-natq": './audio/sifat-infitah-natq.mp3',
+    "sifat-idhlaq-tarif": './audio/sifat-idhlaq-tarif.mp3',
+    "sifat-idhlaq-natq": './audio/sifat-idhlaq-natq.mp3',
+    "sifat-ismat-tarif": './audio/sifat-ismat-tarif.mp3',
     "istila": './audio/istila.mp3',
     "istifal": './audio/istifal.mp3',
     "itbaq": './audio/itbaq.mp3',
