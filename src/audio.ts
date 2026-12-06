@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '14';
+export const AUDIO_VER = '15';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -130,6 +130,7 @@ export const clips: Record<string, string> = {
 
 // مقاطع «نموذج الحرف»: دورة نطق كاملة لو موجودة، وإلا أنضف نطق منفرد، من نفس تسجيل الشيخ.
 export const modelClips: Record<string, string> = {
+    "ghunna": "./audio/model/ghunna.mp3",
     "yamadd": "./audio/model/yamadd.mp3",
     "waw": "./audio/model/waw.mp3",
     "alif": "./audio/model/alif.mp3",
