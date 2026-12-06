@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '23';
+export const AUDIO_VER = '24';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -75,6 +75,8 @@ export const clips: Record<string, string> = {
     "sifat-istitala-natq": './audio/sifat-istitala-natq.mp3',
     "sifat-ghunna-tarif": './audio/sifat-ghunna-tarif.mp3',
     "sifat-ghunna-natq": './audio/sifat-ghunna-natq.mp3',
+    "sifat-takreer-tarif": './audio/sifat-takreer-tarif.mp3',
+    "sifat-takreer-natq": './audio/sifat-takreer-natq.mp3',
     "istila": './audio/istila.mp3',
     "istifal": './audio/istifal.mp3',
     "itbaq": './audio/itbaq.mp3',
