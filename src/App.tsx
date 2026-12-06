@@ -1353,6 +1353,14 @@ const SIFAT_ANAT: Record<string, string[]> = {
 };
 
 // بنود إضافية تحت الصفة: عنوان + صورة. مكان الشرح مسيب فاضي لحد ما يجي من كلام الشيخ.
+// صفحات الصفات اللي ليها مقطعين: تعريف الصفة الأول، وبعده نطقها.
+const SIFAT_REC: Record<string, { tarif: string; natq: string }> = {
+    hams: { tarif: 'sifat-hams-tarif', natq: 'sifat-hams-natq' },
+    jahr: { tarif: 'sifat-jahr-tarif', natq: 'sifat-jahr-natq' },
+    shidda: { tarif: 'sifat-shidda-tarif', natq: 'sifat-shidda-natq' },
+    bayniyya: { tarif: 'sifat-bayniyya-tarif', natq: 'sifat-bayniyya-natq' },
+};
+
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
     qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
     ghunna: [{ title: 'مراتب الغنة', img: './images/sifat-ghunna-maratib.jpg', alt: 'مراتب الغنة' }],
@@ -1960,9 +1968,27 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
             ))}
             {BOOK_FOR_LETTER[letter.id] ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             {hasHusary ? <div className="mk-track-label">تدريب بصوت الشيخ أيمن سويد حفظه الله</div> : null}
-            <div dir="ltr" className="mk-audio">
-                <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
-            </div>
+            {SIFAT_REC[letter.id] ? (
+                <div className="mk-rec">
+                    <div className="mk-track-label">تسجيل الشيخ</div>
+                    <div className="mk-rec-item">
+                        <span className="mk-rec-cap">تعريف</span>
+                        <div dir="ltr" className="mk-audio">
+                            <ClipAudio id={SIFAT_REC[letter.id].tarif} label={`تعريف ${letter.name}`} />
+                        </div>
+                    </div>
+                    <div className="mk-rec-item">
+                        <span className="mk-rec-cap">نطق</span>
+                        <div dir="ltr" className="mk-audio">
+                            <ClipAudio id={SIFAT_REC[letter.id].natq} label={`نطق ${letter.name}`} />
+                        </div>
+                    </div>
+                </div>
+            ) : (
+                <div dir="ltr" className="mk-audio">
+                    <ClipAudio id={letter.id} label={`نطق ${letter.name}`} />
+                </div>
+            )}
             {SIFAT_SECTION[letter.id] ? SIFAT_SECTION[letter.id].map((sec) => (
                 <section key={sec.title} className="mk-sec">
                     <h3 className="mk-sec-h">{sec.title}</h3>
