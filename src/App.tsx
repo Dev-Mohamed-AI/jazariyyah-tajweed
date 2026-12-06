@@ -1763,9 +1763,9 @@ const SUB_TO_MAKHRAJ: Record<string, string[]> = {
 const LETTER_MAKHRAJ: Record<string, string> = {};
 MAKHRAJ_ORDER.forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
-const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh' };
+const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh' };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal' };
-const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' } };
+const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' } };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
     const cfg = MAKHRAJ_SUB_PAGES[subId];
@@ -2031,7 +2031,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 </div>
             </div>
             <div className="mk-lpage-sec">
-                <h3 className="mk-lpage-h">{LETTER_MAKHRAJ[letter.id] ? <a className="mk-sub-link" href={'#makhraj-' + LETTER_MAKHRAJ[letter.id]}>المخرج والشرح</a> : 'المخرج والشرح'}</h3>
+                <h3 className="mk-lpage-h">شرح الحرف</h3>
                 {letter.verse ? <div className="mk-verse">{verseHalves(letter.verse).map((h, i) => <span className="mk-hemi" key={i}>{h}</span>)}</div> : null}
                 <details className="mk-details" id={`d-${letter.id}`}>
                     <summary className="mk-details-summary">
