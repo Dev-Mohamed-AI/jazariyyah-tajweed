@@ -1382,9 +1382,9 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                     ) : null}
                     <ul className="mk-tc-letters">
                         {sub.letters.map((l) => (
-                            (LETTER_SIFAT[l.id] || findItem(l.id)) ? (
+                            (LETTER_SIFAT[l.id] || LETTER_SET_GLYPH[l.id] || l.id === 'ghunna' || findItem(l.id)) ? (
                                 <li key={l.id}>
-                                    <a className="mk-tc-chip" href={LETTER_SIFAT[l.id] ? '#letter-' + l.id : '#i-' + l.id}>
+                                    <a className="mk-tc-chip" href={(LETTER_SIFAT[l.id] || LETTER_SET_GLYPH[l.id] || l.id === 'ghunna') ? '#letter-' + l.id : '#i-' + l.id}>
                                         <span className="mk-tc-chip-glyph">{l.glyph}</span>
                                         <span>{l.name}</span>
                                     </a>
