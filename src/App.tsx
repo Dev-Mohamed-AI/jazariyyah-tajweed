@@ -1194,8 +1194,8 @@ const SIFAT_ORDER: string[] = SIFAT_GROUP
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
 // رسومات تشريحية لكل صفة، مقتصّة من شرائح الشيخ أيمن سويد.
 const SIFAT_ANAT: Record<string, string[]> = {
-    hams: ['./images/sifat-anat-hams-vocal.jpg', './images/sifat-anat-hams-air.jpg', './images/sifat-anat-hams-jahr-close.jpg', './images/sifat-anat-hams-jahr-release.jpg'],
-    jahr: ['./images/sifat-anat-jahr-vocal.jpg', './images/sifat-anat-hams-jahr-close.jpg', './images/sifat-anat-hams-jahr-release.jpg'],
+    hams: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
+    jahr: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
     istifal: ['./images/sifat-anat-istifal-kaf.jpg', './images/sifat-anat-istifal-qaf.jpg'],
     itbaq: ['./images/sifat-anat-itbaq-zha.jpg'],
     inhiraf: ['./images/sifat-anat-inhiraf-ra-mouth.jpg', './images/sifat-anat-inhiraf-lam-mouth.jpg', './images/sifat-anat-inhiraf-ra-tongue.jpg', './images/sifat-anat-inhiraf-lam-tongue.jpg'],
