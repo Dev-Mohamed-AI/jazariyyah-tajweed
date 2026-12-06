@@ -1331,18 +1331,19 @@ const SIFAT_TABLES: Record<string, string[][]> = {
 // صور عريضة في صفحة الصفة (بعد الجدول).
 const SIFAT_WIDE: Record<string, string[]> = {
     infitah: ['./images/sifat-anat-infitah-kaf-qaf-ta.jpg'],
-    itbaq: ['./images/sifat-anat-itbaq-zha-full.jpg'],
+    itbaq: ['./images/sifat-anat-itbaq-3panels.jpg'],
+    istifal: ['./images/sifat-anat-istifal-kaf-qaf.jpg'],
+    istitala: ['./images/sifat-anat-istitala-daad-full.jpg'],
+    takreer: ['./images/sifat-anat-takreer-ra-full.jpg'],
+    ghunna: ['./images/sifat-anat-ghunna-mim-nun.jpg'],
+    inhiraf: ['./images/sifat-anat-inhiraf-ra-lam-full.jpg'],
+    safeer: ['./images/sifat-anat-safeer-seen-zay.jpg'],
 };
 
 // رسومات تشريحية لكل صفة، مقتصّة من شرائح الشيخ أيمن سويد.
 const SIFAT_ANAT: Record<string, string[]> = {
     hams: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
     jahr: ['./images/sifat-anat-vocal-cords-hams-jahr.jpg'],
-    istifal: ['./images/sifat-anat-istifal-kaf.jpg', './images/sifat-anat-istifal-qaf.jpg'],
-    inhiraf: ['./images/sifat-anat-inhiraf-ra-mouth.jpg', './images/sifat-anat-inhiraf-lam-mouth.jpg', './images/sifat-anat-inhiraf-ra-tongue.jpg', './images/sifat-anat-inhiraf-lam-tongue.jpg'],
-    istitala: ['./images/sifat-anat-istitala-daad.jpg'],
-    takreer: ['./images/sifat-anat-takrir-ra.jpg'],
-    ghunna: ['./images/sifat-anat-ghunna-mim.jpg', './images/sifat-anat-ghunna-nun.jpg'],
 };
 
 const SIFAT_PAIRS: string[][] = [
