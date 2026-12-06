@@ -594,3 +594,18 @@ body { background: var(--ds-page); }
         "track track track track track track"
         "play  time  loop  rate  .     x"; }
 }
+
+/* مدخل التدريب: مربعين (مخارج / صفات) والبنود في مربعات */
+.mk-tc-grid-two { grid-template-columns: 1fr 1fr; gap: 12px; }
+.mk-tc-card.is-big {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 108px; text-align: center; border-radius: 18px; padding: 18px 12px;
+}
+.mk-tc-card.is-big .mk-tc-card-title { font-size: 19px; }
+.mk-tc-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.mk-tc-chip {
+    flex-direction: column; justify-content: center; gap: 6px;
+    min-height: 92px; padding: 12px 8px; border-radius: 16px;
+    text-align: center; font-size: 13px; width: 100%;
+}
+.mk-tc-chip-glyph { font-size: 22px; }
