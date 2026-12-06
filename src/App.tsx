@@ -1318,6 +1318,27 @@ function ProgressPage({ assess }: { assess: AssessMap }) {
     );
 }
 
+// فهرس الحروف: كل الحروف في مربعات، والضغط يودي على صفحة الحرف.
+function LettersIndex() {
+    const items = LETTER_ORDER.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    return (
+        <div className="mk-tc">
+            <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
+            <h2 className="mk-tc-h">فهرس الحروف</h2>
+            <ul className="mk-tc-letters">
+                {items.map((x) => (
+                    <li key={x.letter.id}>
+                        <a className="mk-tc-chip" href={'#letter-' + x.letter.id}>
+                            <span className="mk-tc-chip-glyph">{x.letter.glyph}</span>
+                            <span>{x.letter.name}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 // مركز التدريب: المخارج الخمسة، ثم أجزاء كل مخرج، ثم الحروف. كل البيانات من الفهرس نفسه.
 function TrainingHome({ assess }: { assess: AssessMap }) {
     const items = assessLetters();
@@ -1351,6 +1372,7 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                     </a>
                 </li>
             </ul>
+            <a className="mk-tc-letters-link" href="#letters">فهرس الحروف</a>
         </div>
     );
 }
@@ -2081,6 +2103,7 @@ export function App() {
     if (hash === '#train-makharij') return shell(<MakharijHome />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
+    if (hash === '#letters') return shell(<LettersIndex />);
     if (isProgress) return shell(<ProgressPage assess={assess} />);
     if (isGuide) return shell(<GuidePage />);
     if (isAbout) return shell(<AboutPage />);

@@ -635,3 +635,4 @@ body { background: var(--ds-page); }
 .mk-lpage-h.is-big { font-size: 21px; font-weight: 800; margin: 20px 0 12px; }
 .mk-tc-letters.is-sifat { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .mk-tc-letters.is-sifat .mk-tc-chip { flex-direction: row; justify-content: center; min-height: 54px; width: 100%; font-size: 15px; font-weight: 700; }
+.mk-tc-letters-link { display: block; margin: 12px auto 0; width: fit-content; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--ds-hairline); background: var(--mk-card); color: var(--ds-teal); font-size: 14px; font-weight: 700; text-decoration: none; }
