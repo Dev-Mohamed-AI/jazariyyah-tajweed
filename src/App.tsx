@@ -1770,12 +1770,17 @@ const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh' };
-const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal' };
+const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal', dal: 'letter-dal-taa-mithal', taa: 'letter-dal-taa-mithal' };
 // حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
-const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true };
+const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true, dal: true, taa: true };
 // تنبيهات الحرف: تسجيل لكل تنبيه وعنوانه فوقه. الخانة مش بتظهر خالص لو الحرف مالوش تنبيهات.
 type Tanbih = { title: string; clip: string };
-const TANBIHAT: Record<string, Tanbih[]> = {};
+const TANBIHAT: Record<string, Tanbih[]> = {
+    saad: [
+        { title: 'تنبيه: الصور الخاطئة في كتب بعض المعاصرين', clip: 'sad-tanbih-1' },
+        { title: 'تنبيه: عيب إعمال الشفتين في نطق الصاد', clip: 'sad-tanbih-2' },
+    ],
+};
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
 
 function MakhrajClip({ cfg }: { cfg: MakhrajCfg }) {
