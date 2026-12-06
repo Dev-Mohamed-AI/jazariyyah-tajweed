@@ -1732,10 +1732,10 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 }
 
 // صفحات المخارج: لكل مستوى مخرج صفحة فيها صور المخرج وتعريفه ومثاله.
-const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters: string[]; tarif: string; tarifStart?: number; ep?: string; example?: string }> = {
-    'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif' },
+const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters: string[]; tarif: string; tarifStart?: number; ep?: string; example?: string; lead?: { src: string; caption: string }[] }> = {
+    'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7, example: 'makhraj-daad-mithal' },
-    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif', example: 'makhraj-lam-mithal' },
+    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif', example: 'makhraj-lam-mithal', lead: [{ src: bookPages.lamHiyyiz, caption: 'حيز اللام' }] },
 };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
@@ -1753,6 +1753,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                 </div>
             </div>
             <div className="mk-lpage-sec">
+                {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                 {letters.map(({ letter }) => {
                     const plates = BOOK_FOR_LETTER[letter.id] || [];
                     return plates.map((k, i, arr) => (
