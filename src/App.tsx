@@ -1040,8 +1040,8 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         <div className="mk-player" dir="ltr">
             <audio
                 ref={audioRef}
-                preload="metadata"
-                src={url}
+                preload="none"
+                src={armed ? url : undefined}
                 aria-label={label}
                 onPlay={() => { const a = audioRef.current; if (a) stopOthers(a); setPlaying(true); setLoading(false); }}
                 onPause={() => setPlaying(false)}
