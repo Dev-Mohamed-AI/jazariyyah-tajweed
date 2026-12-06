@@ -1338,6 +1338,8 @@ const SIFAT_WIDE: Record<string, string[]> = {
     ghunna: ['./images/sifat-anat-ghunna-mim-nun.jpg'],
     inhiraf: ['./images/sifat-anat-inhiraf-ra-lam-full.jpg'],
     safeer: ['./images/sifat-anat-safeer-seen-zay.jpg'],
+    rakhawa: ['./images/sifat-anat-rakhawa-sheen.jpg'],
+    tafashshi: ['./images/sifat-anat-tafashshi-sheen.jpg'],
 };
 
 // رسومات تشريحية لكل صفة، مقتصّة من شرائح الشيخ أيمن سويد.
