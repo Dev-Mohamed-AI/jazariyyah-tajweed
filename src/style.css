@@ -676,3 +676,12 @@ body { background: var(--ds-page); }
 .mk-tc-act-sep { color: inherit; }
 html[data-theme="dark"] .mk-tc-act { border-color: #c8a86a; background: #1e2839; color: #c8a86a; }
 html[data-theme="dark"] .mk-tc-act.is-primary { background: #c8a86a; border-color: #c8a86a; color: #14202f; }
+
+/* شريط مركز التدريب وفهرس الحروف: عنابي غامق بدل الكحلي، و«كمّل من حيث وقفت» ليه لون مميز */
+.mk-tc-act { border-color: #6b2233; background: #f8eeef; color: #6b2233; }
+.mk-tc-act.is-primary { background: #6b2233; border-color: #6b2233; color: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12); }
+.mk-tc-act-n, .mk-tc-act-sep { color: inherit; }
+.mk-tc-letters-link { border-color: #6b2233; background: #f8eeef; color: #6b2233; }
+html[data-theme="dark"] .mk-tc-act { border-color: #b3546a; background: #2a1820; color: #e3a8b6; }
+html[data-theme="dark"] .mk-tc-act.is-primary { background: #b3546a; border-color: #b3546a; color: #1a0d12; }
+html[data-theme="dark"] .mk-tc-letters-link { border-color: #b3546a; background: #2a1820; color: #e3a8b6; }
