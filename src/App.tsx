@@ -464,6 +464,13 @@ function stopOthers(el: HTMLAudioElement) {
 const RATES = [0.5, 0.75, 1, 1.25, 1.5];
 let GLOBAL_RATE = 1;
 const rateSubs = new Set<(r: number) => void>();
+// أي انتقال لبند/صفحة تانية: السرعة ترجع ١× زي الحالة الافتراضية.
+function resetGlobalRate() {
+    if (GLOBAL_RATE === 1) return;
+    GLOBAL_RATE = 1;
+    rateSubs.forEach((f) => f(1));
+}
+if (typeof window !== 'undefined') window.addEventListener('hashchange', resetGlobalRate);
 function useGlobalRate(): [number, (r: number) => void] {
     const [r, setR] = useState(GLOBAL_RATE);
     useEffect(() => {
@@ -909,7 +916,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
         // السرعة تخص سماع المستخدم لنفسه؛ صوت الشيخ في المقارنة دايماً 1×.
         const inCompare = barRef.current === 'seq';
         const els = [sheikhRef.current, modelRef.current, mineRef.current];
-        els.forEach((el) => { if (el) el.playbackRate = inCompare ? 1 : rate; });
+        els.forEach((el) => { if (el) { el.defaultPlaybackRate = inCompare ? 1 : rate; el.playbackRate = inCompare ? 1 : rate; } });
     }, [rate, mine, bar]);
     const onAudio = () => { syncPlaying(); syncPos(); refreshDur(); };
     const onEnd = (which: 'ref' | 'mine') => () => {
@@ -1027,7 +1034,23 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
     const [loop, setLoop] = useState(false);
     const [rate, setRate] = useGlobalRate();
     useEffect(() => { const a = audioRef.current; if (a) a.loop = loop; }, [loop, armed]);
-    useEffect(() => { const a = audioRef.current; if (a) a.playbackRate = rate; }, [rate, armed]);
+    // السرعة تتطبق على العنصر وعلى defaultPlaybackRate، عشان أي تحميل جديد ما يرجعهاش ١×.
+    useEffect(() => {
+        const a = audioRef.current;
+        if (!a) return;
+        a.defaultPlaybackRate = rate;
+        a.playbackRate = rate;
+    }, [rate, armed]);
+    // انتقال لمقطع/بند تاني: المشغّل يرجع لحالته الأولى (مقفول، مفيش صوت شغال، مدة صفر).
+    useEffect(() => {
+        const a = audioRef.current;
+        if (a) {
+            try { a.pause(); } catch (e) { /* لا شيء */ }
+            a.removeAttribute('src');
+            try { a.load(); } catch (e) { /* لا شيء */ }
+        }
+        setArmed(false); setPlaying(false); setPos(0); setDur(0); setLoading(false); setLoop(false);
+    }, [id]);
     const seekTo = (p: number) => {
         const a = audioRef.current;
         if (!a || !dur) return;
@@ -1039,6 +1062,7 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
     return (
         <div className="mk-player" dir="ltr">
             <audio
+                key={id}
                 ref={audioRef}
                 preload="none"
                 src={armed ? url : undefined}
