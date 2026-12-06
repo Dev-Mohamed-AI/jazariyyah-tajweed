@@ -612,15 +612,14 @@ body { background: var(--ds-page); }
 
 /* الصفات المتضادة: كل ضدين في بلوك، ومكان للصورة تحتهم */
 .mk-pairs { display: grid; gap: 12px; }
-.mk-pair { border: 1px solid var(--ds-hairline); border-radius: 16px; background: var(--mk-soft); padding: 10px; }
+.mk-pair { border: 1px solid var(--ds-hairline); border-radius: 18px; background: var(--mk-soft); padding: 9px; }
 .mk-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mk-pair-item {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    padding: 10px 6px; border-radius: 12px; background: #fff; border: 1px solid #e6f0ec;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    min-height: 112px; padding: 20px 10px; border-radius: 14px; background: #fff; border: 1px solid #e6f0ec;
     text-decoration: none; color: #22332e; text-align: center;
 }
-.mk-pair-glyph { font-size: 20px; color: var(--ds-teal); line-height: 1; }
-.mk-pair-name { font-size: 14px; font-weight: 700; }
-.mk-pair-slot { margin-top: 8px; height: 96px; border: 1px dashed #d7e5e0; border-radius: 12px; }
+.mk-pair-glyph { font-size: 26px; color: var(--ds-teal); line-height: 1; }
+.mk-pair-name { font-size: 15px; font-weight: 700; }
 .mk-tc-letters.is-hidden { display: none; }
 .mk-pair-row.is-three { grid-template-columns: repeat(3, 1fr); }
