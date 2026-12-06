@@ -1192,6 +1192,18 @@ const SIFAT_ORDER: string[] = SIFAT_GROUP
     ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
     : [];
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
+// رسومات تشريحية لكل صفة، مقتصّة من شرائح الشيخ أيمن سويد.
+const SIFAT_ANAT: Record<string, string[]> = {
+    hams: ['./images/sifat-anat-hams-vocal.jpg', './images/sifat-anat-hams-air.jpg', './images/sifat-anat-hams-jahr-close.jpg', './images/sifat-anat-hams-jahr-release.jpg'],
+    jahr: ['./images/sifat-anat-jahr-vocal.jpg', './images/sifat-anat-hams-jahr-close.jpg', './images/sifat-anat-hams-jahr-release.jpg'],
+    istifal: ['./images/sifat-anat-istifal-kaf.jpg', './images/sifat-anat-istifal-qaf.jpg'],
+    itbaq: ['./images/sifat-anat-itbaq-zha.jpg'],
+    inhiraf: ['./images/sifat-anat-inhiraf-ra-mouth.jpg', './images/sifat-anat-inhiraf-lam-mouth.jpg', './images/sifat-anat-inhiraf-ra-tongue.jpg', './images/sifat-anat-inhiraf-lam-tongue.jpg'],
+    istitala: ['./images/sifat-anat-istitala-daad.jpg'],
+    takreer: ['./images/sifat-anat-takrir-ra.jpg'],
+    ghunna: ['./images/sifat-anat-ghunna-mim.jpg', './images/sifat-anat-ghunna-nun.jpg'],
+};
+
 const SIFAT_PAIRS: string[][] = [
     ['hams', 'jahr'],
     ['shidda', 'bayniyya', 'rakhawa'],
@@ -1743,6 +1755,13 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                 </div>
                 <span className="mk-ep">الحلقة {letter.episode}</span>
             </div>
+            {SIFAT_ANAT[letter.id] ? (
+                <div className="mk-anat">
+                    {SIFAT_ANAT[letter.id].map((src) => (
+                        <img key={src} className="mk-anat-img" src={src} alt={letter.name} loading="lazy" />
+                    ))}
+                </div>
+            ) : null}
             {(BOOK_FOR_LETTER[letter.id] || []).map((k, i, arr) => (
                 <Plate
                     key={k}
