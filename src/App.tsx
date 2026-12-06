@@ -1397,7 +1397,20 @@ function MakharijHome() {
     );
 }
 
-function MakhrajPage({ groupId }: { groupId: string }) {
+// حرف واحد جوه الجزء (زي الغنة في الخيشوم): الشرح والصوت يظهروا على نفس الصفحة.
+function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
+    const letterClip = useClipUrl(letter.id);
+    const modelClip = useModelUrl(letter.id);
+    return (
+        <div className="mk-inline-letter">
+            {letter.verse ? <div className="mk-verse">{verseHalves(letter.verse).map((h, i) => <span className="mk-hemi" key={i}>{h}</span>)}</div> : null}
+            <p className="mk-lpage-lead">{letter.note}</p>
+            <TrainCard title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
+        </div>
+    );
+}
+
+function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const g = groups.filter((x) => x.id === groupId)[0];
     const isMakhraj = !!g && MAKHRAJ_GROUPS.indexOf(g.id) !== -1;
     if (!g) return <Caption>المخرج غير موجود.</Caption>;
@@ -1447,7 +1460,8 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                             ))}
                         </div>
                     ) : null}
-                    <ul className={'mk-tc-letters' + (g.id === 'sifat' ? ' is-sifat' : '') + (g.id === 'sifat' && sub.id === 'sifat-modaada' ? ' is-hidden' : '')}>
+                    {sub.letters.length === 1 ? <InlineLetter letter={sub.letters[0]} assess={assess} onAssess={onAssess} /> : null}
+                    <ul className={'mk-tc-letters' + (g.id === 'sifat' ? ' is-sifat' : '') + ((g.id === 'sifat' && sub.id === 'sifat-modaada') || sub.letters.length === 1 ? ' is-hidden' : '')}>
                         {sub.letters.map((l) => (
                             (LETTER_SIFAT[l.id] || LETTER_SET_GLYPH[l.id] || l.id === 'ghunna' || findItem(l.id)) ? (
                                 <li key={l.id}>
@@ -2101,7 +2115,7 @@ export function App() {
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
     if (hash === '#train-makharij') return shell(<MakharijHome />);
-    if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
+    if (tm) return shell(<MakhrajPage groupId={tm[1]} assess={assess} onAssess={onAssess} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
     if (hash === '#letters') return shell(<LettersIndex />);
     if (isProgress) return shell(<ProgressPage assess={assess} />);
