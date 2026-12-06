@@ -742,3 +742,6 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
 .mk-sub-link { color: inherit; text-decoration: none; border-bottom: 1px dashed currentColor; }
 
 .mk-soon { margin: 10px 0; padding: 18px 14px; border: 1px dashed var(--ds-hairline); border-radius: 14px; text-align: center; font-size: 15px; font-weight: 600; color: var(--ds-ink-2); background: var(--mk-soft); }
+
+.mk-bar-btn.is-mid { flex: 1.7 1 0; }
+.mk-bar-btn .mk-bar-n { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; line-height: 1.3; }

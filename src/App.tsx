@@ -1747,17 +1747,17 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
-    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }], after: [{ src: bookPages.lamTafkhimPlate, caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }] },
-    'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif', lead: [{ src: bookPages.nunTarifPlate, caption: 'لوحة النون' }] },
+    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2' },
+    'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif' },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
     'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'], tarif: 'makhraj-tdt-tarif', lead: [{ src: bookPages.tdtComparePlate, caption: 'مقارنة بين الطاء والدال والتاء' }] },
     'safeer': { title: 'طرف اللسان مع الثنايا السفلى', group: 'lisan', letters: [], children: ['saad', 'seen', 'zay'] },
-    'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'لوحة الصاد' }] },
+    'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif' },
     'seen': { title: 'السين', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['seen'] },
     'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
-    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthZhaPlate, caption: 'لوحة الظاء' }, { src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
-    'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif', lead: [{ src: bookPages.faTarifPlate, caption: 'لوحة الفاء' }] },
-    'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'] },
+    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
+    'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif' },
+    'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'], tarif: 'makhraj-wbm-tarif' },
     'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
 const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'tdt', 'safeer', 'zdth', 'shafatain', 'khaishoum'];
@@ -1797,6 +1797,16 @@ const TANBIHAT: Record<string, Tanbih[]> = {
     kha: [
         { title: 'تنبيه: الضغط الزائد في الخاء', clip: 'makhraj-halq-adna-tanbih-1' },
     ],
+};
+const LETTER_PLATE_X: Record<string, { key: string; caption: string }[]> = {
+    fa: [{ key: 'faTarifPlate', caption: 'لوحة الفاء' }],
+    waw2: [{ key: 'waw2Plate', caption: 'لوحة الواو غير المدّية' }],
+    ba: [{ key: 'baPlate', caption: 'لوحة الباء' }],
+    mim: [{ key: 'mimPlate', caption: 'لوحة الميم' }],
+    nun: [{ key: 'nunTarifPlate', caption: 'لوحة النون' }],
+    lam: [{ key: 'lamTarifPlate', caption: 'حيز اللام' }, { key: 'lamTafkhimPlate', caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }],
+    saad: [{ key: 'saadTarifPlate', caption: 'لوحة الصاد' }],
+    zha: [{ key: 'zdthZhaPlate', caption: 'لوحة الظاء' }],
 };
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
 
@@ -2150,6 +2160,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
             </div>
             <div className="mk-lpage-sec">
                 {LETTER_PLATE[letter.id] ? <Plate src={bookPages[LETTER_PLATE[letter.id].key]} alt={LETTER_PLATE[letter.id].caption} caption={LETTER_PLATE[letter.id].caption} /> : null}
+                {(LETTER_PLATE_X[letter.id] || []).map((x) => <Plate key={x.key} src={bookPages[x.key]} alt={x.caption} caption={x.caption} />)}
                 <h3 className="mk-lpage-h">شرح كيفية خروج الحرف</h3>
                 <div dir="ltr" className="mk-audio">
                     {LETTER_SHARH[letter.id] ? (
