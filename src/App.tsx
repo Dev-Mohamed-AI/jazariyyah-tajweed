@@ -1009,7 +1009,8 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     );
 }
 
-function ClipAudio({ id, label }: { id: string; label: string }) {
+function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: boolean }) {
+    const tell = (state: string) => { if (natq && typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('mk-natq', { detail: { id, state } })); };
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -1067,10 +1068,10 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
                 preload="none"
                 src={armed ? url : undefined}
                 aria-label={label}
-                onPlay={() => { const a = audioRef.current; if (a) stopOthers(a); setPlaying(true); setLoading(false); }}
-                onPause={() => setPlaying(false)}
+                onPlay={() => { const a = audioRef.current; if (a) stopOthers(a); setPlaying(true); setLoading(false); tell('play'); }}
+                onPause={() => { setPlaying(false); tell('pause'); }}
                 onCanPlay={() => setLoading(false)}
-                onEnded={() => { setPlaying(false); setPos(0); }}
+                onEnded={() => { setPlaying(false); setPos(0); tell('end'); }}
                 onTimeUpdate={(e) => setPos(e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
             />
@@ -1093,6 +1094,45 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
             <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
             <RateMenu rate={rate} onRate={setRate} />
         </div>
+    );
+}
+
+// فيديو صامت بيلف مع نفسه وبيشتغل ويقف مع تسجيل النطق، ولما الصفحة تتغير يرجع لأوله.
+function SifatVideo({ id, clip, src }: { id: string; clip: string; src: string }) {
+    const ref = useRef<HTMLVideoElement>(null);
+    useEffect(() => {
+        const v = ref.current;
+        if (!v) return;
+        v.pause();
+        v.currentTime = 0;
+        const onNatq = (e: Event) => {
+            const d = (e as CustomEvent).detail as { id: string; state: string };
+            const el = ref.current;
+            if (!el || !d || !clip || d.id !== clip) return;
+            if (d.state === 'play') {
+                el.currentTime = 0;
+                const pr = el.play();
+                if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل التلقائي */ });
+            } else {
+                el.pause();
+                el.currentTime = 0;
+            }
+        };
+        document.addEventListener('mk-natq', onNatq);
+        return () => document.removeEventListener('mk-natq', onNatq);
+    }, [id, clip, src]);
+    return (
+        <video
+            key={src}
+            ref={ref}
+            className="mk-sifat-video"
+            src={src}
+            muted
+            playsInline
+            loop
+            preload="metadata"
+            aria-label="لوحة متحركة"
+        />
     );
 }
 
@@ -1358,6 +1398,12 @@ const SIFAT_TABLES: Record<string, string[][]> = {
 };
 
 // صور عريضة في صفحة الصفة (بعد الجدول).
+// لوحات متحركة: لكل صفة ممكن يكون فيه فيديو صامت قصير بدل الصورة الثابتة،
+// بيشتغل مع تسجيل النطق بتاع نفس الصفة ويلف على نفسه لحد ما التسجيل يخلص.
+const SIFAT_VIDEO: Record<string, string> = {
+    qalqala: './videos/qalqala-plate.mp4?v=30',
+};
+
 const SIFAT_WIDE: Record<string, string[]> = {
     infitah: ['./images/sifat-anat-infitah-kaf-qaf-ta.jpg'],
     istifal: ['./images/sifat-anat-istifal-kaf-qaf.jpg'],
@@ -1368,6 +1414,7 @@ const SIFAT_WIDE: Record<string, string[]> = {
     itbaq: ['./images/sifat-plate-itbaq.png?v=28'],
     inhiraf: ['./images/sifat-plate-inhiraf.png?v=28'],
     istitala: ['./images/sifat-plate-istitala.png?v=28'],
+    leen: ['./images/sifat-plate-leen.png?v=30'],
     takreer: ['./images/sifat-anat-takreer-ra-full.jpg'],
     ghunna: ['./images/sifat-anat-ghunna-mim-nun-full.jpg'],
     safeer: ['./images/sifat-anat-safeer-seen-zay.jpg'],
@@ -1998,7 +2045,11 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                     </tbody>
                 </table>
             ) : null}
-            {SIFAT_WIDE[letter.id] ? (
+            {SIFAT_VIDEO[letter.id] ? (
+                <div className="mk-anat-wide">
+                    <SifatVideo id={letter.id} clip={SIFAT_REC[letter.id] ? (SIFAT_REC[letter.id].natq || '') : ''} src={SIFAT_VIDEO[letter.id]} />
+                </div>
+            ) : SIFAT_WIDE[letter.id] ? (
                 <div className="mk-anat-wide">
                     {SIFAT_WIDE[letter.id].map((src) => (
                         <img key={src} className="mk-anat-wide-img" src={src} alt={letter.name} loading="lazy" />
@@ -2036,7 +2087,7 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                         <div className="mk-rec-item">
                             <span className="mk-rec-cap">مثال للنطق</span>
                             <div dir="ltr" className="mk-audio">
-                                <ClipAudio id={SIFAT_REC[letter.id].natq as string} label={`مثال للنطق: ${letter.name}`} />
+                                <ClipAudio id={SIFAT_REC[letter.id].natq as string} label={`مثال للنطق: ${letter.name}`} natq />
                             </div>
                         </div>
                     ) : null}

@@ -724,3 +724,6 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
 /* الرسومات التشريحية داخل صفحة الصفة */
 .mk-anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0 12px; }
 .mk-anat-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--ds-hairline); background: var(--mk-plate); }
+
+/* لوحة متحركة: فيديو صامت بنفس عرض الصورة */
+.mk-sifat-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
