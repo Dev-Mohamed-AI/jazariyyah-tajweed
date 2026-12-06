@@ -1192,19 +1192,6 @@ const SIFAT_ORDER: string[] = SIFAT_GROUP
     ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
     : [];
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
-// جدول المقارنة بين الصفات: من جدول «الصفات القوية والضعيفة» في الشرائح، وبدون «الخفاء» لأنها مش من صفاتنا.
-const SIFAT_CMP: string[][][] = [
-    [['الهمس', 'ضعف'], ['الجهر', 'قوة']],
-    [['الشدة', 'قوة'], ['الرخاوة', 'ضعف']],
-    [['الاستعلاء', 'قوة'], ['الاستفال', 'ضعف']],
-    [['الإطباق', 'قوة'], ['الانفتاح', 'ضعف']],
-    [['الإذلاق', 'لا توصف'], ['الإصمات', 'لا توصف']],
-    [['الصفير', 'قوة'], ['القلقلة', 'قوة']],
-    [['اللين', 'ضعف'], ['الانحراف', 'قوة']],
-    [['التكرير', 'قوة'], ['التفشي', 'قوة']],
-    [['الاستطالة', 'قوة'], ['الغنة', 'قوة']],
-];
-
 const SIFAT_PAIRS: string[][] = [
     ['hams', 'jahr'],
     ['shidda', 'bayniyya', 'rakhawa'],
@@ -1457,23 +1444,6 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                             {sub.plate.note ? <p className="mk-plate-note">{sub.plate.note}</p> : null}
                             <div className="mk-plate-src">{BOOK_SOURCE}</div>
                         </>
-                    ) : null}
-                    {g.id === 'sifat' && sub.id === 'sifat-modaada' ? (
-                        <div className="mk-cmp">
-                            <h3 className="mk-lpage-h">المقارنة بينهم</h3>
-                            <ul className="mk-cmp-list">
-                                {SIFAT_CMP.map((row) => (
-                                    <li className="mk-cmp-row" key={row.map((c) => c[0]).join('-')}>
-                                        {row.map((c) => (
-                                            <div className="mk-cmp-cell" key={c[0]}>
-                                                <span className="mk-cmp-name">{c[0]}</span>
-                                                <span className="mk-cmp-val">{c[1]}</span>
-                                            </div>
-                                        ))}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
                     ) : null}
                     {g.id === 'sifat' && sub.id === 'sifat-modaada' ? (
                         <div className="mk-pairs">
