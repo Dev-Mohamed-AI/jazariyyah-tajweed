@@ -1009,7 +1009,7 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
     );
 }
 
-function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: boolean }) {
+function ClipAudio({ id, label, natq, startAt }: { id: string; label: string; natq?: boolean; startAt?: number }) {
     const tell = (state: string, t?: number) => { if (natq && typeof document !== 'undefined') document.dispatchEvent(new CustomEvent('mk-natq', { detail: { id, state, t, el: audioRef.current } })); };
     const url = useClipUrl(id);
     const audioRef = useRef<HTMLAudioElement>(null);
@@ -1056,7 +1056,8 @@ function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: bool
         const a = audioRef.current;
         if (!a || !dur) return;
         const d = isFinite(a.duration) && a.duration > 0 ? a.duration : dur;
-        a.currentTime = Math.min(p * d, Math.max(0, d - 0.02));
+        const lo = startAt || 0;
+        a.currentTime = Math.max(lo, Math.min(p * d, Math.max(0, d - 0.02)));
         setPos(a.currentTime);
     };
     const pct = dur ? Math.min(100, (pos / dur) * 100) : 0;
@@ -1075,7 +1076,7 @@ function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: bool
                 onTimeUpdate={(e) => { setPos(e.currentTarget.currentTime); tell('time', e.currentTarget.currentTime); }}
                 onSeeked={(e) => tell('time', e.currentTarget.currentTime)}
                 onRateChange={(e) => tell('time', e.currentTarget.currentTime)}
-                onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
+                onLoadedMetadata={(e) => { const a = e.currentTarget; setDur(a.duration); if (startAt && a.currentTime < startAt) { try { a.currentTime = startAt; } catch (err) { /* لا شيء */ } } }}
             />
             <button
                 type="button"
@@ -1731,8 +1732,10 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 }
 
 // صفحات المخارج: لكل مستوى مخرج صفحة فيها صور المخرج وتعريفه ومثاله.
-const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters: string[]; tarif: string; example?: string }> = {
+const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters: string[]; tarif: string; tarifStart?: number; ep?: string; example?: string }> = {
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif' },
+    'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7, example: 'makhraj-daad-mithal' },
+    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif', example: 'makhraj-lam-mithal' },
 };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
@@ -1746,7 +1749,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
             <div className="mk-lpage-hero">
                 <div>
                     <h2 className="mk-lpage-name">{cfg.title}</h2>
-                    {g ? <div className="mk-lpage-ep">{g.title}</div> : null}
+                    <div className="mk-lpage-ep">{cfg.ep || (g ? g.title : '')}</div>
                 </div>
             </div>
             <div className="mk-lpage-sec">
@@ -1766,7 +1769,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">تعريف المخرج</h3>
                 <div dir="ltr" className="mk-audio">
-                    <ClipAudio id={cfg.tarif} label="تعريف المخرج" />
+                    <ClipAudio id={cfg.tarif} label="تعريف المخرج" startAt={cfg.tarifStart} />
                 </div>
             </div>
             <div className="mk-lpage-sec">
@@ -1990,7 +1993,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 </div>
             </div>
             <div className="mk-lpage-sec">
-                <h3 className="mk-lpage-h">المخرج والشرح</h3>
+                <h3 className="mk-lpage-h">{MAKHRAJ_SUB_PAGES[letter.id] ? <a className="mk-sub-link" href={'#makhraj-' + letter.id}>المخرج والشرح</a> : 'المخرج والشرح'}</h3>
                 {letter.verse ? <div className="mk-verse">{verseHalves(letter.verse).map((h, i) => <span className="mk-hemi" key={i}>{h}</span>)}</div> : null}
                 <details className="mk-details" id={`d-${letter.id}`}>
                     <summary className="mk-details-summary">
