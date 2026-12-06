@@ -1732,7 +1732,7 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 }
 
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
-type MakhrajCfg = { children?: string[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = { after?: { src: string; caption: string }[]; children?: string[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
@@ -1747,7 +1747,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'kaf': { title: 'الكاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['kaf'], tarif: 'makhraj-kaf-tarif', lead: [{ src: bookPages.kafMakhraj, caption: 'مخرج الكاف' }] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
-    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }] },
+    'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }], after: [{ src: bookPages.lamTafkhimPlate, caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }] },
     'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], lead: [{ src: bookPages.nunMakhraj, caption: 'مخرج النون' }] },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
     'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'] },
@@ -1773,6 +1773,9 @@ const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal' };
 // حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
 const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true };
+// تنبيهات الحرف: تسجيل لكل تنبيه وعنوانه فوقه. الخانة مش بتظهر خالص لو الحرف مالوش تنبيهات.
+type Tanbih = { title: string; clip: string };
+const TANBIHAT: Record<string, Tanbih[]> = {};
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
 
 function MakhrajClip({ cfg }: { cfg: MakhrajCfg }) {
@@ -1817,6 +1820,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     <h3 className="mk-lpage-h">{k.cfg.title}</h3>
                     {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                     <MakhrajClip cfg={k.cfg} />
+                    {k.cfg.after ? k.cfg.after.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                 </div>
             )) : (
                 <>
@@ -2107,6 +2111,19 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 ) : null}
                 <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} hideSheikh={!!HIDE_SHEIKH[letter.id]} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             </div>
+            {TANBIHAT[letter.id] && TANBIHAT[letter.id].length ? (
+                <div className="mk-lpage-sec">
+                    <h3 className="mk-lpage-h">تنبيهات</h3>
+                    {TANBIHAT[letter.id].map((t) => (
+                        <div className="mk-tanbih" key={t.clip}>
+                            <h4 className="mk-tanbih-h">{t.title}</h4>
+                            <div dir="ltr" className="mk-audio">
+                                <ClipAudio id={t.clip} label={t.title} />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
             {hasHusary ? (
                 <div className="mk-lpage-sec">
                     <h3 className="mk-lpage-h">تدريب على الترتيل</h3>
