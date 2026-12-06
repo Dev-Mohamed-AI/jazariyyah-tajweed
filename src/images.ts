@@ -130,6 +130,8 @@ export const bookPages: Record<string, string> = {
     lisanDaad: './images/book/lisan-daad.jpg',
     lisanWasatCompare: './images/book/lisan-wasat-compare.png',
     lamHiyyiz: './images/book/lam-hiyyiz.png',
+    nunMakhraj: './images/book/nun-makhraj.png',
+    jawfMakhraj: './images/book/jawf-makhraj.png',
     lisanDaadPalate: './images/book/lisan-daad-palate.jpg',
     lisanLam: './images/book/lisan-lam.jpg',
     lisanNun: './images/book/lisan-nun.jpg',
