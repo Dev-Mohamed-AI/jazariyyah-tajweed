@@ -1398,7 +1398,7 @@ function MakhrajPage({ groupId }: { groupId: string }) {
             ) : null}
             {g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
-                    <h3 className="mk-lpage-h">{sub.title}</h3>
+                    <h3 className={'mk-lpage-h' + (g.id === 'sifat' ? ' is-big' : '')}>{sub.title}</h3>
                     {sub.plate ? (
                         <>
                             <Plate src={sub.plate.src} alt={sub.plate.caption} caption={sub.plate.caption} />
