@@ -1361,6 +1361,7 @@ const SIFAT_TABLES: Record<string, string[][]> = {
 const SIFAT_WIDE: Record<string, string[]> = {
     infitah: ['./images/sifat-anat-infitah-kaf-qaf-ta.jpg'],
     istifal: ['./images/sifat-anat-istifal-kaf-qaf.jpg'],
+    istila: ['./images/sifat-plate-istila.png?v=29'],
     shidda: ['./images/sifat-plate-shidda.png?v=28'],
     rakhawa: ['./images/sifat-plate-rakhawa.png?v=28'],
     bayniyya: ['./images/sifat-plate-bayniyya.png?v=28'],
