@@ -1772,7 +1772,6 @@ function MakhrajSubPage({ subId }: { subId: string }) {
     if (!cfg) return <Caption>المخرج غير موجود.</Caption>;
     const g = groups.filter((x) => x.id === cfg.group)[0];
     const letters = cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
-    const seen: Record<string, boolean> = {};
     const mi = MAKHRAJ_ORDER.indexOf(subId);
     const prevP = mi > 0 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi - 1]] : null;
     const nextP = mi >= 0 && mi < MAKHRAJ_ORDER.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi + 1]] : null;
@@ -1787,21 +1786,6 @@ function MakhrajSubPage({ subId }: { subId: string }) {
             </div>
             <div className="mk-lpage-sec">
                 {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
-                {letters.map(({ letter }) => {
-                    const plates = (BOOK_FOR_LETTER[letter.id] || []).filter((k) => !seen[k]);
-                    return plates.map((k, i, arr) => {
-                        seen[k] = true;
-                        return (
-                            <Plate
-                                key={letter.id + '-' + k}
-                                src={bookPages[k]}
-                                alt={letter.alt}
-                                caption={(arr.length > 1 && letter.plateCaptions && letter.plateCaptions[i]) || plateLabel(cfg.group, letter.name)}
-                            />
-                        );
-                    });
-                })}
-                {Object.keys(seen).length ? <div className="mk-plate-src">{BOOK_SOURCE}</div> : null}
             </div>
             <div className="mk-lpage-sec">
                 <h3 className="mk-lpage-h">تعريف المخرج</h3>
