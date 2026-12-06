@@ -1194,7 +1194,7 @@ const SIFAT_ORDER: string[] = SIFAT_GROUP
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
 const SIFAT_PAIRS: string[][] = [
     ['hams', 'jahr'],
-    ['shidda', 'rakhawa', 'bayniyya'],
+    ['shidda', 'bayniyya', 'rakhawa'],
     ['istila', 'istifal'],
     ['itbaq', 'infitah'],
     ['idhlaq', 'ismat'],
