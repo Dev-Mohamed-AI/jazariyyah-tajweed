@@ -646,7 +646,7 @@ async function recGet(key: string): Promise<{ blob: Blob; dur: number } | null> 
 }
 
 // كارت التدريب: ١ استمع، ٢ سجّل، ٣ قارن.
-function TrainCard({ title, original, model, mark, onMark }: { title: string; original: string; model?: string; mark?: Assess; onMark: (v: Assess) => void }) {
+function TrainCard({ title, original, model, mark, onMark, hideSheikh }: { title: string; original: string; model?: string; mark?: Assess; onMark: (v: Assess) => void; hideSheikh?: boolean }) {
     const sheikhRef = useRef<HTMLAudioElement>(null);
     const mineRef = useRef<HTMLAudioElement>(null);
     const modelRef = useRef<HTMLAudioElement>(null);
@@ -951,13 +951,13 @@ function TrainCard({ title, original, model, mark, onMark }: { title: string; or
             <div className="mk-train-step">
                 <h4>١. استمع إلى النموذج</h4>
                 <div className="mk-train-row">
-                    <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>
+                    {hideSheikh && model ? null : <button type="button" className="mk-train-btn" onClick={() => play('sheikh')}>استماع للشيخ</button>}
                     {model ? <button type="button" className="mk-train-btn" onClick={() => play('model')}>نموذج الحرف</button> : null}
                 </div>
                 {bar === 'sheikh' || bar === 'model' ? (
                     barEl
                 ) : bar ? null : (
-                    <button type="button" className="mk-train-show" onClick={() => openBar('sheikh')}>إظهار شريط التشغيل</button>
+                    <button type="button" className="mk-train-show" onClick={() => openBar(hideSheikh && model ? 'model' : 'sheikh')}>إظهار شريط التشغيل</button>
                 )}
             </div>
 
@@ -1765,6 +1765,8 @@ MAKHRAJ_ORDER.forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { L
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh' };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal' };
+// حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
+const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true };
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' } };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
@@ -2074,7 +2076,7 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                         </div>
                     </>
                 ) : null}
-                <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
+                <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} hideSheikh={!!HIDE_SHEIKH[letter.id]} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             </div>
             {hasHusary ? (
                 <div className="mk-lpage-sec">
