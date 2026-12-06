@@ -650,16 +650,13 @@ body { background: var(--ds-page); }
 .mk-sblock-hint { font-size: 11px; color: rgba(255, 255, 255, 0.72); }
 .mk-sblock-note { margin: 0; padding: 14px 14px 16px; background: var(--mk-card); color: var(--ds-ink); font-size: 15px; line-height: 1.9; }
 
-/* مركز التدريب: الأزرار الصغيرة بقت بلوكات مستطيلة واضحة */
-.mk-tc-acts { display: grid; gap: 10px; margin: 10px 0 18px; }
-.mk-tc-act { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--ds-primary); background: var(--mk-card); color: var(--ds-primary); font-size: 17px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
-.mk-tc-act.is-primary { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
+/* مركز التدريب: شريط أزرار مضغوط فوق الكروت، أكبر من القديم بشكل واضح */
+.mk-tc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 14px; }
+.mk-tc-act { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--ds-primary); background: var(--mk-card); color: var(--ds-primary); font-size: 15px; font-weight: 700; text-decoration: none; line-height: 1.1; }
+.mk-tc-act.is-primary { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; }
 .mk-tc-act:active { opacity: 0.9; }
-.mk-tc-act-l { font-size: 17px; }
-.mk-tc-act-n { font-size: 21px; font-variant-numeric: tabular-nums; }
-.mk-tc-letters-link { display: flex; align-items: center; justify-content: center; margin: 14px 0 0; width: 100%; min-height: 58px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--ds-primary); background: var(--mk-card); color: var(--ds-primary); font-size: 17px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
-
-/* عدّاد التقدم: الرقم الأول (المتقن) على اليمين والتاني (الإجمالي) على الشمال */
-.mk-tc-count { display: inline-flex; align-items: baseline; gap: 6px; direction: rtl; }
-.mk-tc-act-n { font-size: 21px; font-variant-numeric: tabular-nums; }
-.mk-tc-act-sep { font-size: 15px; font-weight: 700; opacity: 0.8; }
+.mk-tc-act-l { font-size: 15px; }
+.mk-tc-count { display: inline-flex; align-items: baseline; gap: 5px; direction: rtl; }
+.mk-tc-act-n { font-size: 17px; font-variant-numeric: tabular-nums; }
+.mk-tc-act-sep { font-size: 13px; font-weight: 700; opacity: 0.8; }
+.mk-tc-letters-link { display: block; width: fit-content; margin: 14px auto 0; padding: 11px 22px; border-radius: 12px; border: 1.5px solid var(--ds-primary); background: var(--mk-card); color: var(--ds-primary); font-size: 15px; font-weight: 700; text-decoration: none; }
