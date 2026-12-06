@@ -137,6 +137,7 @@ export const bookPages: Record<string, string> = {
     lamTafkhimPlate: './images/book/lam-tafkhim-plate.png',
     dalTaaPlate: './images/book/dal-taa-plate.png',
     taSharhPlate: './images/book/ta-sharh-plate.png',
+    saadTarifPlate: './images/book/saad-tarif-plate.png',
     qafMakhraj: './images/book/qaf-makhraj.png',
     kafMakhraj: './images/book/kaf-makhraj.png',
     daadSharh: './images/book/daad-sharh.png',
