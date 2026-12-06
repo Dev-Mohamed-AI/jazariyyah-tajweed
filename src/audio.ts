@@ -3,6 +3,7 @@
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
 export const AUDIO_VER = '26';
 export const clips: Record<string, string> = {
+    "makhraj-lisan-wasat-tarif": './audio/makhraj-lisan-wasat-tarif.mp3',
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
     "yamadd": './audio/yamadd.mp3',

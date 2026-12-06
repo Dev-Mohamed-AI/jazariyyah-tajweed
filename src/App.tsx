@@ -1730,6 +1730,72 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
     );
 }
 
+// صفحات المخارج: لكل مستوى مخرج صفحة فيها صور المخرج وتعريفه ومثاله.
+const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters: string[]; tarif: string; example?: string }> = {
+    'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif' },
+};
+
+function MakhrajSubPage({ subId }: { subId: string }) {
+    const cfg = MAKHRAJ_SUB_PAGES[subId];
+    if (!cfg) return <Caption>المخرج غير موجود.</Caption>;
+    const g = groups.filter((x) => x.id === cfg.group)[0];
+    const letters = cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    return (
+        <div className="mk-lpage">
+            <a className="mk-lpage-back" href={'#train-' + cfg.group}>رجوع إلى {g ? g.title : ''}</a>
+            <div className="mk-lpage-hero">
+                <div>
+                    <h2 className="mk-lpage-name">{cfg.title}</h2>
+                    {g ? <div className="mk-lpage-ep">{g.title}</div> : null}
+                </div>
+            </div>
+            <div className="mk-lpage-sec">
+                {letters.map(({ letter }) => {
+                    const plates = BOOK_FOR_LETTER[letter.id] || [];
+                    return plates.map((k, i, arr) => (
+                        <Plate
+                            key={letter.id + '-' + k}
+                            src={bookPages[k]}
+                            alt={letter.alt}
+                            caption={(arr.length > 1 && letter.plateCaptions && letter.plateCaptions[i]) || plateLabel(cfg.group, letter.name)}
+                        />
+                    ));
+                })}
+                <div className="mk-plate-src">{BOOK_SOURCE}</div>
+            </div>
+            <div className="mk-lpage-sec">
+                <h3 className="mk-lpage-h">تعريف المخرج</h3>
+                <div dir="ltr" className="mk-audio">
+                    <ClipAudio id={cfg.tarif} label="تعريف المخرج" />
+                </div>
+            </div>
+            <div className="mk-lpage-sec">
+                <h3 className="mk-lpage-h">مثال نطق المخرج</h3>
+                <div dir="ltr" className="mk-audio">
+                    {cfg.example ? (
+                        <ClipAudio id={cfg.example} label="مثال نطق المخرج" />
+                    ) : (
+                        <button type="button" className="mk-play" disabled aria-label="مثال نطق المخرج">
+                            <span className="mk-play-label">استمع</span>
+                        </button>
+                    )}
+                </div>
+            </div>
+            <div className="mk-lpage-sec">
+                <ul className="mk-tc-grid">
+                    {letters.map(({ letter }) => (
+                        <li key={letter.id}>
+                            <a className="mk-tc-card" href={'#letter-' + letter.id}>
+                                <span className="mk-tc-card-title">{letter.name}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    );
+}
+
 function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const g = groups.filter((x) => x.id === groupId)[0];
     const isMakhraj = !!g && MAKHRAJ_GROUPS.indexOf(g.id) !== -1;
@@ -1753,7 +1819,7 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
             ) : null}
             {g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
-                    <h3 className={'mk-lpage-h' + (g.id === 'sifat' ? ' is-big' : '')}>{sub.title}</h3>
+                    <h3 className={'mk-lpage-h' + (g.id === 'sifat' ? ' is-big' : '')}>{MAKHRAJ_SUB_PAGES[sub.id] ? <a className="mk-sub-link" href={'#makhraj-' + sub.id}>{sub.title}</a> : sub.title}</h3>
                     {sub.plate ? (
                         <>
                             <Plate src={sub.plate.src} alt={sub.plate.caption} caption={sub.plate.caption} />
@@ -2537,6 +2603,8 @@ export function App() {
     const im = /^#i-(.+)$/.exec(hash);
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
+    const mm = /^#makhraj-([a-z-]+)$/.exec(hash);
+    if (mm) return shell(<MakhrajSubPage subId={mm[1]} />);
     if (hash === '#train-makharij') return shell(<MakharijHome />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} assess={assess} onAssess={onAssess} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
