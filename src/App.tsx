@@ -1376,9 +1376,16 @@ const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
     takreer: { tarif: 'sifat-takreer-tarif', natq: 'sifat-takreer-natq' },
 };
 
-const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
+const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string; audio?: string }[]> = {
     qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
-    ghunna: [{ title: 'مراتب الغنة', img: './images/sifat-ghunna-maratib.jpg', alt: 'مراتب الغنة' }],
+    ghunna: [
+        { title: 'تعريف مراتب الغنة', img: './images/maratib-ghunna-full.png', alt: 'لوحة مراتب الغنة كاملة', audio: 'maratib-ghunna-tarif' },
+        { title: '١- أكمل ما تكون', img: './images/maratib-ghunna-1.png', alt: 'المرتبة الأولى: أكمل ما تكون', audio: 'maratib-ghunna-1' },
+        { title: '٢- كاملة', img: './images/maratib-ghunna-2.png', alt: 'المرتبة الثانية: كاملة', audio: 'maratib-ghunna-2' },
+        { title: '٣- ناقصة', img: './images/maratib-ghunna-3.png', alt: 'المرتبة الثالثة: ناقصة', audio: 'maratib-ghunna-3' },
+        { title: '٤- أنقص ما تكون', img: './images/maratib-ghunna-4.png', alt: 'المرتبة الرابعة: أنقص ما تكون', audio: 'maratib-ghunna-4' },
+        { title: 'تنبيه: التناسب بين أزمنة الغنن', img: './images/maratib-ghunna-tanbih.png', alt: 'تنبيه: التناسب بين أزمنة الغنن', audio: 'maratib-ghunna-tanbih' },
+    ],
 };
 
 const SIFAT_PAIRS: string[][] = [
@@ -2012,6 +2019,11 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                     {sec.img ? (
                         <div className="mk-anat-wide">
                             <img className="mk-anat-wide-img" src={sec.img} alt={sec.alt || sec.title} loading="lazy" />
+                        </div>
+                    ) : null}
+                    {sec.audio ? (
+                        <div dir="ltr" className="mk-audio">
+                            <ClipAudio id={sec.audio} label={sec.title} />
                         </div>
                     ) : null}
                     <div className="mk-sec-body" />
