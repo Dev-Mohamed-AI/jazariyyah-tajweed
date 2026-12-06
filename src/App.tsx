@@ -1739,7 +1739,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }], tanbihat: [{ title: 'تنبيه: لا تباعد بين الوترين في نطق الهاء', clip: 'makhraj-halq-aqsa-tanbih-1' }] },
-    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'] },
+    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'] },
     'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'] },
     'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
