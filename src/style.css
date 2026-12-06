@@ -668,3 +668,11 @@ body { background: var(--ds-page); }
 .mk-cmp-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border-radius: 12px; border: 1px solid var(--ds-hairline); background: var(--mk-card); }
 .mk-cmp-name { font-size: 15px; font-weight: 700; color: var(--ds-teal); }
 .mk-cmp-val { font-size: 12px; color: var(--ds-ink-2); }
+
+/* شريط مركز التدريب بلون مختلف عن الكحلي بتاع الكرتين: ذهبي/زيتوني من باليت الصفحة */
+.mk-tc-act { border-color: #b08a3e; background: #f3ead6; color: #6f5520; }
+.mk-tc-act.is-primary { background: #8a6a2f; border-color: #8a6a2f; color: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12); }
+.mk-tc-act-n { color: inherit; }
+.mk-tc-act-sep { color: inherit; }
+html[data-theme="dark"] .mk-tc-act { border-color: #c8a86a; background: #1e2839; color: #c8a86a; }
+html[data-theme="dark"] .mk-tc-act.is-primary { background: #c8a86a; border-color: #c8a86a; color: #14202f; }
