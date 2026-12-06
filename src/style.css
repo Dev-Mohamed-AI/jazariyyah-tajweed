@@ -689,3 +689,7 @@ html[data-theme="dark"] .mk-tc-letters-link { border-color: #b3546a; background:
 /* «كمّل من حيث وقفت» بنفس شكل باقي أزرار الشريط */
 .mk-tc-act.is-primary { background: #f8eeef; border-color: #6b2233; color: #6b2233; box-shadow: none; }
 html[data-theme="dark"] .mk-tc-act.is-primary { background: #2a1820; border-color: #b3546a; color: #e3a8b6; }
+
+/* سطر «للمزيد من الشرح» تحت شرح الصفة */
+.mk-sblock-body { background: var(--mk-card); }
+.mk-sblock-more { display: block; padding: 0 14px 16px; color: var(--ds-ink-2); font-size: 13px; font-weight: 700; text-decoration: underline; }
