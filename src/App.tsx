@@ -1074,6 +1074,7 @@ function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: bool
                 onEnded={() => { setPlaying(false); setPos(0); tell('end'); }}
                 onTimeUpdate={(e) => { setPos(e.currentTarget.currentTime); tell('time', e.currentTarget.currentTime); }}
                 onSeeked={(e) => tell('time', e.currentTarget.currentTime)}
+                onRateChange={(e) => tell('time', e.currentTarget.currentTime)}
                 onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
             />
             <button
@@ -1107,6 +1108,7 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
     const seekRef = useRef<number | null>(null);
     const playRef = useRef(false);
     const holdRef = useRef(false);
+    const elRef = useRef<HTMLAudioElement | null>(null);
     const hide = () => {
         const v = ref.current;
         if (v) {
@@ -1122,6 +1124,7 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
             if (!d || d.id !== clip || !segs || !segs.length) return;
             if (d.state === 'end' || d.state === 'reset') { hide(); return; }
             playRef.current = d.el ? !d.el.paused : false;
+            elRef.current = d.el || null;
             const t = typeof d.t === 'number' ? d.t : (d.el ? d.el.currentTime : null);
             if (t === null) { const v0 = ref.current; if (v0 && d.state === 'pause') v0.pause(); return; }
             const k = segs.findIndex((sg) => t >= sg.from && t < sg.to);
@@ -1135,8 +1138,8 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
             holdRef.current = !shouldPlay;
             const v = ref.current;
             setIdx((prev) => { if (prev !== k) seekRef.current = target; return k; });
+            if (v && d.el && d.el.playbackRate) v.playbackRate = d.el.playbackRate;
             if (v && v.readyState >= 1) {
-                if (d.el && d.el.playbackRate) v.playbackRate = d.el.playbackRate;
                 if (Math.abs(v.currentTime - target) > 0.12) v.currentTime = target;
                 if (!shouldPlay) { v.pause(); return; }
                 if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل */ }); }
@@ -1160,6 +1163,7 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
                 aria-label="لوحة متحركة"
                 onLoadedMetadata={(e) => {
                     const v = e.currentTarget;
+                    if (elRef.current && elRef.current.playbackRate) v.playbackRate = elRef.current.playbackRate;
                     if (seekRef.current !== null) { v.currentTime = seekRef.current; seekRef.current = null; }
                     if (!holdRef.current) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل */ }); }
                 }}
