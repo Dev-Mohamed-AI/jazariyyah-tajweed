@@ -1351,15 +1351,16 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                 <h2 className="mk-tc-h">مركز التدريب</h2>
                 <a className="mk-tc-index" href="#g-jawf">الفهرس الكامل</a>
             </div>
-            <div className="mk-tc-prog">
-                <span className="mk-tc-prog-n">{done} / {items.length}</span>
-                <a className="mk-tc-prog-cont" href={nextItem ? '#letter-' + nextItem.letter.id : '#progress'}>
+            <div className="mk-tc-acts">
+                <a className="mk-tc-act is-primary" href={nextItem ? '#letter-' + nextItem.letter.id : '#progress'}>
                     {nextItem ? 'كمّل من حيث وقفت' : 'شوف تقدمك'}
                 </a>
-                <a className="mk-tc-prog-all" href="#progress">تقدمك</a>
-                <a className="mk-tc-prog-all" href="#guide">إزاي تستخدم الموقع</a>
+                <a className="mk-tc-act" href="#progress">
+                    <span className="mk-tc-act-l">تقدمك</span>
+                    <span className="mk-tc-act-n">{done} / {items.length}</span>
+                </a>
+                <a className="mk-tc-act" href="#guide">إزاي تستخدم الموقع</a>
             </div>
-            <p className="mk-tc-lead">اختر المخرج، ثم الجزء، ثم الحرف اللي عايز تتدرب عليه.</p>
             <ul className="mk-tc-grid mk-tc-grid-two">
                 <li>
                     <a className="mk-tc-card is-big" href="#train-makharij">
