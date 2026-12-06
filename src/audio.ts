@@ -4,6 +4,10 @@
 export const AUDIO_VER = '26';
 export const clips: Record<string, string> = {
     "makhraj-lisan-wasat-tarif": './audio/makhraj-lisan-wasat-tarif.mp3',
+    "makhraj-daad-tarif": './audio/makhraj-daad-tarif.mp3',
+    "makhraj-daad-mithal": './audio/makhraj-daad-mithal.mp3',
+    "makhraj-lam-tarif": './audio/makhraj-lam-tarif.mp3',
+    "makhraj-lam-mithal": './audio/makhraj-lam-mithal.mp3',
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
     "yamadd": './audio/yamadd.mp3',
