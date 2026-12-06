@@ -1741,12 +1741,10 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
-    'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'], blocks: true },
+    'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: ['qaf', 'kaf'] },
     'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
     'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
-    'qaf': { title: 'القاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['qaf'], tarif: 'makhraj-qaf-tarif', lead: [{ src: bookPages.qafMakhraj, caption: 'مخرج القاف' }] },
-    'kaf': { title: 'الكاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['kaf'], tarif: 'makhraj-kaf-tarif', lead: [{ src: bookPages.kafMakhraj, caption: 'مخرج الكاف' }] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }], after: [{ src: bookPages.lamTafkhimPlate, caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }] },
@@ -1774,7 +1772,7 @@ const SUB_TO_MAKHRAJ: Record<string, string[]> = {
 const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
-const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh' };
+const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh' };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal', dal: 'letter-dal-taa-mithal', taa: 'letter-dal-taa-mithal', ta: 'letter-ta-mithal' };
 // حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
 const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true, dal: true, taa: true, ta: true };
