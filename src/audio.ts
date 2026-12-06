@@ -8,6 +8,7 @@ export const clips: Record<string, string> = {
     "makhraj-daad-mithal": './audio/makhraj-daad-mithal.mp3',
     "makhraj-lam-tarif": './audio/makhraj-lam-tarif.mp3',
     "makhraj-lam-mithal": './audio/makhraj-lam-mithal.mp3',
+    "makhraj-ra-tarif": './audio/makhraj-ra-tarif.mp3',
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
     "yamadd": './audio/yamadd.mp3',

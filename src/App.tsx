@@ -1736,6 +1736,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, { title: string; group: string; letters:
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7, example: 'makhraj-daad-mithal' },
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif', example: 'makhraj-lam-mithal', lead: [{ src: bookPages.lamHiyyiz, caption: 'حيز اللام' }] },
+    'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان: النون والراء', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
 };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
