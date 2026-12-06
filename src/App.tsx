@@ -1099,13 +1099,14 @@ function ClipAudio({ id, label, natq }: { id: string; label: string; natq?: bool
 }
 
 // لوحة متحركة: مقاطع صامتة، كل مقطع بيظهر ويمشي في نطاقه من تسجيل النطق بالظبط.
-type VideoSeg = { src: string; from: number; to: number };
+type VideoSeg = { src: string; from: number; to: number; dur: number };
 
 function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoSeg[] }) {
     const ref = useRef<HTMLVideoElement>(null);
     const [idx, setIdx] = useState(-1);
     const seekRef = useRef<number | null>(null);
     const playRef = useRef(false);
+    const holdRef = useRef(false);
     const hide = () => {
         const v = ref.current;
         if (v) {
@@ -1115,7 +1116,7 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
         setIdx(-1);
     };
     useEffect(() => {
-        setIdx(-1); seekRef.current = null; playRef.current = false;
+        setIdx(-1); seekRef.current = null; playRef.current = false; holdRef.current = false;
         const onNatq = (e: Event) => {
             const d = (e as CustomEvent).detail as { id: string; state: string; t?: number; el?: HTMLAudioElement | null };
             if (!d || d.id !== clip || !segs || !segs.length) return;
@@ -1125,13 +1126,19 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
             if (t === null) { const v0 = ref.current; if (v0 && d.state === 'pause') v0.pause(); return; }
             const k = segs.findIndex((sg) => t >= sg.from && t < sg.to);
             if (k < 0) { hide(); return; }
-            const target = Math.max(0, t - segs[k].from);
+            const sg = segs[k];
+            // الفيديو = clamp(الصوت ناقص بداية المقطع، ٠، مدة المقطع): يبان واقف على أول فريم قبل بدايته،
+            // ويفضل على آخر فريم بعد نهايته، ويختفي بره النافذة.
+            const raw = t - sg.from;
+            const target = Math.min(Math.max(raw, 0), Math.max(0, sg.dur - 0.04));
+            const shouldPlay = !!d.el && !d.el.paused && raw >= 0 && raw <= sg.dur && d.state !== 'pause';
+            holdRef.current = !shouldPlay;
             const v = ref.current;
             setIdx((prev) => { if (prev !== k) seekRef.current = target; return k; });
             if (v && v.readyState >= 1) {
                 if (d.el && d.el.playbackRate) v.playbackRate = d.el.playbackRate;
                 if (Math.abs(v.currentTime - target) > 0.12) v.currentTime = target;
-                if (d.state === 'pause') { v.pause(); return; }
+                if (!shouldPlay) { v.pause(); return; }
                 if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل */ }); }
             }
         };
@@ -1154,7 +1161,7 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
                 onLoadedMetadata={(e) => {
                     const v = e.currentTarget;
                     if (seekRef.current !== null) { v.currentTime = seekRef.current; seekRef.current = null; }
-                    if (playRef.current) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل */ }); }
+                    if (!holdRef.current) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { /* المتصفح رفض التشغيل */ }); }
                 }}
             />
         </div>
@@ -1427,9 +1434,9 @@ const SIFAT_TABLES: Record<string, string[][]> = {
 // بيشتغل مع تسجيل النطق بتاع نفس الصفة ويلف على نفسه لحد ما التسجيل يخلص.
 const SIFAT_VIDEO: Record<string, VideoSeg[]> = {
     qalqala: [
-        { src: './videos/qalqala-qaf.mp4?v=31', from: 11.36, to: 21.12 },
-        { src: './videos/qalqala-baa.mp4?v=31', from: 54.94, to: 64.42 },
-        { src: './videos/qalqala-jeem.mp4?v=31', from: 100.74, to: 108.76 },
+        { src: './videos/qalqala-qaf.mp4?v=31', from: 11.0, to: 21.0, dur: 9.767 },
+        { src: './videos/qalqala-baa.mp4?v=31', from: 54.0, to: 65.0, dur: 9.467 },
+        { src: './videos/qalqala-jeem.mp4?v=31', from: 100.0, to: 109.0, dur: 8.033 },
     ],
 };
 
