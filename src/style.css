@@ -620,6 +620,15 @@ body { background: var(--ds-page); }
     text-decoration: none; color: #22332e; text-align: center;
 }
 .mk-pair-glyph { font-size: 26px; color: var(--ds-teal); line-height: 1; }
-.mk-pair-name { font-size: 15px; font-weight: 700; }
+.mk-pair-name { font-size: 17px; font-weight: 700; line-height: 1.5; }
 .mk-tc-letters.is-hidden { display: none; }
-.mk-pair-row.is-three { grid-template-columns: repeat(3, 1fr); }
+.mk-pair-row.is-three { display: flex; justify-content: center; gap: 8px; }
+.mk-pair-row.is-three .mk-pair-item { flex: 0 0 29%; }
+.mk-tc-letters.is-sifat .mk-tc-chip-glyph { display: none; }
+.mk-tc-letters.is-sifat .mk-tc-chip { font-size: 15px; font-weight: 700; }
+.mk-home-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mk-home-card { display: flex; align-items: center; justify-content: center; min-height: 136px; padding: 18px 10px; border-radius: 18px; background: var(--ds-primary); color: #fff; text-decoration: none; text-align: center; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
+.mk-home-card:active { opacity: 0.9; }
+.mk-home-card-t { font-size: 17px; font-weight: 700; line-height: 1.5; }
+.mk-home-prog { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--ds-ink-2); }
+.mk-home-about { display: block; margin: 10px auto 0; width: fit-content; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ds-hairline); color: var(--ds-ink-3); font-size: 12px; text-decoration: none; }

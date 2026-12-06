@@ -1416,7 +1416,6 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                                             if (!l) return null;
                                             return (
                                                 <a className="mk-pair-item" key={id} href={'#i-' + id}>
-                                                    <span className="mk-pair-glyph">{l.glyph}</span>
                                                     <span className="mk-pair-name">{l.name}</span>
                                                 </a>
                                             );
@@ -1426,7 +1425,7 @@ function MakhrajPage({ groupId }: { groupId: string }) {
                             ))}
                         </div>
                     ) : null}
-                    <ul className={'mk-tc-letters' + (g.id === 'sifat' && sub.id === 'sifat-modaada' ? ' is-hidden' : '')}>
+                    <ul className={'mk-tc-letters' + (g.id === 'sifat' ? ' is-sifat' : '') + (g.id === 'sifat' && sub.id === 'sifat-modaada' ? ' is-hidden' : '')}>
                         {sub.letters.map((l) => (
                             (LETTER_SIFAT[l.id] || LETTER_SET_GLYPH[l.id] || l.id === 'ghunna' || findItem(l.id)) ? (
                                 <li key={l.id}>
@@ -2085,33 +2084,28 @@ export function App() {
     if (isProgress) return shell(<ProgressPage assess={assess} />);
     if (isGuide) return shell(<GuidePage />);
     if (isAbout) return shell(<AboutPage />);
+    const homeItems = assessLetters();
+    const homeDone = homeItems.filter((x) => assess[x.letter.id] === 'done').length;
     return shell(
         <div className="mk-home">
             <Header
                 title="مخارج الحروف وصفاتها من متن الجزرية"
                 fact={`الحروف ${huruf} · حروف المد ${madd} · الصفات ${sifatCount}`}
-                intro="من شرح الشيخ أيمن سويد للمقدمة الجزرية: كل حرف بمخرجه وشرحه، مع صورة المخرج من كتابه وصوت الشيخ."
             />
-            <div className="mk-home-actions">
-                <a className="mk-home-btn is-primary" href="#train">ابدأ التدريب</a>
-                <a className="mk-home-btn is-ghost" href="#about">عن المشروع</a>
-            </div>
-            <nav className="mk-home-index" aria-label="فهرس الحروف">
-                {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
-                    <section className="mk-home-group" key={g.id}>
-                        <h2 className="mk-home-gh">{g.title}</h2>
-                        <ul className="mk-home-list">
-                            {g.subs.reduce((acc: Letter[], sub) => acc.concat(sub.letters), [] as Letter[]).map((letter) => (
-                                <li key={letter.id}>
-                                    {LETTER_SIFAT[letter.id]
-                                        ? <a className="mk-home-l" href={'#letter-' + letter.id}>{letter.name}</a>
-                                        : <span className="mk-home-l is-soon">{letter.name}</span>}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                ))}
-            </nav>
+            <ul className="mk-home-cards">
+                <li>
+                    <a className="mk-home-card" href="#train-makharij">
+                        <span className="mk-home-card-t">مخارج الحروف</span>
+                    </a>
+                </li>
+                <li>
+                    <a className="mk-home-card" href="#train-sifat">
+                        <span className="mk-home-card-t">صفات الحروف</span>
+                    </a>
+                </li>
+            </ul>
+            <p className="mk-home-prog">{lettersLabel(homeDone)} متقنة من {lettersLabel(homeItems.length)}</p>
+            <a className="mk-home-about" href="#about">عن المشروع</a>
             <Closing>الأبيات من متن الجزرية كما عرضها الشيخ في لوحاته، والصور والمقاطع الصوتية من دروسه المنشورة، أُعدّت للمراجعة الشخصية.</Closing>
         </div>
     );
