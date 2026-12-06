@@ -1350,6 +1350,7 @@ const SIFAT_ANAT: Record<string, string[]> = {
 // بنود إضافية تحت الصفة: عنوان + صورة. مكان الشرح مسيب فاضي لحد ما يجي من كلام الشيخ.
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
     qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
+    ghunna: [{ title: 'مراتب الغنة', img: './images/sifat-ghunna-maratib.jpg', alt: 'مراتب الغنة' }],
 };
 
 const SIFAT_PAIRS: string[][] = [
