@@ -2085,7 +2085,7 @@ export function App() {
     useEffect(() => {
         let seen = '1';
         try { seen = localStorage.getItem('mk-guide-seen') || ''; } catch (e) { seen = '1'; }
-        if (!location.hash && seen !== '1') location.replace('#guide');
+        if (!location.hash) location.replace(seen !== '1' ? '#guide' : '#train');
     }, []);
     useEffect(() => {
         if (hash === '#guide') { try { localStorage.setItem('mk-guide-seen', '1'); } catch (e) { /* لا شيء */ } }
@@ -2108,7 +2108,7 @@ export function App() {
     }, [fs]);
     const lm = /^#letter-(.+)$/.exec(hash);
     const tm = /^#train-([a-z]+)$/.exec(hash);
-    const isTrainHome = hash === '#train';
+    const isTrainHome = hash === '#train' || hash === '';
     const isAbout = hash === '#about';
     const isProgress = hash === '#progress';
     const isGuide = hash === '#guide';
