@@ -685,3 +685,7 @@ html[data-theme="dark"] .mk-tc-act.is-primary { background: #c8a86a; border-colo
 html[data-theme="dark"] .mk-tc-act { border-color: #b3546a; background: #2a1820; color: #e3a8b6; }
 html[data-theme="dark"] .mk-tc-act.is-primary { background: #b3546a; border-color: #b3546a; color: #1a0d12; }
 html[data-theme="dark"] .mk-tc-letters-link { border-color: #b3546a; background: #2a1820; color: #e3a8b6; }
+
+/* «كمّل من حيث وقفت» بنفس شكل باقي أزرار الشريط */
+.mk-tc-act.is-primary { background: #f8eeef; border-color: #6b2233; color: #6b2233; box-shadow: none; }
+html[data-theme="dark"] .mk-tc-act.is-primary { background: #2a1820; border-color: #b3546a; color: #e3a8b6; }
