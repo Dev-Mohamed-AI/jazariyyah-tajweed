@@ -616,11 +616,11 @@ body { background: var(--ds-page); }
 .mk-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mk-pair-item {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
-    min-height: 112px; padding: 20px 10px; border-radius: 14px; background: #fff; border: 1px solid #e6f0ec;
-    text-decoration: none; color: #22332e; text-align: center;
+    min-height: 112px; padding: 20px 10px; border-radius: 14px; background: var(--ds-primary); border: 1px solid var(--ds-primary); box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    text-decoration: none; color: #fff; text-align: center;
 }
 .mk-pair-glyph { font-size: 26px; color: var(--ds-teal); line-height: 1; }
-.mk-pair-name { font-size: 17px; font-weight: 700; line-height: 1.5; }
+.mk-pair-name { font-size: 17px; font-weight: 700; line-height: 1.5; color: #fff; }
 .mk-tc-letters.is-hidden { display: none; }
 .mk-pair-row.is-three { display: flex; justify-content: center; gap: 8px; }
 .mk-pair-row.is-three .mk-pair-item { flex: 0 0 29%; }
@@ -634,5 +634,6 @@ body { background: var(--ds-page); }
 .mk-home-about { display: block; margin: 10px auto 0; width: fit-content; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ds-hairline); color: var(--ds-ink-3); font-size: 12px; text-decoration: none; }
 .mk-lpage-h.is-big { font-size: 21px; font-weight: 800; margin: 20px 0 12px; }
 .mk-tc-letters.is-sifat { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.mk-tc-letters.is-sifat .mk-tc-chip { flex-direction: row; justify-content: center; min-height: 54px; width: 100%; font-size: 15px; font-weight: 700; }
+.mk-tc-letters.is-sifat .mk-tc-chip { flex-direction: row; justify-content: center; min-height: 54px; width: 100%; font-size: 15px; font-weight: 700; background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
 .mk-tc-letters-link { display: block; margin: 12px auto 0; width: fit-content; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--ds-hairline); background: var(--mk-card); color: var(--ds-teal); font-size: 14px; font-weight: 700; text-decoration: none; }
+.mk-tc-letters.is-sifat .mk-tc-chip { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
