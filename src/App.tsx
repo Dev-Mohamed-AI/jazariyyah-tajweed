@@ -325,17 +325,17 @@ const groupsRaw: MakhrajGroup[] = [
                 id: 'tanbihat-asl',
                 title: 'البيت والتعريفان',
                 letters: [
-                    { id: 't7Shade', glyph: 'شدة', name: 'تعريف الشدة والجهر', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرَصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'تَقَدَّمَ أَنَّ الشِّدَّةَ هِيَ انْحِبَاسُ جَرَيَانِ الصَّوْتِ عِنْدَ النُّطْقِ بِالْحَرْفِ الشَّدِيدِ نَتِيجَةَ غَلْقِ الْمَخْرَجِ، وَأَنَّ الْجَهْرَ هُوَ الْوُضُوحُ فِي السَّمْعِ نَتِيجَةَ ضَمِّ الْوَتَرَيْنِ الصَّوْتِيَّيْنِ وَاهْتِزَازِهِمَا وَانْحِبَاسِ كَثِيرٍ لِهَوَاءِ النَّفَسِ. ويجب على القارئ عند نطق الباء الفصيحة أن يحبس كلًّا من الصوت والنفس فينطق الباء شديدة مجهورة؛ فالتفريط في شدة الباء يضعف صوتها لدى السامع، والتفريط في جهرها يحولها إلى حرف غير عربي.', img: [tnShade], alt: 'لوحة الدرس: بيت «واحرص على الشدة والجهر الذي» وتعريف الشدة والجهر', episode: 28 },
+                    { id: 't7Shade', glyph: 'شدة', name: 'تعريف الشدة والجهر', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'تَقَدَّمَ أَنَّ الشِّدَّةَ هِيَ انْحِبَاسُ جَرَيَانِ الصَّوْتِ عِنْدَ النُّطْقِ بِالْحَرْفِ الشَّدِيدِ نَتِيجَةَ غَلْقِ الْمَخْرَجِ، وَأَنَّ الْجَهْرَ هُوَ الْوُضُوحُ فِي السَّمْعِ نَتِيجَةَ ضَمِّ الْوَتَرَيْنِ الصَّوْتِيَّيْنِ وَاهْتِزَازِهِمَا وَانْحِبَاسِ كَثِيرٍ لِهَوَاءِ النَّفَسِ. ويجب على القارئ عند نطق الباء الفصيحة أن يحبس كلًّا من الصوت والنفس فينطق الباء شديدة مجهورة؛ فالتفريط في شدة الباء يضعف صوتها لدى السامع، والتفريط في جهرها يحولها إلى حرف غير عربي.', img: [tnShade], alt: 'لوحة الدرس: بيت «واحرص على الشدة والجهر الذي» وتعريف الشدة والجهر', episode: 28 },
                 ],
             },
             {
                 id: 'tanbihat-baa-jeem',
                 title: 'الباء المشددة والجيم',
                 letters: [
-                    { id: 't7Baa', glyph: 'باء', name: 'الباء المشددة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرَصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف الشفتين ويهتز الوتران الصوتيان عند نطق الباء المشددة، من نحو قوله تعالى ﴿وَأَبًّا﴾ ﴿لِحُبِّ﴾. وفي الصورة: الشفتان تنطبقان، وبعد انطباقهما مباشرة تظهر أسهم بيضاء وقد انحصر الصوت خلف الشفتين، فلما تبتعد الشفتان عن بعضهما يخرج الصوت إلى خارج الفم.', img: [tnBaa], alt: 'لوحة الدرس: انحباس الصوت خلف الشفتين عند نطق الباء المشددة', episode: 28 },
-                    { id: 't7BaaSakin', glyph: 'سكون', name: 'الباء الساكنة المقلقلة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرَصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف الشفتين ثم ينطلق، ويهتز الوتران الصوتيان عند نطق الباء المقلقلة، من نحو قوله تعالى ﴿بِالصَّبْرِ﴾ ﴿رَبْوَةٍ﴾؛ فتنقفل الشفتان من غير صوت ثم تبتعدان وقد خرج الصوت بتباعدهما مشبهًا الباء المتحركة، ولكن دون أن يبتعد الفكان عن بعضهما.', img: [tnBaaSakin], alt: 'لوحة الدرس: انحباس الصوت خلف الشفتين عند نطق الباء الساكنة المقلقلة', episode: 28 },
-                    { id: 't7Jeem', glyph: 'جيم', name: 'الجيم المقلقلة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرَصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف وسط اللسان ثم ينطلق، ويهتز الوتران الصوتيان عند نطق الجيم المقلقلة، من نحو قوله تعالى ﴿ٱجْتُثَّتْ﴾ ﴿الْفَجْرِ﴾؛ فالجيم شديدة مجهورة، أي محبوسة الصوت محبوسة النفس. ولا بد من قفل المخرج، وإلا خرجت الجيم رخوة وهذا خلاف الفصيح.', img: [tnJeem], alt: 'لوحة الدرس: انحباس الصوت خلف وسط اللسان عند نطق الجيم المقلقلة', episode: 28 },
-                    { id: 't7JeemR', glyph: 'خطأ', name: 'الجيم الرخوة غير الفصيحة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرَصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'عدم حبس الصوت خلف وسط اللسان عند نطق الجيم يؤدي إلى نطق جيم رخوة غير فصيحة، وسبب ذلك عدم كمال غلق مخرجها: ارتفع اللسان من أجل نطق الجيم ولكنه لم ينقفل تمامًا على ما يحاذيه من وسط غار الحنك الأعلى، وبقي المجرى مفتوحًا فجرى الصوت، وهذا نطق عامي يخالف النطق الفصيح.', img: [tnJeemR], alt: 'لوحة الدرس: الجيم الرخوة غير الفصيحة وسببها عدم كمال غلق المخرج', episode: 28 },
+                    { id: 't7Baa', glyph: 'باء', name: 'الباء المشددة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف الشفتين ويهتز الوتران الصوتيان عند نطق الباء المشددة، من نحو قوله تعالى ﴿وَأَبًّا﴾ ﴿لِحُبِّ﴾. وفي الصورة: الشفتان تنطبقان، وبعد انطباقهما مباشرة تظهر أسهم بيضاء وقد انحصر الصوت خلف الشفتين، فلما تبتعد الشفتان عن بعضهما يخرج الصوت إلى خارج الفم.', img: [tnBaa], alt: 'لوحة الدرس: انحباس الصوت خلف الشفتين عند نطق الباء المشددة', episode: 28 },
+                    { id: 't7BaaSakin', glyph: 'سكون', name: 'الباء الساكنة المقلقلة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف الشفتين ثم ينطلق، ويهتز الوتران الصوتيان عند نطق الباء المقلقلة، من نحو قوله تعالى ﴿بِالصَّبْرِ﴾ ﴿رَبْوَةٍ﴾؛ فتنقفل الشفتان من غير صوت ثم تبتعدان وقد خرج الصوت بتباعدهما مشبهًا الباء المتحركة، ولكن دون أن يبتعد الفكان عن بعضهما.', img: [tnBaaSakin], alt: 'لوحة الدرس: انحباس الصوت خلف الشفتين عند نطق الباء الساكنة المقلقلة', episode: 28 },
+                    { id: 't7Jeem', glyph: 'جيم', name: 'الجيم المقلقلة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'ينحبس الصوت خلف وسط اللسان ثم ينطلق، ويهتز الوتران الصوتيان عند نطق الجيم المقلقلة، من نحو قوله تعالى ﴿ٱجْتُثَّتْ﴾ ﴿الْفَجْرِ﴾؛ فالجيم شديدة مجهورة، أي محبوسة الصوت محبوسة النفس. ولا بد من قفل المخرج، وإلا خرجت الجيم رخوة وهذا خلاف الفصيح.', img: [tnJeem], alt: 'لوحة الدرس: انحباس الصوت خلف وسط اللسان عند نطق الجيم المقلقلة', episode: 28 },
+                    { id: 't7JeemR', glyph: 'خطأ', name: 'الجيم الرخوة غير الفصيحة', verse: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي فِيهَا وَفِي الْجِيمِ كَحُبِّ الصَّبْرِ', part: 'وَاحْرِصْ عَلَى الشِّدَّةِ وَالْجَهْرِ الَّذِي', note: 'عدم حبس الصوت خلف وسط اللسان عند نطق الجيم يؤدي إلى نطق جيم رخوة غير فصيحة، وسبب ذلك عدم كمال غلق مخرجها: ارتفع اللسان من أجل نطق الجيم ولكنه لم ينقفل تمامًا على ما يحاذيه من وسط غار الحنك الأعلى، وبقي المجرى مفتوحًا فجرى الصوت، وهذا نطق عامي يخالف النطق الفصيح.', img: [tnJeemR], alt: 'لوحة الدرس: الجيم الرخوة غير الفصيحة وسببها عدم كمال غلق المخرج', episode: 28 },
                 ],
             },
             {
@@ -1734,14 +1734,14 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = { after?: MakhrajPlate[]; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = { after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
-    'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'] },
+    'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'], blocks: true },
     'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
     'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
@@ -1752,7 +1752,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2', lead: [{ src: bookPages.lamTarifPlate, caption: 'حيز اللام' }], after: [{ src: bookPages.lamTafkhimPlate, caption: 'شكل اللسان عند نطق اللام المفخمة والمرققة' }] },
     'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif', lead: [{ src: bookPages.nunTarifPlate, caption: 'مخرج النون' }] },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
-    'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'] },
+    'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'], tarif: 'makhraj-tdt-tarif', lead: [{ src: bookPages.tdtComparePlate, caption: 'مقارنة بين الطاء والدال والتاء' }] },
     'safeer': { title: 'حروف الصفير', group: 'lisan', ep: 'الصفير', letters: ['saad', 'seen', 'zay'], subs: [{ title: 'الصاد', tarif: 'makhraj-saad-tarif', lead: [{ src: bookPages.saadTarifPlate, caption: 'مخرج الصاد' }] }] },
     'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'] },
     'fa': { title: 'الفاء', group: 'shafatain', letters: ['fa'] },
@@ -1831,14 +1831,42 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     <div className="mk-lpage-ep">{cfg.ep || (g ? g.title : '')}</div>
                 </div>
             </div>
-            {kids.length ? kids.map((k) => (
+            {kids.length ? (cfg.blocks ? kids.map((k) => {
+                const kLetters = k.cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+                return (
+                    <div key={k.id}>
+                        <div className="mk-lpage-sec">
+                            <h3 className="mk-lpage-h">{k.cfg.title}</h3>
+                            {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                        </div>
+                        <div className="mk-lpage-sec">
+                            <h3 className="mk-lpage-h">تعريف المخرج</h3>
+                            <MakhrajClip tarif={k.cfg.tarif} tarifStart={k.cfg.tarifStart} />
+                            {k.cfg.after ? k.cfg.after.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                        </div>
+                        {kLetters.length ? (
+                            <div className="mk-lpage-sec">
+                                <ul className="mk-tc-grid">
+                                    {kLetters.map(({ letter }) => (
+                                        <li key={letter.id}>
+                                            <a className="mk-tc-card" href={(LETTER_SIFAT[letter.id] ? '#letter-' : '#i-') + letter.id}>
+                                                <span className="mk-tc-card-title">{letter.name}</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ) : null}
+                    </div>
+                );
+            }) : kids.map((k) => (
                 <div className="mk-lpage-sec" key={k.id}>
                     <h3 className="mk-lpage-h">{k.cfg.title}</h3>
                     {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                     <MakhrajClip tarif={k.cfg.tarif} tarifStart={k.cfg.tarifStart} />
                     {k.cfg.after ? k.cfg.after.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                 </div>
-            )) : (
+            ))) : (
                 <>
                     {(cfg.subs || []).map((sub) => (
                         <div className="mk-lpage-sec" key={sub.title}>
@@ -1857,7 +1885,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </div>
                 </>
             )}
-            {letters.length ? (
+            {letters.length && !(kids.length && cfg.blocks) ? (
                 <div className="mk-lpage-sec">
                     <h3 className="mk-lpage-h">حروف المخرج</h3>
                     <ul className="mk-tc-grid">
