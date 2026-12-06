@@ -1186,6 +1186,11 @@ function buildLetterSifat(): Record<string, string[]> {
     return out;
 }
 const LETTER_SIFAT: Record<string, string[]> = buildLetterSifat();
+// ترتيب بنود الصفات للتنقل بينها (المتضادة ثم التي لا ضد لها).
+const SIFAT_GROUP = groups.filter((g) => g.id === 'sifat')[0];
+const SIFAT_ORDER: string[] = SIFAT_GROUP
+    ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
+    : [];
 
 // ترتيب الحروف للتنقل: نفس ترتيب الموقع (المخارج الخمسة، ثم أجزاؤها، ثم الحروف)،
 // وللحروف اللي ليها صفحة جاهزة بس، عشان «التالي» ما يوديش على حرف لسه «قريبًا».
@@ -1326,6 +1331,28 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                 <a className="mk-tc-prog-all" href="#guide">إزاي تستخدم الموقع</a>
             </div>
             <p className="mk-tc-lead">اختر المخرج، ثم الجزء، ثم الحرف اللي عايز تتدرب عليه.</p>
+            <ul className="mk-tc-grid mk-tc-grid-two">
+                <li>
+                    <a className="mk-tc-card is-big" href="#train-makharij">
+                        <span className="mk-tc-card-title">مخارج الحروف</span>
+                    </a>
+                </li>
+                <li>
+                    <a className="mk-tc-card is-big" href="#train-sifat">
+                        <span className="mk-tc-card-title">صفات الحروف</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    );
+}
+
+// صفحة مخارج الحروف: الخمسة كروت اللي كانت في مركز التدريب.
+function MakharijHome() {
+    return (
+        <div className="mk-tc">
+            <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
+            <h2 className="mk-tc-h">مخارج الحروف</h2>
             <ul className="mk-tc-grid">
                 {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
                     <li key={g.id}>
@@ -1336,15 +1363,6 @@ function TrainingHome({ assess }: { assess: AssessMap }) {
                     </li>
                 ))}
             </ul>
-            {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) === -1).map((g) => (
-                <ul className="mk-tc-grid" key={g.id}>
-                    <li>
-                        <a className="mk-tc-card" href={'#train-' + g.id}>
-                            <span className="mk-tc-card-title">{g.title}</span>
-                        </a>
-                    </li>
-                </ul>
-            ))}
         </div>
     );
 }
@@ -1411,10 +1429,35 @@ function ItemPage({ itemId }: { itemId: string }) {
     const hit = findItem(itemId);
     if (!hit) return <Caption>البند غير موجود.</Caption>;
     const hasLetterPage = !!LETTER_SIFAT[itemId];
+    const si = SIFAT_ORDER.indexOf(itemId);
+    const prevItem = si > 0 ? findItem(SIFAT_ORDER[si - 1]) : null;
+    const nextItem = si >= 0 && si < SIFAT_ORDER.length - 1 ? findItem(SIFAT_ORDER[si + 1]) : null;
+    const backHref = hasLetterPage ? '#letter-' + itemId : si >= 0 ? '#train-sifat' : '#';
+    const backLabel = hasLetterPage ? 'صفحة الحرف' : si >= 0 ? 'رجوع إلى ' + hit.group.title : 'الصفحة الرئيسية';
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={hasLetterPage ? '#letter-' + itemId : '#'}>{hasLetterPage ? 'صفحة الحرف' : 'الصفحة الرئيسية'}</a>
+            <a className="mk-lpage-back" href={backHref}>{backLabel}</a>
             <LetterBlock letter={hit.letter} plate={plateLabel(hit.group.id, hit.letter.name)} onLetterPage={hasLetterPage} />
+            {si >= 0 ? (
+                <nav className="mk-lpage-bar" aria-label="التنقل بين الصفات">
+                    {prevItem ? (
+                        <a className="mk-bar-btn" href={'#i-' + prevItem.letter.id}>
+                            <span className="mk-bar-k">السابق</span>
+                            <span className="mk-bar-n">{prevItem.letter.name}</span>
+                        </a>
+                    ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+                    <a className="mk-bar-btn is-mid" href="#train-sifat">
+                        <span className="mk-bar-n">{hit.group.title}</span>
+                        <span className="mk-bar-n">{hit.letter.name}</span>
+                    </a>
+                    {nextItem ? (
+                        <a className="mk-bar-btn" href={'#i-' + nextItem.letter.id}>
+                            <span className="mk-bar-k">التالي</span>
+                            <span className="mk-bar-n">{nextItem.letter.name}</span>
+                        </a>
+                    ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+                </nav>
+            ) : null}
         </div>
     );
 }
@@ -2008,6 +2051,7 @@ export function App() {
     const im = /^#i-(.+)$/.exec(hash);
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
+    if (hash === '#train-makharij') return shell(<MakharijHome />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
     if (isProgress) return shell(<ProgressPage assess={assess} />);
