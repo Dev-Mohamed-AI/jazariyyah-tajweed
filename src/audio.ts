@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '19';
+export const AUDIO_VER = '20';
 export const clips: Record<string, string> = {
     "alif": './audio/alif.mp3',
     "waw": './audio/waw.mp3',
@@ -40,6 +40,14 @@ export const clips: Record<string, string> = {
     "shidda": './audio/shidda.mp3',
     "rakhawa": './audio/rakhawa.mp3',
     "bayniyya": './audio/bayniyya.mp3',
+    "sifat-hams-tarif": './audio/sifat-hams-tarif.mp3',
+    "sifat-hams-natq": './audio/sifat-hams-natq.mp3',
+    "sifat-jahr-tarif": './audio/sifat-jahr-tarif.mp3',
+    "sifat-jahr-natq": './audio/sifat-jahr-natq.mp3',
+    "sifat-shidda-tarif": './audio/sifat-shidda-tarif.mp3',
+    "sifat-shidda-natq": './audio/sifat-shidda-natq.mp3',
+    "sifat-bayniyya-tarif": './audio/sifat-bayniyya-tarif.mp3',
+    "sifat-bayniyya-natq": './audio/sifat-bayniyya-natq.mp3',
     "istila": './audio/istila.mp3',
     "istifal": './audio/istifal.mp3',
     "itbaq": './audio/itbaq.mp3',
