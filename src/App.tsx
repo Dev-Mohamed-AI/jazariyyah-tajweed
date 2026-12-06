@@ -1734,13 +1734,13 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = { after?: MakhrajPlate[]; children?: string[]; subs?: MakhrajSub[]; tanbihat?: Tanbih[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = { after?: MakhrajPlate[]; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
-    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }], tanbihat: [{ title: 'تنبيه: لا تباعد بين الوترين في نطق الهاء', clip: 'makhraj-halq-aqsa-tanbih-1' }] },
-    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }], tanbihat: [{ title: 'تنبيه: العين العامية ليست عيناً فصيحة', clip: 'makhraj-halq-wasat-tanbih-1' }] },
-    'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }], tanbihat: [{ title: 'تنبيه: الضغط الزائد في الخاء', clip: 'makhraj-halq-adna-tanbih-1' }] },
+    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
+    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
+    'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
     'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'] },
     'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
     'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
@@ -1781,6 +1781,15 @@ const TANBIHAT: Record<string, Tanbih[]> = {
     saad: [
         { title: 'تنبيه: الصور الخاطئة في كتب بعض المعاصرين', clip: 'sad-tanbih-1' },
         { title: 'تنبيه: عيب إعمال الشفتين في نطق الصاد', clip: 'sad-tanbih-2' },
+    ],
+    ha: [
+        { title: 'تنبيه: لا تباعد بين الوترين في نطق الهاء', clip: 'makhraj-halq-aqsa-tanbih-1' },
+    ],
+    ain: [
+        { title: 'تنبيه: العين العامية ليست عيناً فصيحة', clip: 'makhraj-halq-wasat-tanbih-1' },
+    ],
+    kha: [
+        { title: 'تنبيه: الضغط الزائد في الخاء', clip: 'makhraj-halq-adna-tanbih-1' },
     ],
 };
 const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
@@ -1860,19 +1869,6 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                             </li>
                         ))}
                     </ul>
-                </div>
-            ) : null}
-            {cfg.tanbihat && cfg.tanbihat.length ? (
-                <div className="mk-lpage-sec">
-                    <h3 className="mk-lpage-h">تنبيهات</h3>
-                    {cfg.tanbihat.map((t) => (
-                        <div className="mk-tanbih" key={t.clip}>
-                            <h4 className="mk-tanbih-h">{t.title}</h4>
-                            <div dir="ltr" className="mk-audio">
-                                <ClipAudio id={t.clip} label={t.title} />
-                            </div>
-                        </div>
-                    ))}
                 </div>
             ) : null}
             <nav className="mk-lpage-bar" aria-label="التنقل بين المخارج">
@@ -2139,19 +2135,6 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 ) : null}
                 <TrainCard key={letter.id} title={letter.name} original={letterClip} model={modelClip} hideSheikh={!!HIDE_SHEIKH[letter.id]} mark={assess[letter.id]} onMark={(v) => onAssess(letter.id, v)} />
             </div>
-            {TANBIHAT[letter.id] && TANBIHAT[letter.id].length ? (
-                <div className="mk-lpage-sec">
-                    <h3 className="mk-lpage-h">تنبيهات</h3>
-                    {TANBIHAT[letter.id].map((t) => (
-                        <div className="mk-tanbih" key={t.clip}>
-                            <h4 className="mk-tanbih-h">{t.title}</h4>
-                            <div dir="ltr" className="mk-audio">
-                                <ClipAudio id={t.clip} label={t.title} />
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            ) : null}
             {hasHusary ? (
                 <div className="mk-lpage-sec">
                     <h3 className="mk-lpage-h">تدريب على الترتيل</h3>
@@ -2165,6 +2148,19 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 <h3 className="mk-lpage-h">صفات الحرف</h3>
                 <SifatBlocks items={sifat} />
             </div>
+            {TANBIHAT[letter.id] && TANBIHAT[letter.id].length ? (
+                <div className="mk-lpage-sec">
+                    <h3 className="mk-lpage-h">تنبيهات</h3>
+                    {TANBIHAT[letter.id].map((t) => (
+                        <div className="mk-tanbih" key={t.clip}>
+                            <h4 className="mk-tanbih-h">{t.title}</h4>
+                            <div dir="ltr" className="mk-audio">
+                                <ClipAudio id={t.clip} label={t.title} />
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
             <PageFoot letter={letter} />
             <nav className="mk-lpage-bar" aria-label="التنقل بين الحروف">
                 {prevLetter ? (
