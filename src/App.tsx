@@ -1734,11 +1734,11 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = { after?: MakhrajPlate[]; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = { after?: MakhrajPlate[]; children?: string[]; subs?: MakhrajSub[]; tanbihat?: Tanbih[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
-    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
+    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }], tanbihat: [{ title: 'تنبيه: لا تباعد بين الوترين في نطق الهاء', clip: 'makhraj-halq-aqsa-tanbih-1' }] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'] },
     'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: [], children: ['qaf', 'kaf'] },
@@ -1860,6 +1860,19 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                             </li>
                         ))}
                     </ul>
+                </div>
+            ) : null}
+            {cfg.tanbihat && cfg.tanbihat.length ? (
+                <div className="mk-lpage-sec">
+                    <h3 className="mk-lpage-h">تنبيهات</h3>
+                    {cfg.tanbihat.map((t) => (
+                        <div className="mk-tanbih" key={t.clip}>
+                            <h4 className="mk-tanbih-h">{t.title}</h4>
+                            <div dir="ltr" className="mk-audio">
+                                <ClipAudio id={t.clip} label={t.title} />
+                            </div>
+                        </div>
+                    ))}
                 </div>
             ) : null}
             <nav className="mk-lpage-bar" aria-label="التنقل بين المخارج">

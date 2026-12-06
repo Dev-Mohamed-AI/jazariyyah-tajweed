@@ -23,6 +23,7 @@ export const clips: Record<string, string> = {
     "sad-tanbih-2": './audio/sad-tanbih-2.mp3',
     "makhraj-saad-tarif": './audio/makhraj-saad-tarif.mp3',
     "makhraj-halq-aqsa-tarif": './audio/makhraj-halq-aqsa-tarif.mp3',
+    "makhraj-halq-aqsa-tanbih-1": './audio/makhraj-halq-aqsa-tanbih-1.mp3',
     "letter-ta-mithal": './audio/letter-ta-mithal.mp3',
     "letter-ra-mithal": './audio/letter-ra-mithal.mp3',
     "letter-nun-mithal": './audio/letter-nun-mithal.mp3',
