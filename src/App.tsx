@@ -1739,8 +1739,8 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'] },
-    'qaf': { title: 'القاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['qaf'] },
-    'kaf': { title: 'الكاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['kaf'] },
+    'qaf': { title: 'القاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['qaf'], tarif: 'makhraj-qaf-tarif', lead: [{ src: bookPages.qafMakhraj, caption: 'مخرج القاف' }] },
+    'kaf': { title: 'الكاف', group: 'lisan', ep: 'أقصى اللسان', letters: ['kaf'], tarif: 'makhraj-kaf-tarif', lead: [{ src: bookPages.kafMakhraj, caption: 'مخرج الكاف' }] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif', lead: [{ src: bookPages.lamHiyyiz, caption: 'حيز اللام' }] },
@@ -1751,7 +1751,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'] },
     'fa': { title: 'الفاء', group: 'shafatain', letters: ['fa'] },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'] },
-    'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'] },
+    'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
 const MAKHRAJ_ORDER = ['overview', 'jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'qaf', 'kaf', 'lisan-wasat', 'daad', 'lam', 'nun', 'ra', 'tdt', 'safeer', 'zdth', 'fa', 'wbm', 'khaishoum'];
 // أي مستوى فرعي في صفحة الباب يفتح أي صفحات مخارج.
@@ -1765,7 +1765,7 @@ MAKHRAJ_ORDER.forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { L
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh' };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal' };
-const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' } };
+const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' } };
 
 function MakhrajSubPage({ subId }: { subId: string }) {
     const cfg = MAKHRAJ_SUB_PAGES[subId];
