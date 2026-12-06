@@ -545,7 +545,15 @@ body { background: var(--ds-page); }
 .mk-track { flex: 1 1 120px; min-width: 90px; }
 .mk-tool-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0; }
 .mk-rate { position: relative; }
-.mk-rate-menu { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; background: #fff; border: 1px solid #ddd8ce; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.14); z-index: 40; }
+/* قائمة السرعة: بتفتح فوق الزرار بالطول (رأسي)، ومحاذية لحرف الزرار اليمين
+   عشان ما تخرجش برا الشاشة على الموبايل الضيق. */
+.mk-rate-menu {
+    position: absolute; bottom: calc(100% + 6px); right: 0; left: auto; transform: none;
+    display: flex; flex-direction: column; gap: 4px; padding: 6px; min-width: 64px;
+    background: #fff; border: 1px solid #ddd8ce; border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.14); z-index: 40;
+}
+.mk-rate-menu .mk-rate-opt { width: 100%; text-align: center; }
 .mk-rate-opt { font: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px; border: 1px solid transparent; background: #f6f4ef; color: #3a3833; cursor: pointer; }
 .mk-rate-opt.is-on { background: #3a3833; color: #fff; }
 .mk-train-bar .mk-scrub { flex: 1 1 110px; min-width: 70px; }
