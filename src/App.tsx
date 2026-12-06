@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Caption, Closing, Figure, FileCard, Group, Header } from '@instinct/files';
 
 // صفحات قديمة اتشالت: اللينك القديم يتحول قبل ما التطبيق يقرأ العنوان.
-const LEGACY_HASH: Record<string, string> = { '#i-ghunna2': '#i-ghunna' };
+const LEGACY_HASH: Record<string, string> = { '#i-ghunna2': '#i-ghunna', '#train-jawf': '#makhraj-jawf' };
 if (typeof location !== 'undefined' && LEGACY_HASH[location.hash]) {
     try { history.replaceState(null, '', LEGACY_HASH[location.hash]); } catch (e) { /* لا شيء */ }
 }
@@ -1707,7 +1707,7 @@ function MakharijHome() {
             <ul className="mk-tc-grid">
                 {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
                     <li key={g.id}>
-                        <a className="mk-tc-card" href={'#train-' + g.id}>
+                        <a className="mk-tc-card" href={g.id === 'jawf' ? '#makhraj-jawf' : '#train-' + g.id}>
                             <span className="mk-tc-card-title">{g.title}</span>
                             <span className="mk-tc-card-meta">{lettersLabel(groupLetterCount(g))} · {partsLabel(g.subs.length)}</span>
                         </a>
@@ -1778,7 +1778,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
     const nextP = mi >= 0 && mi < MAKHRAJ_ORDER.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi + 1]] : null;
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={'#train-' + cfg.group}>رجوع إلى {g ? g.title : ''}</a>
+            <a className="mk-lpage-back" href={cfg.group === 'jawf' ? '#train-makharij' : '#train-' + cfg.group}>{cfg.group === 'jawf' ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '')}</a>
             <div className="mk-lpage-hero">
                 <div>
                     <h2 className="mk-lpage-name">{cfg.title}</h2>
@@ -2636,7 +2636,10 @@ export function App() {
         if (hash === '#guide') { try { localStorage.setItem('mk-guide-seen', '1'); } catch (e) { /* لا شيء */ } }
     }, [hash]);
     useEffect(() => {
-        const onHash = () => setHash(location.hash);
+        const onHash = () => {
+            if (LEGACY_HASH[location.hash]) { try { history.replaceState(null, '', LEGACY_HASH[location.hash]); } catch (e) { /* لا شيء */ } }
+            setHash(location.hash);
+        };
         window.addEventListener('hashchange', onHash);
         return () => window.removeEventListener('hashchange', onHash);
     }, []);
