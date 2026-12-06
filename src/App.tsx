@@ -1808,7 +1808,7 @@ const LETTER_PLATE_X: Record<string, { key: string; caption: string }[]> = {
     saad: [{ key: 'saadTarifPlate', caption: 'لوحة الصاد' }],
     zha: [{ key: 'zdthZhaPlate', caption: 'لوحة الظاء' }],
 };
-const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, fa: { key: 'faSharh', caption: 'لوحة الفاء' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
+const LETTER_PLATE: Record<string, { key: string; caption: string }> = { ra: { key: 'raFajwa', caption: 'لوحة الراء' }, daad: { key: 'daadSharh', caption: 'لوحة شرح خروج الضاد' }, dal: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, taa: { key: 'dalTaaPlate', caption: 'مقارنة بين الطاء والدال والتاء' }, ta: { key: 'taSharhPlate', caption: 'لوحة الطاء' } };
 
 function Soon() {
     return <div className="mk-soon">قريباً</div>;
