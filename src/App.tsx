@@ -1370,6 +1370,9 @@ const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
     qalqala: { tarif: 'sifat-qalqala-tarif', natq: 'sifat-qalqala-natq' },
     leen: { tarif: 'sifat-leen-tarif', natq: 'sifat-leen-natq' },
     inhiraf: { tarif: 'sifat-inhiraf-tarif', natq: 'sifat-inhiraf-natq' },
+    tafashshi: { tarif: 'sifat-tafashshi-tarif', natq: 'sifat-tafashshi-natq' },
+    istitala: { tarif: 'sifat-istitala-tarif', natq: 'sifat-istitala-natq' },
+    ghunna: { tarif: 'sifat-ghunna-tarif', natq: 'sifat-ghunna-natq' },
 };
 
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
