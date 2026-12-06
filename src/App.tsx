@@ -1354,11 +1354,18 @@ const SIFAT_ANAT: Record<string, string[]> = {
 
 // بنود إضافية تحت الصفة: عنوان + صورة. مكان الشرح مسيب فاضي لحد ما يجي من كلام الشيخ.
 // صفحات الصفات اللي ليها مقطعين: تعريف الصفة الأول، وبعده نطقها.
-const SIFAT_REC: Record<string, { tarif: string; natq: string }> = {
+const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
     hams: { tarif: 'sifat-hams-tarif', natq: 'sifat-hams-natq' },
     jahr: { tarif: 'sifat-jahr-tarif', natq: 'sifat-jahr-natq' },
     shidda: { tarif: 'sifat-shidda-tarif', natq: 'sifat-shidda-natq' },
+    rakhawa: { tarif: 'sifat-rakhawa-tarif', natq: 'sifat-rakhawa-natq' },
     bayniyya: { tarif: 'sifat-bayniyya-tarif', natq: 'sifat-bayniyya-natq' },
+    istila: { tarif: 'sifat-istila-tarif', natq: 'sifat-istila-natq' },
+    istifal: { tarif: 'sifat-istifal-tarif', natq: 'sifat-istifal-natq' },
+    itbaq: { tarif: 'sifat-itbaq-tarif', natq: 'sifat-itbaq-natq' },
+    infitah: { tarif: 'sifat-infitah-tarif', natq: 'sifat-infitah-natq' },
+    idhlaq: { tarif: 'sifat-idhlaq-tarif', natq: 'sifat-idhlaq-natq' },
+    ismat: { tarif: 'sifat-ismat-tarif' },
 };
 
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
@@ -1977,12 +1984,14 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                             <ClipAudio id={SIFAT_REC[letter.id].tarif} label={`تعريف ${letter.name}`} />
                         </div>
                     </div>
-                    <div className="mk-rec-item">
-                        <span className="mk-rec-cap">نطق</span>
-                        <div dir="ltr" className="mk-audio">
-                            <ClipAudio id={SIFAT_REC[letter.id].natq} label={`نطق ${letter.name}`} />
+                    {SIFAT_REC[letter.id].natq ? (
+                        <div className="mk-rec-item">
+                            <span className="mk-rec-cap">نطق</span>
+                            <div dir="ltr" className="mk-audio">
+                                <ClipAudio id={SIFAT_REC[letter.id].natq as string} label={`نطق ${letter.name}`} />
+                            </div>
                         </div>
-                    </div>
+                    ) : null}
                 </div>
             ) : (
                 <div dir="ltr" className="mk-audio">
