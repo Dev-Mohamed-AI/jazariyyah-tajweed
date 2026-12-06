@@ -1979,16 +1979,16 @@ function LetterBlock({ letter, plate, onLetterPage }: { letter: Letter; plate?: 
                 <div className="mk-rec">
                     <div className="mk-track-label">تسجيل الشيخ</div>
                     <div className="mk-rec-item">
-                        <span className="mk-rec-cap">تعريف</span>
+                        <span className="mk-rec-cap">التعريف</span>
                         <div dir="ltr" className="mk-audio">
-                            <ClipAudio id={SIFAT_REC[letter.id].tarif} label={`تعريف ${letter.name}`} />
+                            <ClipAudio id={SIFAT_REC[letter.id].tarif} label={`التعريف: ${letter.name}`} />
                         </div>
                     </div>
                     {SIFAT_REC[letter.id].natq ? (
                         <div className="mk-rec-item">
-                            <span className="mk-rec-cap">نطق</span>
+                            <span className="mk-rec-cap">مثال للنطق</span>
                             <div dir="ltr" className="mk-audio">
-                                <ClipAudio id={SIFAT_REC[letter.id].natq as string} label={`نطق ${letter.name}`} />
+                                <ClipAudio id={SIFAT_REC[letter.id].natq as string} label={`مثال للنطق: ${letter.name}`} />
                             </div>
                         </div>
                     ) : null}
