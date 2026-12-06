@@ -1379,12 +1379,12 @@ const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string; audio?: string }[]> = {
     qalqala: [{ title: 'مراتب القلقلة', img: './images/sifat-qalqala-maratib.jpg', alt: 'مراتب القلقلة' }],
     ghunna: [
-        { title: 'تعريف مراتب الغنة', img: './images/maratib-ghunna-full.png', alt: 'لوحة مراتب الغنة كاملة', audio: 'maratib-ghunna-tarif' },
-        { title: '١- أكمل ما تكون', img: './images/maratib-ghunna-1.png', alt: 'المرتبة الأولى: أكمل ما تكون', audio: 'maratib-ghunna-1' },
-        { title: '٢- كاملة', img: './images/maratib-ghunna-2.png', alt: 'المرتبة الثانية: كاملة', audio: 'maratib-ghunna-2' },
-        { title: '٣- ناقصة', img: './images/maratib-ghunna-3.png', alt: 'المرتبة الثالثة: ناقصة', audio: 'maratib-ghunna-3' },
-        { title: '٤- أنقص ما تكون', img: './images/maratib-ghunna-4.png', alt: 'المرتبة الرابعة: أنقص ما تكون', audio: 'maratib-ghunna-4' },
-        { title: 'تنبيه: التناسب بين أزمنة الغنن', img: './images/maratib-ghunna-tanbih.png', alt: 'تنبيه: التناسب بين أزمنة الغنن', audio: 'maratib-ghunna-tanbih' },
+        { title: 'تعريف مراتب الغنة', img: './images/maratib-ghunna-full.png?v=26', alt: 'لوحة مراتب الغنة كاملة', audio: 'maratib-ghunna-tarif' },
+        { title: '١- أكمل ما تكون', img: './images/maratib-ghunna-1.png?v=26', alt: 'المرتبة الأولى: أكمل ما تكون', audio: 'maratib-ghunna-1' },
+        { title: '٢- كاملة', img: './images/maratib-ghunna-2.png?v=26', alt: 'المرتبة الثانية: كاملة', audio: 'maratib-ghunna-2' },
+        { title: '٣- ناقصة', img: './images/maratib-ghunna-3.png?v=26', alt: 'المرتبة الثالثة: ناقصة', audio: 'maratib-ghunna-3' },
+        { title: '٤- أنقص ما تكون', img: './images/maratib-ghunna-4.png?v=26', alt: 'المرتبة الرابعة: أنقص ما تكون', audio: 'maratib-ghunna-4' },
+        { title: 'تنبيه: التناسب بين أزمنة الغنن', img: './images/maratib-ghunna-tanbih.png?v=26', alt: 'تنبيه: التناسب بين أزمنة الغنن', audio: 'maratib-ghunna-tanbih' },
     ],
 };
 
