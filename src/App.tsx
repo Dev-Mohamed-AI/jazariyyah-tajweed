@@ -1040,8 +1040,8 @@ function ClipAudio({ id, label }: { id: string; label: string }) {
         <div className="mk-player" dir="ltr">
             <audio
                 ref={audioRef}
-                preload="none"
-                src={armed ? url : undefined}
+                preload="metadata"
+                src={url}
                 aria-label={label}
                 onPlay={() => { const a = audioRef.current; if (a) stopOthers(a); setPlaying(true); setLoading(false); }}
                 onPause={() => setPlaying(false)}
@@ -1193,9 +1193,9 @@ function buildLetterSifat(): Record<string, string[]> {
 const LETTER_SIFAT: Record<string, string[]> = buildLetterSifat();
 // ترتيب بنود الصفات للتنقل بينها (المتضادة ثم التي لا ضد لها).
 const SIFAT_GROUP = groups.filter((g) => g.id === 'sifat')[0];
-const SIFAT_ORDER: string[] = SIFAT_GROUP
+const SIFAT_ORDER: string[] = (SIFAT_GROUP
     ? SIFAT_GROUP.subs.reduce((acc: string[], sub) => acc.concat(sub.letters.map((l) => l.id)), [] as string[])
-    : [];
+    : []).concat(['ghunna']); // الغنة صفحتها في مجموعة الخيشوم، بس مكانها في شريط الصفات بعد الاستطالة
 // الصفات المتضادة: كل ضدين في بلوك واحد (والبينية مع الشدة والرخاوة زي ما جاءت في المتن).
 // جداول الصفات كما وردت في شرائح الشيخ أيمن سويد (نص الشريحة حرفيًا).
 const SIFAT_TABLES: Record<string, string[][]> = {
@@ -1373,6 +1373,7 @@ const SIFAT_REC: Record<string, { tarif: string; natq?: string }> = {
     tafashshi: { tarif: 'sifat-tafashshi-tarif', natq: 'sifat-tafashshi-natq' },
     istitala: { tarif: 'sifat-istitala-tarif', natq: 'sifat-istitala-natq' },
     ghunna: { tarif: 'sifat-ghunna-tarif', natq: 'sifat-ghunna-natq' },
+    takreer: { tarif: 'sifat-takreer-tarif', natq: 'sifat-takreer-natq' },
 };
 
 const SIFAT_SECTION: Record<string, { title: string; img?: string; alt?: string }[]> = {
