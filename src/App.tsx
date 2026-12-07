@@ -1683,7 +1683,7 @@ function MakharijHome() {
             <ul className="mk-tc-grid">
                 {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
                     <li key={g.id}>
-                        <a className="mk-tc-card" href={g.id === 'jawf' ? '#makhraj-jawf' : '#train-' + g.id}>
+                        <a className="mk-tc-card" href={g.id === 'jawf' || g.id === 'shafatain' ? '#makhraj-' + g.id : '#train-' + g.id}>
                             <span className="mk-tc-card-title">{g.title}</span>
                             <span className="mk-tc-card-meta">{lettersLabel(groupLetterCount(g))} · {partsLabel(g.subs.length)}</span>
                         </a>
@@ -1772,13 +1772,10 @@ MAKHRAJ_ORDER.forEach((pid) => { const c = MAKHRAJ_SUB_PAGES[pid]; const ls: str
 const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
-const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh',
+const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-tarif', ra: 'makhraj-ra-tarif', fa: 'makhraj-fa-tarif', dal: 'makhraj-tdt-tarif', taa: 'makhraj-tdt-tarif', ta: 'makhraj-tdt-tarif',
     nun: 'makhraj-nun-tarif', lam: 'makhraj-lam-tarif2', saad: 'makhraj-saad-tarif', zha: 'makhraj-zdth-tarif', dhal: 'makhraj-zdth-tarif', tha: 'makhraj-zdth-tarif',
     waw2: 'makhraj-wbm-tarif', mim: 'makhraj-wbm-tarif', ba: 'makhraj-wbm-tarif' };
-const LETTER_TARIF: Record<string, { id: string; start?: number }> = {
-    daad: { id: 'makhraj-daad-tarif', start: 7 }, ra: { id: 'makhraj-ra-tarif' }, fa: { id: 'makhraj-fa-tarif' },
-    dal: { id: 'makhraj-tdt-tarif' }, taa: { id: 'makhraj-tdt-tarif' }, ta: { id: 'makhraj-tdt-tarif' },
-};
+const LETTER_SHARH_START: Record<string, number> = { daad: 7 };
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal', dal: 'letter-dal-taa-mithal', taa: 'letter-dal-taa-mithal', ta: 'letter-ta-mithal' };
 // حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
 const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true, dal: true, taa: true, ta: true };
@@ -2213,18 +2210,14 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                 <h3 className="mk-lpage-h">شرح كيفية خروج الحرف</h3>
                 <div dir="ltr" className="mk-audio">
                     {LETTER_SHARH[letter.id] ? (
-                        <ClipAudio id={LETTER_SHARH[letter.id]} label="شرح كيفية خروج الحرف" />
+                        <ClipAudio id={LETTER_SHARH[letter.id]} label="شرح كيفية خروج الحرف" startAt={LETTER_SHARH_START[letter.id]} />
                     ) : (
                         <button type="button" className="mk-play" disabled aria-label="شرح كيفية خروج الحرف">
                             <span className="mk-play-label">استمع</span>
                         </button>
                     )}
                 </div>
-                {LETTER_TARIF[letter.id] ? (
-                    <div dir="ltr" className="mk-audio">
-                        <ClipAudio id={LETTER_TARIF[letter.id].id} label="تعريف المخرج" startAt={LETTER_TARIF[letter.id].start} />
-                    </div>
-                ) : null}
+
             </div>
             <div className="mk-lpage-sec" id={'start-' + letter.id}>
                 <h3 className="mk-lpage-h">تدريب على نطق الحرف</h3>
