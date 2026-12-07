@@ -1781,6 +1781,12 @@ const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true, d
 // تنبيهات الحرف: تسجيل لكل تنبيه وعنوانه فوقه. الخانة مش بتظهر خالص لو الحرف مالوش تنبيهات.
 type Tanbih = { title: string; clip: string };
 const TANBIHAT: Record<string, Tanbih[]> = {
+    waw: [
+        { title: 'تنبيه: التفريق بين الواو المدّية والواو غير المدّية سببه الخليل بن أحمد', clip: 'letter-waw-tanbih-1' },
+    ],
+    waw2: [
+        { title: 'تنبيه: التفريق بين الواو المدّية والواو غير المدّية سببه الخليل بن أحمد', clip: 'letter-waw-tanbih-1' },
+    ],
     saad: [
         { title: 'تنبيه: الصور الخاطئة في كتب بعض المعاصرين', clip: 'sad-tanbih-1' },
         { title: 'تنبيه: عيب إعمال الشفتين في نطق الصاد', clip: 'sad-tanbih-2' },
