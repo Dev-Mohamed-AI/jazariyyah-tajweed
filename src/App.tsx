@@ -1724,19 +1724,19 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
         { title: 'أقصى اللسان مع ما يحاذيه من الحنك اللحمي والعظمي معًا', letters: ['kaf'] },
     ] },
     'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: ['daad', 'lam'], sections: [
-        { title: 'حافة اللسان مع ما يضغط عليها من الأضراس العليا', letters: ['daad'], clips: [{ id: 'makhraj-daad-tarif', start: 7 }] },
-        { title: 'أدنى حافة اللسان إلى منتهاها مع ما يحاذيها من اللثة العليا', letters: ['lam'], clips: [{ id: 'makhraj-lam-tarif2' }] },
+        { title: 'حافة اللسان مع ما يضغط عليها من الأضراس العليا', letters: ['daad'] },
+        { title: 'أدنى حافة اللسان إلى منتهاها مع ما يحاذيها من اللثة العليا', letters: ['lam'] },
     ] },
     'lisan-taraf': { title: 'طرف اللسان', group: 'lisan', letters: ['nun', 'ra', 'ta', 'dal', 'taa', 'saad', 'zay', 'seen', 'zha', 'dhal', 'tha'], sections: [
-        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أدخل قليلًا من مخرج النون)', letters: ['nun'], clips: [{ id: 'makhraj-nun-tarif' }] },
-        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أقرب إلى ظهر اللسان قليلًا من مخرج النون)', letters: ['ra'], clips: [{ id: 'makhraj-ra-tarif' }] },
-        { title: 'طرف اللسان مع أصول الثنايا العليا', letters: ['ta', 'dal', 'taa'], clips: [{ id: 'makhraj-tdt-tarif' }] },
-        { title: 'طرف اللسان مع ما بين الثنايا العليا والسفلى (حروف الصفير)', letters: ['saad', 'zay', 'seen'], clips: [{ id: 'makhraj-saad-tarif' }] },
-        { title: 'طرف اللسان مع أطراف الثنايا العليا (الحروف اللثوية)', letters: ['zha', 'dhal', 'tha'], clips: [{ id: 'makhraj-zdth-tarif' }] },
+        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أدخل قليلًا من مخرج النون)', letters: ['nun'] },
+        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أقرب إلى ظهر اللسان قليلًا من مخرج النون)', letters: ['ra'] },
+        { title: 'طرف اللسان مع أصول الثنايا العليا', letters: ['ta', 'dal', 'taa'] },
+        { title: 'طرف اللسان مع ما بين الثنايا العليا والسفلى (حروف الصفير)', letters: ['saad', 'zay', 'seen'] },
+        { title: 'طرف اللسان مع أطراف الثنايا العليا (الحروف اللثوية)', letters: ['zha', 'dhal', 'tha'] },
     ] },
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: ['fa', 'waw2', 'mim', 'ba'], sections: [
-        { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', letters: ['fa'], clips: [{ id: 'makhraj-fa-tarif' }] },
-        { title: 'الشفتان معًا: بانضمامهما معًا مع بقاء فرجة للهواء عند الواو غير المدية', letters: ['waw2', 'mim', 'ba'], clips: [{ id: 'makhraj-wbm-tarif' }] },
+        { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', letters: ['fa'] },
+        { title: 'الشفتان معًا: بانضمامهما معًا مع بقاء فرجة للهواء عند الواو غير المدية', letters: ['waw2', 'mim', 'ba'] },
     ] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }], sections: [
         { title: 'وسط اللسان مع ما يحاذيه من الحنك الأعلى', letters: ['jeem', 'sheen', 'ya'] },
@@ -1772,7 +1772,13 @@ MAKHRAJ_ORDER.forEach((pid) => { const c = MAKHRAJ_SUB_PAGES[pid]; const ls: str
 const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
-const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh' };
+const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-mithal', ra: 'letter-ra-sharh', fa: 'letter-fa-sharh', dal: 'letter-dal-taa-sharh', taa: 'letter-dal-taa-sharh', ta: 'letter-ta-sharh',
+    nun: 'makhraj-nun-tarif', lam: 'makhraj-lam-tarif2', saad: 'makhraj-saad-tarif', zha: 'makhraj-zdth-tarif', dhal: 'makhraj-zdth-tarif', tha: 'makhraj-zdth-tarif',
+    waw2: 'makhraj-wbm-tarif', mim: 'makhraj-wbm-tarif', ba: 'makhraj-wbm-tarif' };
+const LETTER_TARIF: Record<string, { id: string; start?: number }> = {
+    daad: { id: 'makhraj-daad-tarif', start: 7 }, ra: { id: 'makhraj-ra-tarif' }, fa: { id: 'makhraj-fa-tarif' },
+    dal: { id: 'makhraj-tdt-tarif' }, taa: { id: 'makhraj-tdt-tarif' }, ta: { id: 'makhraj-tdt-tarif' },
+};
 const LETTER_EXAMPLE: Record<string, string> = { lam: 'makhraj-lam-mithal', ra: 'letter-ra-mithal', nun: 'letter-nun-mithal', fa: 'letter-fa-mithal', dal: 'letter-dal-taa-mithal', taa: 'letter-dal-taa-mithal', ta: 'letter-ta-mithal' };
 // حروف شرحها الطويل ومثالها جاهزين: صف «استماع للشيخ» يتشال من جدول المقارنة.
 const HIDE_SHEIKH: Record<string, boolean> = { daad: true, ra: true, fa: true, dal: true, taa: true, ta: true };
@@ -2202,6 +2208,11 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                         </button>
                     )}
                 </div>
+                {LETTER_TARIF[letter.id] ? (
+                    <div dir="ltr" className="mk-audio">
+                        <ClipAudio id={LETTER_TARIF[letter.id].id} label="تعريف المخرج" startAt={LETTER_TARIF[letter.id].start} />
+                    </div>
+                ) : null}
             </div>
             <div className="mk-lpage-sec" id={'start-' + letter.id}>
                 <h3 className="mk-lpage-h">تدريب على نطق الحرف</h3>
