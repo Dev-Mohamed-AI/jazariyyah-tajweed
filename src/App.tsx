@@ -132,45 +132,21 @@ const groupsRaw: MakhrajGroup[] = [
             },
                         {
                 id: 'lisan-taraf',
-                title: 'طرف اللسان: النون والراء',
+                title: 'طرف اللسان',
                 letters: [
                     { id: 'nun', glyph: 'ن', name: 'النون', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ', part: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ', note: 'النون تخرج من طرف اللسان مع ما يحاذيه من اللثة تحت مخرج اللام بقليل، ويصاحبها غنة من الخيشوم؛ والنون نصفان: نصف مكمل وهو الجزء الفموي أو اللساني، ونصف مكمل وهو الجزء الخيشومي يعني الغنة، ومجموع هذين الجزئين يشكل حرف النون.', img: [lisanNun], alt: 'لوحة الدرس: مخرج النون من طرف اللسان', episode: 9 },
                     { id: 'ra', glyph: 'ر', name: 'الراء', verse: 'وَالنُّونُ مِنْ طَرَفِهِ تَحْتُ اجْعَلُوا وَالرَّا يُدَانِيهِ لِظَهْرٍ أَدْخَلُ', part: 'وَالرَّاءَ يُدَانِيهِ لِظَهْرٍ', note: 'الراء تخرج من طرف اللسان مع ما يحاذيه من اللثة قريبًا من مخرج النون؛ وهذه الفجوة، هذه الفتحة البسيطة التي يمر منها جزء الصوت تحمي الراء من التكرير، ولولاها لانقفل المخرج تمامًا مما يؤدي إلى التكرير.', img: [lisanRa, lisanRa3], alt: 'لوحة الدرس: مخرج الراء والفجوة التي يمر منها جزء الصوت', plateCaptions: ['لوحة الراء المرققة', 'لوحة الراء المفخمة'], episode: 9 },
-                ],
-            },
-            {
-                id: 'lisan-thana',
-                title: 'الطاء والدال والتاء',
-                plate: {
-                    src: bookPages.asnan32,
-                    caption: 'صورة الأسنان (٣٢)',
-                    note: 'المواضع التي يعتمد عليها المتن في هذه الحروف الثلاثة: أصول الثنايا العليا للطاء والدال والتاء، وأطراف الثنايا العليا للظاء والذال والثاء، وأسفل الصفحة الداخلية للثنايا السفلى للصاد والسين والزاي.',
-                },
-                letters: [
                     { id: 'ta', glyph: 'ط', name: 'الطاء', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالطَّاءُ', note: 'الطاء تخرج من طرف اللسان مع أصول الثنايا العليا؛ ولاحظوا بأن طرفًا من اللسان قد أغلق المكان الأمامي للفم إغلاقًا كاملًا، وأقصى اللسان في الطاء مرتفع بخلاف الدال والتاء.', img: [tipTa], alt: 'لوحة الدرس: مخرج الطاء', episode: 10 },
                     { id: 'dal', glyph: 'د', name: 'الدال', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَالدَّالُ', note: 'الدال تخرج من طرف اللسان ومن أصول الثنايا العليا، من غير ارتفاع لأقصى اللسان؛ واللسان يقرع عند نطقه للدال المكان نفسه الذي يقرعه عند نطقه للطاء، ولكن مؤخرة اللسان يختلف شكلها.', img: [tipDal], alt: 'لوحة الدرس: مخرج الدال والتاء', episode: 10 },
                     { id: 'taa', glyph: 'ت', name: 'التاء', verse: 'وَالطَّاءُ وَالدَّالُ وَتَا مِنْهُ وَمِنْ عُلْيَا الثَّنَايَا', part: 'وَتَا', note: 'التاء تخرج من طرف اللسان ومن أصول الثنايا العليا، من غير ارتفاع لأقصى اللسان؛ وهذا المكان من الأمام هو والطاء مكان واحد، ولكن مؤخرة اللسان يختلف شكلها.', img: [tipDal], alt: 'لوحة الدرس: مخرج الدال والتاء', episode: 10 },
-                ],
-            },
-            {
-                id: 'lisan-safeer',
-                title: 'طرف اللسان مع الثنايا السفلى',
-                letters: [
                     { id: 'saad', glyph: 'ص', name: 'الصاد', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج الصاد من منتهى طرف اللسان، وإن شئت فقل رأس اللسان، مع أسفل الصفحة الداخلية للثنايا السفلى؛ والهواء ينضغط ويخرج فيجد الطريق أمامه مفتوحًا من بين الثنايا العليا والسفلى، وجزء من الصوت المحصور في الفم يصطدم أيضًا بالثنايا العليا وبمنبت الثنايا العليا، وأقصى اللسان في الصاد مرتفع.', img: [tipSaad], alt: 'لوحة الدرس: مخرج الصاد', episode: 10 },
-                    { id: 'seen', glyph: 'س', name: 'السين', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج السين والزاي هو أيضًا من منتهى طرف اللسان مع أسفل الصفحة الداخلية للثنايا السفلى، فيخرج الصوت من فوقها مارًّا بين الثنايا العليا والسفلى، وأقصى اللسان ومؤخرة اللسان لا ترتفع في السين والزاي.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
                     { id: 'zay', glyph: 'ز', name: 'الزاي', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج السين والزاي هو أيضًا من منتهى طرف اللسان مع أسفل الصفحة الداخلية للثنايا السفلى، فيخرج الصوت من فوقها مارًّا بين الثنايا العليا والسفلى، وأقصى اللسان ومؤخرة اللسان لا ترتفع في السين والزاي.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
-                ],
-            },
-            {
-                id: 'lisan-lathawiyya',
-                title: 'الظاء والذال والثاء',
-                letters: [
+                    { id: 'seen', glyph: 'س', name: 'السين', verse: 'وَالصَّفِيرُ مُسْتَكِنْ مِنْهُ وَمِنْ فَوْقِ الثَّنَايَا السُّفْلَى', part: 'وَالصَّفِيرُ مُسْتَكِنٌ', note: 'مخرج السين والزاي هو أيضًا من منتهى طرف اللسان مع أسفل الصفحة الداخلية للثنايا السفلى، فيخرج الصوت من فوقها مارًّا بين الثنايا العليا والسفلى، وأقصى اللسان ومؤخرة اللسان لا ترتفع في السين والزاي.', img: [tipSeen], alt: 'لوحة الدرس: مخرج السين والزاي', episode: 10 },
                     { id: 'zha', glyph: 'ظ', name: 'الظاء', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالظَّاءُ', note: 'الظاء تخرج من طرف اللسان مع أطراف الثنايا العليا؛ واللسان قد وضع منتهى الطرف على منتهى أطراف الثنايا العليا، الطرف على الطرف. وأقصى اللسان عند نطق الظاء مرتفع، ويرجع لسان المزمار قليلًا.', img: [tipZha], alt: 'لوحة الدرس: مخرج الظاء', episode: 10 },
                     { id: 'dhal', glyph: 'ذ', name: 'الذال', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَالذَّالُ', note: 'الذال تخرج من طرف اللسان مع أطراف الثنايا العليا؛ وعلى القارئ أن يضع طرف لسانه على طرف أسنانه الأمامية وهي الثنايا العليا، ولكن مؤخرة اللسان لا ترتفع، فليس ثمة في الذال والثاء ارتفاع لأقصى اللسان.', img: [tipDhal], alt: 'لوحة الدرس: مخرج الذال والثاء', episode: 10 },
                     { id: 'tha', glyph: 'ث', name: 'الثاء', verse: 'وَالظَّاءُ وَالذَّالُ وَثَا لِلْعُلْيَا مِنْ طَرَفَيْهِمَا', part: 'وَثَا', note: 'الثاء تخرج من طرف اللسان مع أطراف الثنايا العليا؛ وعلى القارئ أن يضع طرف لسانه على طرف أسنانه الأمامية وهي الثنايا العليا، ولكن مؤخرة اللسان لا ترتفع، فليس ثمة في الذال والثاء ارتفاع لأقصى اللسان.', img: [tipDhal], alt: 'لوحة الدرس: مخرج الذال والثاء', episode: 10 },
                 ],
-            },
-        ],
+            },],
     },
     {
         id: 'shafatain',
@@ -1747,32 +1723,49 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
         { title: 'أقصى اللسان مع ما يحاذيه من الحنك اللحمي', letters: ['qaf'] },
         { title: 'أقصى اللسان مع ما يحاذيه من الحنك اللحمي والعظمي معًا', letters: ['kaf'] },
     ] },
-    'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'], listAtEnd: true },
-    'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
-    'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
-    'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
+    'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: ['daad', 'lam'], sections: [
+        { title: 'حافة اللسان مع ما يضغط عليها من الأضراس العليا', letters: ['daad'], clips: [{ id: 'makhraj-daad-tarif', start: 7 }] },
+        { title: 'أدنى حافة اللسان إلى منتهاها مع ما يحاذيها من اللثة العليا', letters: ['lam'], clips: [{ id: 'makhraj-lam-tarif2' }] },
+    ] },
+    'lisan-taraf': { title: 'طرف اللسان', group: 'lisan', letters: ['nun', 'ra', 'ta', 'dal', 'taa', 'saad', 'zay', 'seen', 'zha', 'dhal', 'tha'], sections: [
+        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أدخل قليلًا من مخرج النون)', letters: ['nun'], clips: [{ id: 'makhraj-nun-tarif' }] },
+        { title: 'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا (أقرب إلى ظهر اللسان قليلًا من مخرج النون)', letters: ['ra'], clips: [{ id: 'makhraj-ra-tarif' }] },
+        { title: 'طرف اللسان مع أصول الثنايا العليا', letters: ['ta', 'dal', 'taa'], clips: [{ id: 'makhraj-tdt-tarif' }] },
+        { title: 'طرف اللسان مع ما بين الثنايا العليا والسفلى (حروف الصفير)', letters: ['saad', 'zay', 'seen'], clips: [{ id: 'makhraj-saad-tarif' }] },
+        { title: 'طرف اللسان مع أطراف الثنايا العليا (الحروف اللثوية)', letters: ['zha', 'dhal', 'tha'], clips: [{ id: 'makhraj-zdth-tarif' }] },
+    ] },
+    'shafatain': { title: 'الشفتان', group: 'shafatain', letters: ['fa', 'waw2', 'mim', 'ba'], sections: [
+        { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', letters: ['fa'], clips: [{ id: 'makhraj-fa-tarif' }] },
+        { title: 'الشفتان معًا: بانضمامهما معًا مع بقاء فرجة للهواء عند الواو غير المدية', letters: ['waw2', 'mim', 'ba'], clips: [{ id: 'makhraj-wbm-tarif' }] },
+    ] },
+    'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }], sections: [
+        { title: 'وسط اللسان مع ما يحاذيه من الحنك الأعلى', letters: ['jeem', 'sheen', 'ya'] },
+    ] },
     'daad': { title: 'الضاد', group: 'lisan', ep: 'حافة اللسان', letters: ['daad'], tarif: 'makhraj-daad-tarif', tarifStart: 7 },
     'lam': { title: 'اللام', group: 'lisan', ep: 'حافة اللسان', letters: ['lam'], tarif: 'makhraj-lam-tarif2' },
     'nun': { title: 'النون', group: 'lisan', ep: 'طرف اللسان', letters: ['nun'], tarif: 'makhraj-nun-tarif' },
     'ra': { title: 'الراء', group: 'lisan', ep: 'طرف اللسان', letters: ['ra'], tarif: 'makhraj-ra-tarif' },
-    'tdt': { title: 'الطاء والدال والتاء', group: 'lisan', ep: 'طرف اللسان مع أصول الثنايا', letters: ['ta', 'dal', 'taa'], tarif: 'makhraj-tdt-tarif', lead: [{ src: bookPages.tdtComparePlate, caption: 'مقارنة بين الطاء والدال والتاء' }] },
-    'safeer': { title: 'طرف اللسان مع الثنايا السفلى', group: 'lisan', letters: [], children: ['saad', 'seen', 'zay'] },
     'saad': { title: 'الصاد', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['saad'], tarif: 'makhraj-saad-tarif' },
     'seen': { title: 'السين', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['seen'] },
     'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
-    'zdth': { title: 'الظاء والذال والثاء', group: 'lisan', ep: 'الحروف اللثوية', letters: ['zha', 'dhal', 'tha'], tarif: 'makhraj-zdth-tarif', lead: [{ src: bookPages.zdthComparePlate, caption: 'مقارنة بين الظاء والذال والثاء' }] },
     'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif' },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'], tarif: 'makhraj-wbm-tarif' },
     'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
-const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'tdt', 'safeer', 'zdth', 'shafatain', 'khaishoum'];
+const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'shafatain', 'khaishoum'];
+const MAKHRAJ_REDIRECT: Record<string, string> = {
+    tdt: 'lisan-taraf', safeer: 'lisan-taraf', zdth: 'lisan-taraf',
+    nun: 'lisan-taraf', ra: 'lisan-taraf',
+    daad: 'lisan-hafa', lam: 'lisan-hafa',
+    fa: 'shafatain', wbm: 'shafatain',
+};
 const PARENT_OF: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { (MAKHRAJ_SUB_PAGES[id].children || []).forEach((c) => { PARENT_OF[c] = id; }); });
 // أي مستوى فرعي في صفحة الباب يفتح أي صفحات مخارج.
 const SUB_TO_MAKHRAJ: Record<string, string[]> = {
     'jawf-main': ['jawf'], 'halq-aqsa': ['halq-aqsa'], 'halq-wasat': ['halq-wasat'], 'halq-adna': ['halq-adna'],
     'lisan-aqsa': ['lisan-aqsa'], 'lisan-wasat': ['lisan-wasat'], 'lisan-hafa': ['lisan-hafa'], 'lisan-taraf': ['lisan-taraf'],
-    'lisan-thana': ['tdt'], 'lisan-safeer': ['safeer'], 'lisan-lathawiyya': ['zdth'], 'shafa-main': ['shafatain'], 'khaishoum-main': ['khaishoum'],
+    'lisan-thana': ['lisan-taraf'], 'lisan-safeer': ['lisan-taraf'], 'lisan-lathawiyya': ['lisan-taraf'], 'shafa-main': ['shafatain'], 'khaishoum-main': ['khaishoum'],
 };
 const LETTER_PAGE: Record<string, string> = {};
 MAKHRAJ_ORDER.forEach((pid) => { const c = MAKHRAJ_SUB_PAGES[pid]; const ls: string[] = c.children ? c.children.reduce((a: string[], k) => a.concat(MAKHRAJ_SUB_PAGES[k].letters), [] as string[]) : c.letters; ls.forEach((l) => { LETTER_PAGE[l] = pid; }); });
@@ -2829,6 +2822,7 @@ export function App() {
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
     const mm = /^#makhraj-([a-z-]+)$/.exec(hash);
+    if (mm && MAKHRAJ_REDIRECT[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + MAKHRAJ_REDIRECT[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
     if (mm && PARENT_OF[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + PARENT_OF[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
     if (mm) return shell(<MakhrajSubPage subId={mm[1]} />);
     if (hash === '#train-makharij') return shell(<MakharijHome />);
