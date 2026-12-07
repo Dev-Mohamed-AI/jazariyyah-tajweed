@@ -158,9 +158,9 @@ const groupsRaw: MakhrajGroup[] = [
                 title: 'الشفتان',
                 letters: [
                     { id: 'fa', glyph: 'ف', name: 'الفاء', verse: 'وَمِنْ بَطْنِ الشَّفَهْ فَالْفَا مَعَ اطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', part: 'فَالْفَا مَعَ أَطْرَافِ الثَّنَايَا الْمُشْرِفَهْ', note: 'من باطن الشفة السفلى مع أطراف الثنايا العليا.', img: [shafaFa], alt: 'لوحة الدرس: مخرج الفاء', episode: 10 },
-                    { id: 'waw2', glyph: 'و', name: 'الواو غير المدّية', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'الْوَاوُ', note: 'بانضمام الشفتين إلى الأمام، مع ارتفاع أقصى اللسان من غير تقعر لوسطه.', img: [shafaWaw], alt: 'لوحة الدرس: مخرج الواو غير المدية', episode: 10 },
-                    { id: 'ba', glyph: 'ب', name: 'الباء', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'بَاءُ', note: 'بانطباق الشفتين على بعضهما.', img: [shafaBa], alt: 'لوحة الدرس: مخرج الباء', episode: 10 },
-                    { id: 'mim', glyph: 'م', name: 'الميم', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'مِيمْ', note: 'بانطباق الشفتين، ويصاحبها غنة من الخيشوم.', img: [shafaMim2], alt: 'لوحة الدرس: مخرج الميم والغنة المصاحبة لها', episode: 10 },
+                    { id: 'waw2', glyph: 'و', name: 'الواو غير المدّية', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'الْوَاوُ', note: 'بانضمام الشفتين إلى الأمام (مع بقاء فرجة يمر منها الصوت)، مع ارتفاع أقصى اللسان من غير تقعر لوسطه.', img: [shafaWaw], alt: 'لوحة الدرس: مخرج الواو غير المدية', episode: 10 },
+                    { id: 'ba', glyph: 'ب', name: 'الباء', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'بَاءُ', note: 'بانطباق الشفتين على بعضهما انطباقًا قويًا.', img: [shafaBa], alt: 'لوحة الدرس: مخرج الباء', episode: 10 },
+                    { id: 'mim', glyph: 'م', name: 'الميم', verse: 'لِلشَّفَتَيْنِ الْوَاوُ بَاءٌ مِيمُ', part: 'مِيمْ', note: 'بانطباق الشفتين على بعضهما انطباقًا خفيفًا، ويصاحبها غنة من الخيشوم.', img: [shafaMim2], alt: 'لوحة الدرس: مخرج الميم والغنة المصاحبة لها', episode: 10 },
                 ],
             },
         ],
@@ -1711,7 +1711,7 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
 type MakhrajCfg = {
-    sections?: { title: string; letters: string[]; clips?: { id: string; start?: number }[] }[];
+    sections?: { title: string; letters: string[]; notes?: Record<string, string>; clips?: { id: string; start?: number }[] }[];
     listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
@@ -1734,9 +1734,13 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
         { title: 'طرف اللسان مع ما بين الثنايا العليا والسفلى (حروف الصفير)', letters: ['saad', 'zay', 'seen'] },
         { title: 'طرف اللسان مع أطراف الثنايا العليا (الحروف اللثوية)', letters: ['zha', 'dhal', 'tha'] },
     ] },
-    'shafatain': { title: 'الشفتان', group: 'shafatain', letters: ['fa', 'waw2', 'mim', 'ba'], sections: [
+    'shafatain': { title: 'الشفتان', group: 'shafatain', letters: ['fa', 'waw2', 'ba', 'mim'], sections: [
         { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', letters: ['fa'] },
-        { title: 'الشفتان معًا: بانضمامهما معًا مع بقاء فرجة للهواء عند الواو غير المدية', letters: ['waw2', 'mim', 'ba'] },
+        { title: 'بانضمام الشفتين إلى الأمام (مع بقاء فرجة يمر منها الصوت)', letters: ['waw2'] },
+        { title: 'بانطباق الشفتين على بعضهما', letters: ['ba', 'mim'], notes: {
+            ba: 'بانطباق الشفتين على بعضهما انطباقًا قويًا',
+            mim: 'بانطباق الشفتين على بعضهما انطباقًا خفيفًا',
+        } },
     ] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }], sections: [
         { title: 'وسط اللسان مع ما يحاذيه من الحنك الأعلى', letters: ['jeem', 'sheen', 'ya'] },
@@ -1902,6 +1906,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                                         <li key={id}>
                                             <a className="mk-tc-card" href={(LETTER_SIFAT[id] ? '#letter-' : '#i-') + id}>
                                                 <span className="mk-tc-card-title">{it.letter.name}</span>
+                                                {sec.notes && sec.notes[id] ? <span className="mk-tc-card-meta">{sec.notes[id]}</span> : null}
                                             </a>
                                         </li>
                                     );
