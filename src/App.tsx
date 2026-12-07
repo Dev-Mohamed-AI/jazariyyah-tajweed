@@ -1836,6 +1836,30 @@ function MakhrajClip({ tarif, tarifStart }: { tarif?: string; tarifStart?: numbe
     );
 }
 
+function MakhrajGroupBar({ groupId }: { groupId: string }) {
+    const gi = MAKHRAJ_GROUPS.indexOf(groupId);
+    if (gi < 0) return null;
+    const href = (id: string) => (id === 'jawf' || id === 'shafatain') ? '#makhraj-' + id : '#train-' + id;
+    const prev = groups.filter((x) => x.id === MAKHRAJ_GROUPS[(gi - 1 + MAKHRAJ_GROUPS.length) % MAKHRAJ_GROUPS.length])[0];
+    const next = groups.filter((x) => x.id === MAKHRAJ_GROUPS[(gi + 1) % MAKHRAJ_GROUPS.length])[0];
+    return (
+        <nav className="mk-lpage-bar" aria-label="التنقل بين المخارج">
+            {prev ? (
+                <a className="mk-bar-btn" href={href(prev.id)}>
+                    <span className="mk-bar-k">السابق</span>
+                    <span className="mk-bar-n">{prev.title}</span>
+                </a>
+            ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+            {next ? (
+                <a className="mk-bar-btn" href={href(next.id)}>
+                    <span className="mk-bar-k">التالي</span>
+                    <span className="mk-bar-n">{next.title}</span>
+                </a>
+            ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
+        </nav>
+    );
+}
+
 function MakhrajSubPage({ subId }: { subId: string }) {
     const cfg = MAKHRAJ_SUB_PAGES[subId];
     if (!cfg) return <Caption>المخرج غير موجود.</Caption>;
@@ -1954,6 +1978,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </ul>
                 </div>
             ) : null}
+            {MAKHRAJ_GROUPS.indexOf(subId) !== -1 ? <MakhrajGroupBar groupId={subId} /> : (
             <nav className="mk-lpage-bar" aria-label="التنقل بين المخارج">
                 {prevP ? (
                     <a className="mk-bar-btn" href={'#makhraj-' + MAKHRAJ_ORDER[mi - 1]}>
@@ -1968,6 +1993,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
             </nav>
+            )}
         </div>
     );
 }
@@ -2072,6 +2098,7 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                     </ul>
                 </div>
             ))}
+            {isMakhraj ? <MakhrajGroupBar groupId={g.id} /> : null}
         </div>
     );
 }
