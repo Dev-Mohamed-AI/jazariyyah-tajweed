@@ -1996,7 +1996,19 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                     <div className="mk-plate-src">{BOOK_SOURCE}</div>
                 </>
             ) : null}
-            {g.subs.map((sub) => (
+            {isMakhraj ? (
+                <div className="mk-lpage-sec">
+                    <ul className="mk-tc-grid">
+                        {Array.from(new Set(g.subs.reduce((acc: string[], sub) => acc.concat(SUB_TO_MAKHRAJ[sub.id] || []), [] as string[]))).map((pid) => (
+                            <li key={pid}>
+                                <a className="mk-tc-card" href={'#makhraj-' + pid}>
+                                    <span className="mk-tc-card-title">{MAKHRAJ_SUB_PAGES[pid].title}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ) : g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
                     <h3 className={'mk-lpage-h' + (g.id === 'sifat' ? ' is-big' : '')}>{SUB_TO_MAKHRAJ[sub.id] && SUB_TO_MAKHRAJ[sub.id].length === 1 ? <a className="mk-sub-link" href={'#makhraj-' + SUB_TO_MAKHRAJ[sub.id][0]}>{sub.title}</a> : sub.title}</h3>
                     {SUB_TO_MAKHRAJ[sub.id] && SUB_TO_MAKHRAJ[sub.id].length > 1 ? (
