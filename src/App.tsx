@@ -167,7 +167,7 @@ const groupsRaw: MakhrajGroup[] = [
     },
     {
         id: 'khaishoum',
-        title: 'الخيشوم',
+        title: 'مخرج الخيشوم',
         note: 'الغنة صوت يخرج من الخيشوم، وهي النصف المكمل للنون والميم: حرف من حيث كونها جزءًا منهما، وصفة من حيث طول زمنها وقصره.',
         subs: [
             {
@@ -1750,7 +1750,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
     'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif' },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'], tarif: 'makhraj-wbm-tarif' },
-    'khaishoum': { title: 'الخيشوم والغنة', group: 'khaishoum', letters: ['ghunna'], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
+    'khaishoum': { title: 'مخرج الخيشوم', group: 'khaishoum', letters: [], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
 };
 const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'shafatain', 'khaishoum'];
 const MAKHRAJ_REDIRECT: Record<string, string> = {
