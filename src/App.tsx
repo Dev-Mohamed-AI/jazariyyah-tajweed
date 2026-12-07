@@ -1734,7 +1734,8 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = { after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+type MakhrajCfg = {
+    listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
@@ -1742,7 +1743,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
     'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: ['qaf', 'kaf'] },
-    'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'] },
+    'lisan-hafa': { title: 'حافة اللسان', group: 'lisan', letters: [], children: ['daad', 'lam'], listAtEnd: true },
     'lisan-taraf': { title: 'طرف اللسان: النون والراء', group: 'lisan', letters: [], children: ['nun', 'ra'] },
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: [], children: ['fa', 'wbm'] },
     'lisan-wasat': { title: 'وسط اللسان', group: 'lisan', letters: ['jeem', 'sheen', 'ya'], tarif: 'makhraj-lisan-wasat-tarif', lead: [{ src: bookPages.lisanWasatCompare, caption: 'مقارنة بين مخارج الجيم والشين والياء' }] },
@@ -1871,7 +1872,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                             <MakhrajClip tarif={k.cfg.tarif} tarifStart={k.cfg.tarifStart} />
                             {k.cfg.after ? k.cfg.after.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                         </div>
-                        {kLetters.length ? (
+                        {kLetters.length && !cfg.listAtEnd ? (
                             <div className="mk-lpage-sec">
                                 <ul className="mk-tc-grid">
                                     {kLetters.map(({ letter }) => (
@@ -1912,7 +1913,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </div>
                 </>
             )}
-            {letters.length && !kids.length ? (
+            {letters.length && (!kids.length || cfg.listAtEnd) ? (
                 <div className="mk-lpage-sec">
                     <h3 className="mk-lpage-h">حروف المخرج</h3>
                     <ul className="mk-tc-grid">
