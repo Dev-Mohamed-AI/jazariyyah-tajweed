@@ -1710,7 +1710,7 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = {
+type MakhrajCfg = { sifatLink?: { title: string; href: string };
     sections?: { title: string; letters: string[]; notes?: Record<string, string>; clips?: { id: string; start?: number }[] }[];
     listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
@@ -1754,7 +1754,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'zay': { title: 'الزاي', group: 'lisan', ep: 'طرف اللسان مع الثنايا السفلى', letters: ['zay'] },
     'fa': { title: 'بطن الشفة السفلى مع أطراف الثنايا العليا', group: 'shafatain', ep: 'الشفتان', letters: ['fa'], tarif: 'makhraj-fa-tarif' },
     'wbm': { title: 'الواو والباء والميم', group: 'shafatain', letters: ['waw2', 'ba', 'mim'], tarif: 'makhraj-wbm-tarif' },
-    'khaishoum': { title: 'مخرج الخيشوم', group: 'khaishoum', letters: [], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }] },
+    'khaishoum': { title: 'مخرج الخيشوم', group: 'khaishoum', letters: [], lead: [{ src: bookPages.khaishoumMakhraj, caption: 'الخيشوم' }], sifatLink: { title: 'الغنة', href: '#i-ghunna' } },
 };
 const MAKHRAJ_ORDER = ['jawf', 'halq-aqsa', 'halq-wasat', 'halq-adna', 'lisan-aqsa', 'lisan-wasat', 'lisan-hafa', 'lisan-taraf', 'shafatain', 'khaishoum'];
 const MAKHRAJ_REDIRECT: Record<string, string> = {
@@ -1967,6 +1967,17 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                         <h3 className="mk-lpage-h">تعريف المخرج</h3>
                         <MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} />
                     </div>
+                    {cfg.sifatLink ? (
+                        <div className="mk-lpage-sec">
+                            <ul className="mk-tc-grid">
+                                <li>
+                                    <a className="mk-tc-card" href={cfg.sifatLink.href}>
+                                        <span className="mk-tc-card-title">{cfg.sifatLink.title}</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    ) : null}
                 </>
             )}
             {letters.length && !cfg.sections && (!kids.length || cfg.listAtEnd) ? (
@@ -2122,6 +2133,17 @@ function ItemPage({ itemId }: { itemId: string }) {
         <div className="mk-lpage">
             <a className="mk-lpage-back" href={backHref}>{backLabel}</a>
             <LetterBlock letter={hit.letter} plate={plateLabel(hit.group.id, hit.letter.name)} onLetterPage={hasLetterPage} />
+            {itemId === 'ghunna' ? (
+                <div className="mk-lpage-sec">
+                    <ul className="mk-tc-grid">
+                        <li>
+                            <a className="mk-tc-card" href="#letter-ghunna">
+                                <span className="mk-tc-card-title">تدريب صفة الغنة</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            ) : null}
             {si >= 0 ? (
                 <nav className="mk-lpage-bar" aria-label="التنقل بين الصفات">
                     {prevItem ? (
