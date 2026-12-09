@@ -745,3 +745,8 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
 
 .mk-bar-btn.is-mid { flex: 1.7 1 0; }
 .mk-bar-btn .mk-bar-n { white-space: normal; overflow: visible; text-overflow: clip; text-align: center; line-height: 1.3; }
+
+.mk-book-text { text-align: center; }
+.mk-book-block { margin: 14px auto 0; max-width: 520px; }
+.mk-book-head { font-weight: 700; font-size: 18px; line-height: 2; margin: 0; color: var(--ds-ink); }
+.mk-book-line { font-size: 17px; line-height: 2; margin: 0; color: var(--ds-ink); }

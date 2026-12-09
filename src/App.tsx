@@ -2015,6 +2015,14 @@ function MakhrajSubPage({ subId }: { subId: string }) {
     );
 }
 
+// نص كتاب «التجويد المصور» حرفيًا تحت لوحة المخرج الرئيسي. المفتاح = رقم المجموعة. اللسان والشفتان مفيهمش تعريف رئيسي في الكتاب.
+const BOOK_TJ_SOURCE = 'من كتاب «التجويد المصور»، د. أيمن رشدي سويد، الطبعة الثانية ١٤٣٢هـ، ٢٠١١م';
+const MAKHRAJ_BOOK_TEXT: Record<string, { page: string; head?: string; lines: string[] }[]> = {
+    halq: [
+        { page: 'ص ٩٧', lines: ['وفيه ثلاثةُ مخارجَ لِسِتَّةِ أحرفٍ :', '١ - أقصىٰ الحَلْقِ : مخرجُ الهمزةِ والهاء .', '٢ - وَسَطُ الحَلْقِ : مخرجُ العينِ والحاء .', '٣ - أدنىٰ الحَلْقِ : مخرجُ الغينِ والخاء .'] },
+    ],
+};
+
 function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: AssessMap; onAssess: (id: string, v: Assess) => void }) {
     const g = groups.filter((x) => x.id === groupId)[0];
     const isMakhraj = !!g && MAKHRAJ_GROUPS.indexOf(g.id) !== -1;
@@ -2023,11 +2031,23 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
         <div className="mk-tc">
             <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
             <h2 className="mk-tc-h">{g.title}</h2>
-            {g.note ? <p className="mk-tc-lead">{g.note}</p> : null}
+            {g.note && !isMakhraj ? <p className="mk-tc-lead">{g.note}</p> : null}
             {isMakhraj ? (
                 <>
                     <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
-                    <div className="mk-plate-src">{BOOK_SOURCE}</div>
+                    <div className="mk-plate-src">{BOOK_TJ_SOURCE}، ص ٥</div>
+                    {MAKHRAJ_BOOK_TEXT[g.id] ? (
+                        <div className="mk-lpage-sec mk-book-text">
+                            <h3 className="mk-lpage-h">تعريف المخرج</h3>
+                            {MAKHRAJ_BOOK_TEXT[g.id].map((b) => (
+                                <div className="mk-book-block" key={b.page}>
+                                    {b.head ? <p className="mk-book-head">{b.head}</p> : null}
+                                    {b.lines.map((ln) => <p className="mk-book-line" key={ln}>{ln}</p>)}
+                                    <div className="mk-plate-src">{BOOK_TJ_SOURCE}، {b.page}</div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : null}
                 </>
             ) : null}
             {g.intro ? (
