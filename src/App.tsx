@@ -1683,7 +1683,7 @@ function MakharijHome() {
             <ul className="mk-tc-grid">
                 {groups.filter((g) => MAKHRAJ_GROUPS.indexOf(g.id) !== -1).map((g) => (
                     <li key={g.id}>
-                        <a className="mk-tc-card" href={g.id === 'jawf' || g.id === 'shafatain' ? '#makhraj-' + g.id : '#train-' + g.id}>
+                        <a className="mk-tc-card" href={g.id === 'jawf' || g.id === 'shafatain' || g.id === 'khaishoum' ? '#makhraj-' + g.id : '#train-' + g.id}>
                             <span className="mk-tc-card-title">{g.title}</span>
                             <span className="mk-tc-card-meta">{lettersLabel(groupLetterCount(g))} · {partsLabel(g.subs.length)}</span>
                         </a>
@@ -1876,8 +1876,9 @@ function MakhrajSubPage({ subId }: { subId: string }) {
     const mi = MAKHRAJ_ORDER.indexOf(navId);
     const prevP = mi > 0 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi - 1]] : null;
     const nextP = mi >= 0 && mi < MAKHRAJ_ORDER.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi + 1]] : null;
-    const backHref = parentId ? '#makhraj-' + parentId : cfg.group === 'jawf' ? '#train-makharij' : '#train-' + cfg.group;
-    const backLabel = parentId ? 'رجوع إلى ' + MAKHRAJ_SUB_PAGES[parentId].title : cfg.group === 'jawf' ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '');
+    const backTop = cfg.group === 'jawf' || subId === 'khaishoum';
+    const backHref = parentId ? '#makhraj-' + parentId : backTop ? '#train-makharij' : '#train-' + cfg.group;
+    const backLabel = parentId ? 'رجوع إلى ' + MAKHRAJ_SUB_PAGES[parentId].title : backTop ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '');
     return (
         <div className="mk-lpage">
             <a className="mk-lpage-back" href={backHref}>{backLabel}</a>
