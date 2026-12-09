@@ -1712,13 +1712,13 @@ type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
 type MakhrajCfg = { sifatLink?: { title: string; href: string };
     sections?: { title: string; src?: string; letters: string[]; notes?: Record<string, string>; clips?: { id: string; start?: number }[] }[];
-    listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; lead?: { src: string; caption: string }[] };
+    listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; def?: string[]; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
     'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
-    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
-    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
-    'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
+    'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', def: ['أقصى الحلق: منطقة الأوتار الصوتية', 'مخرج الهمزة والهاء'], lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
+    'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', def: ['وسط الحلق (منطقة لسان المزمار) مخرج العين ثم الحاء'], lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
+    'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', def: ['أدنى الحلق (منطقة جذر اللسان مع الحنك اللحمي) مخرج الغين ثم الخاء'], lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
     'lisan-aqsa': { title: 'أقصى اللسان', group: 'lisan', letters: ['qaf', 'kaf'], sections: [
         { title: 'أقصى اللسان مع الحنك اللحمي', src: 'ص ١٠١', letters: ['qaf'] },
         { title: 'أقصى اللسان مع الحنك اللحمي والعظمي', src: 'ص ١٠٢', letters: ['kaf'] },
@@ -1775,7 +1775,7 @@ const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
 
 // المخارج الفرعية اللي بقت جوه صفحة المخرج الكبيرة: مساراتها القديمة بتتحول لصفحة المخرج.
-const INLINED_SUB: Record<string, boolean> = { overview: true, jawf: true, 'halq-aqsa': true, 'halq-wasat': true, 'halq-adna': true, shafatain: true, khaishoum: true };
+const INLINED_SUB: Record<string, boolean> = { overview: true, jawf: true, shafatain: true, khaishoum: true };
 const MAKHRAJ_NAV = MAKHRAJ_ORDER.filter((id) => !INLINED_SUB[id]);
 function makhrajBack(letterId: string, fallbackGroup: { id: string; title: string }) {
     const pid = LETTER_PAGE[letterId];
@@ -1903,6 +1903,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     <div className="mk-lpage-sec">{cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}</div>
                     <h3 className="mk-sec-title">تعريف المخرج</h3>
                     <div className="mk-lpage-sec">
+                        {(cfg.def || []).map((ln) => <p className="mk-book-line" key={ln}>{ln}</p>)}
                         <MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} />
                     </div>
                     {cfg.sections.map((sec) => (
@@ -1976,6 +1977,7 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     </div>
                     <h3 className="mk-sec-title">تعريف المخرج</h3>
                     <div className="mk-lpage-sec">
+                        {(cfg.def || []).map((ln) => <p className="mk-book-line" key={ln}>{ln}</p>)}
                         <MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} />
                     </div>
                     {cfg.sifatLink ? (
@@ -2084,7 +2086,7 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                 </>
             ) : null}
             {isMakhraj ? (
-                g.id === 'lisan' ? (
+                g.id === 'lisan' || g.id === 'halq' ? (
                     <div className="mk-lpage-sec">
                         <ul className="mk-tc-grid">
                             {makhrajPids.map((pid) => (
