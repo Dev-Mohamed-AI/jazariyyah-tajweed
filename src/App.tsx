@@ -2897,6 +2897,7 @@ export function App() {
     if (mm && PARENT_OF[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + PARENT_OF[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
     if (mm) return shell(<MakhrajSubPage subId={mm[1]} />);
     if (hash === '#train-makharij') return shell(<MakharijHome />);
+    if (tm && tm[1] === 'khaishoum') { window.setTimeout(() => { location.replace('#makhraj-khaishoum'); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
     if (tm) return shell(<MakhrajPage groupId={tm[1]} assess={assess} onAssess={onAssess} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
     if (hash === '#letters') return shell(<LettersIndex />);
