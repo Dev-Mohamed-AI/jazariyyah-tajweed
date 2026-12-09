@@ -365,6 +365,7 @@ body { background: var(--ds-page); }
 .mk-lpage-ep { margin-top: 4px; font-size: 12px; color: var(--ds-ink-2); }
 .mk-lpage-sec { background: var(--mk-card); border: 1px solid var(--ds-hairline); border-radius: 16px; padding: 14px; margin-top: 16px; }
 .mk-lpage-h { margin: 0 0 10px; font-size: 16px; color: var(--ds-teal); border-bottom: 1px solid var(--ds-hairline); padding-bottom: 6px; }
+.mk-sec-title { margin: 26px 0 0; font-size: 19px; font-weight: 800; color: var(--ds-teal); }
 .mk-lpage-sifat { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .mk-lpage-sifa { display: block; padding: 10px 12px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--mk-soft); text-decoration: none; color: inherit; }
 .mk-lpage-sifa:active { background: #f2f8f5; }

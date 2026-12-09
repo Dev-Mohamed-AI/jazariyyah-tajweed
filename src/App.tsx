@@ -1736,7 +1736,7 @@ const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     ] },
     'shafatain': { title: 'الشفتان', group: 'shafatain', letters: ['fa', 'waw2', 'ba', 'mim'], sections: [
         { title: 'من باطن الشفة السفلى مع أطراف الثنايا العليا', src: 'ص ١١٩', letters: ['fa'] },
-        { title: 'بانضمام الشفتين إلى الأمام مع ارتفاع أقصى اللسان. وتقدم سبب التفريق بينها وبين الواو المدية ص ٩٦', src: 'ص ١٢٠', letters: ['waw2'] },
+        { title: 'بانضمام الشفتين إلى الأمام مع ارتفاع أقصى اللسان', src: 'ص ١٢٠', letters: ['waw2'] },
         { title: 'بانطباق الشفتين على بعضهما', src: 'ص ١٢١', letters: ['ba'] },
         { title: 'بانطباق الشفتين ويصاحب ذلك غنة من الخيشوم. سمى العلماء الجزء الشفوي من الميم: النصف المكمل. وسموا الجزء الخيشومي: النصف المكمل.', src: 'ص ١٢٢', letters: ['mim'] },
     ] },
@@ -1773,6 +1773,18 @@ const LETTER_PAGE: Record<string, string> = {};
 MAKHRAJ_ORDER.forEach((pid) => { const c = MAKHRAJ_SUB_PAGES[pid]; const ls: string[] = c.children ? c.children.reduce((a: string[], k) => a.concat(MAKHRAJ_SUB_PAGES[k].letters), [] as string[]) : c.letters; ls.forEach((l) => { LETTER_PAGE[l] = pid; }); });
 const LETTER_MAKHRAJ: Record<string, string> = {};
 Object.keys(MAKHRAJ_SUB_PAGES).forEach((id) => { MAKHRAJ_SUB_PAGES[id].letters.forEach((l) => { LETTER_MAKHRAJ[l] = id; }); });
+
+// المخارج الفرعية اللي بقت جوه صفحة المخرج الكبيرة: مساراتها القديمة بتتحول لصفحة المخرج.
+const INLINED_SUB: Record<string, boolean> = { overview: true, jawf: true, 'halq-aqsa': true, 'halq-wasat': true, 'halq-adna': true, shafatain: true, khaishoum: true };
+const MAKHRAJ_NAV = MAKHRAJ_ORDER.filter((id) => !INLINED_SUB[id]);
+function makhrajBack(letterId: string, fallbackGroup: { id: string; title: string }) {
+    const pid = LETTER_PAGE[letterId];
+    const cfg = pid ? MAKHRAJ_SUB_PAGES[pid] : null;
+    if (cfg && !INLINED_SUB[pid]) return { href: '#makhraj-' + pid, label: cfg.title };
+    const gid = cfg ? cfg.group : fallbackGroup.id;
+    const grp = groups.filter((x) => x.id === gid)[0];
+    return { href: '#train-' + gid, label: grp ? grp.title : fallbackGroup.title };
+}
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
 const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-tarif', ra: 'makhraj-ra-tarif', fa: 'makhraj-fa-tarif', dal: 'makhraj-tdt-tarif', taa: 'makhraj-tdt-tarif', ta: 'makhraj-tdt-tarif',
     nun: 'makhraj-nun-tarif', lam: 'makhraj-lam-tarif2', saad: 'makhraj-saad-tarif', zha: 'makhraj-zdth-tarif', dhal: 'makhraj-zdth-tarif', tha: 'makhraj-zdth-tarif',
@@ -1871,9 +1883,9 @@ function MakhrajSubPage({ subId }: { subId: string }) {
     const letters = letterIds.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     const parentId = PARENT_OF[subId];
     const navId = parentId || subId;
-    const mi = MAKHRAJ_ORDER.indexOf(navId);
-    const prevP = mi > 0 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi - 1]] : null;
-    const nextP = mi >= 0 && mi < MAKHRAJ_ORDER.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_ORDER[mi + 1]] : null;
+    const mi = MAKHRAJ_NAV.indexOf(navId);
+    const prevP = mi > 0 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_NAV[mi - 1]] : null;
+    const nextP = mi >= 0 && mi < MAKHRAJ_NAV.length - 1 ? MAKHRAJ_SUB_PAGES[MAKHRAJ_NAV[mi + 1]] : null;
     const backTop = false;
     const backHref = parentId ? '#makhraj-' + parentId : backTop ? '#train-makharij' : '#train-' + cfg.group;
     const backLabel = parentId ? 'رجوع إلى ' + MAKHRAJ_SUB_PAGES[parentId].title : backTop ? 'رجوع إلى مخارج الحروف' : 'رجوع إلى ' + (g ? g.title : '');
@@ -1889,14 +1901,13 @@ function MakhrajSubPage({ subId }: { subId: string }) {
             {cfg.sections ? (
                 <>
                     <div className="mk-lpage-sec">{cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}</div>
+                    <h3 className="mk-sec-title">تعريف المخرج</h3>
                     <div className="mk-lpage-sec">
-                        <h3 className="mk-lpage-h">تعريف المخرج</h3>
                         <MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} />
                     </div>
                     {cfg.sections.map((sec) => (
                         <div className="mk-lpage-sec" key={sec.title}>
                             <h3 className="mk-lpage-h">{sec.title}</h3>
-                            {sec.src ? <div className="mk-plate-src">{BOOK_TJ_SHORT}، {sec.src}</div> : null}
                             {(sec.clips || []).map((c) => <MakhrajClip key={c.id} tarif={c.id} tarifStart={c.start} />)}
                             <ul className="mk-tc-grid">
                                 {sec.letters.map((id) => {
@@ -1923,8 +1934,8 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                             <h3 className="mk-lpage-h">{k.cfg.title}</h3>
                             {k.cfg.lead ? k.cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}
                         </div>
+                        <h3 className="mk-sec-title">تعريف المخرج</h3>
                         <div className="mk-lpage-sec">
-                            <h3 className="mk-lpage-h">تعريف المخرج</h3>
                             <MakhrajClip tarif={k.cfg.tarif} tarifStart={k.cfg.tarifStart} />
                             {k.cfg.after ? k.cfg.after.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                         </div>
@@ -1963,8 +1974,8 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                     <div className="mk-lpage-sec">
                         {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : <Soon />}
                     </div>
+                    <h3 className="mk-sec-title">تعريف المخرج</h3>
                     <div className="mk-lpage-sec">
-                        <h3 className="mk-lpage-h">تعريف المخرج</h3>
                         <MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} />
                     </div>
                     {cfg.sifatLink ? (
@@ -1997,13 +2008,13 @@ function MakhrajSubPage({ subId }: { subId: string }) {
             {MAKHRAJ_GROUPS.indexOf(subId) !== -1 ? <MakhrajGroupBar groupId={subId} /> : (
             <nav className="mk-lpage-bar" aria-label="التنقل بين المخارج">
                 {prevP ? (
-                    <a className="mk-bar-btn" href={'#makhraj-' + MAKHRAJ_ORDER[mi - 1]}>
+                    <a className="mk-bar-btn" href={'#makhraj-' + MAKHRAJ_NAV[mi - 1]}>
                         <span className="mk-bar-k">السابق</span>
                         <span className="mk-bar-n">{prevP.title}</span>
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
                 {nextP ? (
-                    <a className="mk-bar-btn" href={'#makhraj-' + MAKHRAJ_ORDER[mi + 1]}>
+                    <a className="mk-bar-btn" href={'#makhraj-' + MAKHRAJ_NAV[mi + 1]}>
                         <span className="mk-bar-k">التالي</span>
                         <span className="mk-bar-n">{nextP.title}</span>
                     </a>
@@ -2016,24 +2027,23 @@ function MakhrajSubPage({ subId }: { subId: string }) {
 
 // نص كتاب «التجويد المصور» حرفيًا تحت لوحة المخرج الرئيسي. المفتاح = رقم المجموعة. اللسان والشفتان مفيهمش تعريف رئيسي في الكتاب.
 const BOOK_TJ_SOURCE = 'من كتاب «التجويد المصور»، د. أيمن رشدي سويد، الطبعة الثانية ١٤٣٢هـ، ٢٠١١م';
-const BOOK_TJ_SHORT = 'التجويد المصور، ط٢ ١٤٣٢هـ';
 const MAKHRAJ_BOOK_TITLE: Record<string, string> = { jawf: 'تعريف المخرج', halq: 'تعريف المخرج' };
 const MAKHRAJ_BOOK_TEXT: Record<string, { page: string; head?: string; lines: string[] }[]> = {
     jawf: [
         { page: 'ص ٩٤', lines: ['ويشمل تَجْوِيفُ الحَلْقِ + تَجْوِيفُ الفَم'] },
-        { page: 'ص ٩٥', lines: ['يَخْرُجُ مِنَ الجَوْفِ حُرُوفُ المَدِّ الثَّلاثَةِ، وتَقَدَّمَ بَيَانُهَا ص (٨٩ - ٩١)'] },
+        { page: 'ص ٩٥', lines: ['يَخْرُجُ مِنَ الجَوْفِ حُرُوفُ المَدِّ الثَّلاثَةِ'] },
     ],
     halq: [
         { page: 'ص ٩٧', lines: ['وفيه ثلاثةُ مخارجَ لِسِتَّةِ أحرفٍ :', '١ - أقصىٰ الحَلْقِ : مخرجُ الهمزةِ والهاء .', '٢ - وَسَطُ الحَلْقِ : مخرجُ العينِ والحاء .', '٣ - أدنىٰ الحَلْقِ : مخرجُ الغينِ والخاء .'] },
     ],
     shafatain: [
         { page: 'ص ١١٩', head: 'الفاء', lines: ['من بَاطِنِ الشَّفَةِ السُّفْلَىٰ مَعَ أَطْرَافِ الثَّنَايَا العُلْيَا'] },
-        { page: 'ص ١٢٠', head: 'الواو غير المدية', lines: ['بِانْضِمَامِ الشَّفَتَيْنِ إِلَىٰ الأَمَامِ مَعَ ارْتِفَاعِ أَقْصَىٰ اللِّسَانِ، وَتَقَدَّمَ سَبَبُ التَّفْرِيقِ بَيْنَهَا وَبَيْنَ الواوِ المَدِّيَّةِ ص ٩٦'] },
+        { page: 'ص ١٢٠', head: 'الواو غير المدية', lines: ['بِانْضِمَامِ الشَّفَتَيْنِ إِلَىٰ الأَمَامِ مَعَ ارْتِفَاعِ أَقْصَىٰ اللِّسَانِ'] },
         { page: 'ص ١٢١', head: 'الباء', lines: ['بِانْطِبَاقِ الشَّفَتَيْنِ عَلَىٰ بَعْضِهِمَا'] },
         { page: 'ص ١٢٢', head: 'الميم', lines: ['بِانْطِبَاقِ الشَّفَتَيْنِ ويُصَاحِبُ ذَلِكَ غُنَّةٌ مِنَ الخَيْشُوم.', 'سَمَّى العُلَمَاءُ الجُزْءَ الشَّفَوِيَّ مِنَ المِيم : النِّصْفَ المُكَمِّل.', 'وسَمَّوا الجُزْءَ الخَيْشُومِيَّ : النِّصْفَ المُكَمِّل.'] },
     ],
     khaishoum: [
-        { page: 'ص ١٢٣', head: 'الغُنَّةُ مِنْ حَيثُ كَونُها حَرفًا', lines: ['هي صوتٌ يَخْرُجُ مِنَ الخَيْشُوم ( التَّجْوِيفِ الأَنْفِيِّ ) وتَكُونُ مُصَاحِبَةً لِلنُّونِ والمِيمِ فِي كُلِّ أَحْوَالِهِمَا إِلَّا أَنَّ طُولَهَا يَخْتَلِفُ بِحَسَبِ وَضْعِهِمَا كَمَا سَيَأْتِي فِي بَحْثِ أَزْمِنَةِ الغُنَنِ ص ٣٠٧.'] },
+        { page: 'ص ١٢٣', head: 'الغُنَّةُ مِنْ حَيثُ كَونُها حَرفًا', lines: ['هي صوتٌ يَخْرُجُ مِنَ الخَيْشُوم ( التَّجْوِيفِ الأَنْفِيِّ ) وتَكُونُ مُصَاحِبَةً لِلنُّونِ والمِيمِ فِي كُلِّ أَحْوَالِهِمَا إِلَّا أَنَّ طُولَهَا يَخْتَلِفُ بِحَسَبِ وَضْعِهِمَا كَمَا سَيَأْتِي فِي بَحْثِ أَزْمِنَةِ الغُنَنِ.'] },
     ],
 };
 
@@ -2041,6 +2051,8 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
     const g = groups.filter((x) => x.id === groupId)[0];
     const isMakhraj = !!g && MAKHRAJ_GROUPS.indexOf(g.id) !== -1;
     if (!g) return <Caption>المخرج غير موجود.</Caption>;
+    const makhrajPids: string[] = isMakhraj ? Array.from(new Set(g.subs.reduce((acc: string[], sub) => acc.concat(SUB_TO_MAKHRAJ[sub.id] || []), [] as string[]))) : [];
+    const bookText = isMakhraj ? MAKHRAJ_BOOK_TEXT[g.id] : undefined;
     return (
         <div className="mk-tc">
             <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
@@ -2051,16 +2063,17 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                     <Plate src={bookPages.overview} alt="لوحة المخارج الرئيسية للحروف العربية" caption="صورة المخارج الرئيسية للحروف العربية" />
                     <div className="mk-plate-src">{BOOK_TJ_SOURCE}، ص ٥</div>
                     {MAKHRAJ_BOOK_TEXT[g.id] ? (
-                        <div className="mk-lpage-sec mk-book-text">
-                            {MAKHRAJ_BOOK_TITLE[g.id] ? <h3 className="mk-lpage-h">{MAKHRAJ_BOOK_TITLE[g.id]}</h3> : null}
-                            {MAKHRAJ_BOOK_TEXT[g.id].map((b) => (
-                                <div className="mk-book-block" key={b.page}>
-                                    {b.head ? <h4 className="mk-book-head">{b.head}</h4> : null}
-                                    {b.lines.map((ln) => <p className="mk-book-line" key={ln}>{ln}</p>)}
-                                    <div className="mk-plate-src">{BOOK_TJ_SHORT}، {b.page}</div>
-                                </div>
-                            ))}
-                        </div>
+                        <>
+                            {MAKHRAJ_BOOK_TITLE[g.id] ? <h3 className="mk-sec-title">{MAKHRAJ_BOOK_TITLE[g.id]}</h3> : null}
+                            <div className="mk-lpage-sec mk-book-text">
+                                {MAKHRAJ_BOOK_TEXT[g.id].map((b) => (
+                                    <div className="mk-book-block" key={b.page}>
+                                        {b.head ? <h4 className="mk-book-head">{b.head}</h4> : null}
+                                        {b.lines.map((ln) => <p className="mk-book-line" key={ln}>{ln}</p>)}
+                                    </div>
+                                ))}
+                            </div>
+                        </>
                     ) : null}
                 </>
             ) : null}
@@ -2071,17 +2084,76 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                 </>
             ) : null}
             {isMakhraj ? (
-                <div className="mk-lpage-sec">
-                    <ul className="mk-tc-grid">
-                        {Array.from(new Set(g.subs.reduce((acc: string[], sub) => acc.concat(SUB_TO_MAKHRAJ[sub.id] || []), [] as string[]))).map((pid) => (
-                            <li key={pid}>
-                                <a className="mk-tc-card" href={'#makhraj-' + pid}>
-                                    <span className="mk-tc-card-title">{MAKHRAJ_SUB_PAGES[pid].title}</span>
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                g.id === 'lisan' ? (
+                    <div className="mk-lpage-sec">
+                        <ul className="mk-tc-grid">
+                            {makhrajPids.map((pid) => (
+                                <li key={pid}>
+                                    <a className="mk-tc-card" href={'#makhraj-' + pid}>
+                                        <span className="mk-tc-card-title">{MAKHRAJ_SUB_PAGES[pid].title}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ) : makhrajPids.map((pid) => {
+                    const cfg = MAKHRAJ_SUB_PAGES[pid];
+                    if (!cfg) return null;
+                    const multi = makhrajPids.length > 1;
+                    const flat = !cfg.sections || !!bookText;
+                    const lts = cfg.letters.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+                    return (
+                        <div key={pid}>
+                            {multi ? <h3 className="mk-sec-title">{cfg.title}</h3> : null}
+                            {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
+                            {cfg.tarif ? <div className="mk-lpage-sec"><MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} /></div> : null}
+                            {!flat && cfg.sections ? cfg.sections.map((sec) => (
+                                <div className="mk-lpage-sec" key={sec.title}>
+                                    <h3 className="mk-lpage-h">{sec.title}</h3>
+                                    {(sec.clips || []).map((c) => <MakhrajClip key={c.id} tarif={c.id} tarifStart={c.start} />)}
+                                    <ul className="mk-tc-grid">
+                                        {sec.letters.map((id) => {
+                                            const it = findItem(id) as { letter: Letter } | undefined;
+                                            if (!it) return null;
+                                            return (
+                                                <li key={id}>
+                                                    <a className="mk-tc-card" href={(LETTER_SIFAT[id] ? '#letter-' : '#i-') + id}>
+                                                        <span className="mk-tc-card-title">{it.letter.name}</span>
+                                                        {sec.notes && sec.notes[id] ? <span className="mk-tc-card-meta">{sec.notes[id]}</span> : null}
+                                                    </a>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                </div>
+                            )) : null}
+                            {flat && lts.length ? (
+                                <div className="mk-lpage-sec">
+                                    <ul className="mk-tc-grid">
+                                        {lts.map(({ letter }) => (
+                                            <li key={letter.id}>
+                                                <a className="mk-tc-card" href={(LETTER_SIFAT[letter.id] ? '#letter-' : '#i-') + letter.id}>
+                                                    <span className="mk-tc-card-title">{letter.name}</span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ) : null}
+                            {cfg.sifatLink ? (
+                                <div className="mk-lpage-sec">
+                                    <ul className="mk-tc-grid">
+                                        <li>
+                                            <a className="mk-tc-card" href={cfg.sifatLink.href}>
+                                                <span className="mk-tc-card-title">{cfg.sifatLink.title}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            ) : null}
+                        </div>
+                    );
+                })
             ) : g.subs.map((sub) => (
                 <div className="mk-tc-part" key={sub.id}>
                     <h3 className={'mk-lpage-h' + (g.id === 'sifat' ? ' is-big' : '')}>{SUB_TO_MAKHRAJ[sub.id] && SUB_TO_MAKHRAJ[sub.id].length === 1 ? <a className="mk-sub-link" href={'#makhraj-' + SUB_TO_MAKHRAJ[sub.id][0]}>{sub.title}</a> : sub.title}</h3>
@@ -2252,12 +2324,12 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
     const plates = BOOK_FOR_LETTER[letter.id] || [];
     return (
         <div className="mk-lpage">
-            <a className="mk-lpage-back" href={LETTER_PAGE[letter.id] ? '#makhraj-' + LETTER_PAGE[letter.id] : '#train-' + group.id}>رجوع إلى {LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : group.title}</a>
+            <a className="mk-lpage-back" href={makhrajBack(letter.id, group).href}>رجوع إلى {makhrajBack(letter.id, group).label}</a>
             <div className="mk-lpage-hero">
                 <span className="mk-lpage-glyph">{letter.glyph}</span>
                 <div>
                     <h2 className="mk-lpage-name">{letter.name}</h2>
-                    <div className="mk-lpage-ep">{(LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : hit.sub.title)} · الحلقة {letter.episode}</div>
+                    <div className="mk-lpage-ep">{makhrajBack(letter.id, hit.sub).label} · الحلقة {letter.episode}</div>
                     <button
                         type="button"
                         className="mk-lpage-start"
@@ -2355,8 +2427,8 @@ function LetterPage({ letterId, assess, onAssess }: { letterId: string; assess: 
                         <span className="mk-bar-n">{prevLetter.letter.name}</span>
                     </a>
                 ) : <span className="mk-bar-btn is-off" aria-hidden="true" />}
-                <a className="mk-bar-btn is-mid" href={LETTER_PAGE[letter.id] ? '#makhraj-' + LETTER_PAGE[letter.id] : '#train-' + group.id}>
-                    <span className="mk-bar-n">المخرج: {LETTER_PAGE[letter.id] ? MAKHRAJ_SUB_PAGES[LETTER_PAGE[letter.id]].title : group.title}</span>
+                <a className="mk-bar-btn is-mid" href={makhrajBack(letter.id, group).href}>
+                    <span className="mk-bar-n">المخرج: {makhrajBack(letter.id, group).label}</span>
                     <span className="mk-bar-n">الحرف: {letter.name}</span>
                 </a>
                 {nextLetter ? (
@@ -2927,9 +2999,15 @@ export function App() {
     if (lm) return shell(<LetterPage letterId={lm[1]} assess={assess} onAssess={onAssess} />);
     if (im) return shell(<ItemPage itemId={im[1]} />);
     const mm = /^#makhraj-([a-z-]+)$/.exec(hash);
-    if (mm && MAKHRAJ_REDIRECT[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + MAKHRAJ_REDIRECT[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
-    if (mm && PARENT_OF[mm[1]]) { window.setTimeout(() => { location.replace('#makhraj-' + PARENT_OF[mm[1]]); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
-    if (mm) return shell(<MakhrajSubPage subId={mm[1]} />);
+    if (mm) {
+        let pid = mm[1];
+        for (let i = 0; i < 5 && (MAKHRAJ_REDIRECT[pid] || PARENT_OF[pid]); i++) { pid = MAKHRAJ_REDIRECT[pid] || PARENT_OF[pid]; }
+        const cfg = MAKHRAJ_SUB_PAGES[pid];
+        if (!cfg) return shell(<Caption>المخرج غير موجود.</Caption>);
+        const target = INLINED_SUB[pid] ? '#train-' + cfg.group : pid !== mm[1] ? '#makhraj-' + pid : '';
+        if (target) { window.setTimeout(() => { location.replace(target); }, 0); return shell(<Caption>جارٍ التحويل إلى صفحة المخرج…</Caption>); }
+        return shell(<MakhrajSubPage subId={pid} />);
+    }
     if (hash === '#train-makharij') return shell(<MakharijHome />);
     if (tm) return shell(<MakhrajPage groupId={tm[1]} assess={assess} onAssess={onAssess} />);
     if (isTrainHome) return shell(<TrainingHome assess={assess} />);
