@@ -2105,7 +2105,6 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                     return (
                         <div key={pid}>
                             {multi ? <h3 className="mk-sec-title">{cfg.title}</h3> : null}
-                            {cfg.lead ? cfg.lead.map((l) => <Plate key={l.src} src={l.src} alt={l.caption} caption={l.caption} />) : null}
                             {cfg.tarif ? <div className="mk-lpage-sec"><MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} /></div> : null}
                             {!flat && cfg.sections ? cfg.sections.map((sec) => (
                                 <div className="mk-lpage-sec" key={sec.title}>
