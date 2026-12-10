@@ -442,6 +442,7 @@ body { background: var(--ds-page); }
 .mk-viewbar { position: fixed; top: 10px; inset-inline-end: 10px; z-index: 60; display: flex; gap: 6px; }
 .mk-view-btn { font: inherit; font-size: 12px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--ds-hairline); background: var(--mk-card); color: var(--ds-ink-2); cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
 .mk-view-btn[aria-pressed="true"] { background: var(--ds-primary); color: #fff; border-color: transparent; }
+.mk-share { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; }
 
 /* تكبير الخط: يكبر محتوى الصفحة من غير ما يلمس الفهارس الثابتة */
 .mk-letter, .mk-lpage, .mk-tc, .pg-header, .pg-caption, .pg-closing, .pg-group-title, .mk-subtitle, .mk-about-card { zoom: var(--mk-zoom); }

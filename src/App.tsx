@@ -2917,11 +2917,22 @@ function ZoomIcon({ dir }: { dir: 'in' | 'out' }) {
     );
 }
 
-function ViewBar({ theme, onTheme, onZoomIn, onZoomOut, canIn, canOut }: {
+function ShareIcon() {
+    return (
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M12 3.6v10.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M8.1 7.4L12 3.5l3.9 3.9" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M6.4 11.6H4.8A1.8 1.8 0 0 0 3 13.4v5.3a1.8 1.8 0 0 0 1.8 1.8h14.4a1.8 1.8 0 0 0 1.8-1.8v-5.3a1.8 1.8 0 0 0-1.8-1.8h-1.6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function ViewBar({ theme, onTheme, onZoomIn, onZoomOut, onShare, canIn, canOut }: {
     theme: string;
     onTheme: () => void;
     onZoomIn: () => void;
     onZoomOut: () => void;
+    onShare: () => void;
     canIn: boolean;
     canOut: boolean;
 }) {
@@ -2939,6 +2950,9 @@ function ViewBar({ theme, onTheme, onZoomIn, onZoomOut, canIn, canOut }: {
                     <ZoomIcon dir="in" />
                 </button>
             </div>
+            <button type="button" className="mk-view-btn mk-share" onClick={onShare} title="مشاركة الصفحة" aria-label="مشاركة الصفحة">
+                <ShareIcon />
+            </button>
         </div>
     );
 }
@@ -2955,6 +2969,16 @@ export function App() {
     });
     const [assess, setAssess] = useState<AssessMap>(loadAssess);
     const onAssess = (id: string, v: Assess) => setAssess((m) => ({ ...m, [id]: m[id] === v ? undefined as any : v }));
+    // مشاركة اللينك: نافذة المشاركة في الموبايل، وواتساب لو المتصفح ما بيدعمهاش.
+    // اللينك بيتبعت زي ما هو، وفيه رقم البند اللي الزائر واقف عنده.
+    const onShare = async () => {
+        const url = location.href;
+        const title = document.title;
+        try {
+            if ((navigator as any).share) { await (navigator as any).share({ title, url }); return; }
+        } catch (e) { return; }
+        window.open('https://wa.me/?text=' + encodeURIComponent(url), '_blank', 'noopener');
+    };
     // أول زيارة: نفتح صفحة الاستخدام تلقائيًا لو مفيش لينك محدد.
     useEffect(() => {
         let seen = '1';
@@ -3004,6 +3028,7 @@ export function App() {
                 onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 onZoomIn={() => setFs(FS_STEPS[Math.min(FS_STEPS.length - 1, FS_STEPS.indexOf(fs) + 1)])}
                 onZoomOut={() => setFs(FS_STEPS[Math.max(0, FS_STEPS.indexOf(fs) - 1)])}
+                onShare={onShare}
                 canIn={FS_STEPS.indexOf(fs) < FS_STEPS.length - 1}
                 canOut={FS_STEPS.indexOf(fs) > 0}
             />
