@@ -1710,12 +1710,12 @@ function InlineLetter({ letter, assess, onAssess }: { letter: Letter; assess: As
 // صفحات المخارج: ١٨ مخرجًا بتقسيم ملف محمد. صفحة المخرج: اللوحات ثم «تعريف المخرج» ثم بطاقات الحروف.
 type MakhrajPlate = { src: string; caption: string };
 type MakhrajSub = { title: string; tarif?: string; lead?: MakhrajPlate[]; after?: MakhrajPlate[] };
-type MakhrajCfg = { sifatLink?: { title: string; href: string };
+type MakhrajCfg = { sifatLink?: { title: string; href: string }; compareVideo?: { title: string; src: string };
     sections?: { title: string; src?: string; letters: string[]; notes?: Record<string, string>; clips?: { id: string; start?: number }[] }[];
     listAtEnd?: boolean; after?: MakhrajPlate[]; blocks?: boolean; children?: string[]; subs?: MakhrajSub[]; title: string; group: string; letters: string[]; tarif?: string; tarifStart?: number; ep?: string; def?: string[]; lead?: { src: string; caption: string }[] };
 const MAKHRAJ_SUB_PAGES: Record<string, MakhrajCfg> = {
     'overview': { title: 'نظرة عامة على المخارج الرئيسة', group: 'jawf', letters: [] },
-    'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
+    'jawf': { title: 'الجوف', group: 'jawf', letters: ['alif', 'waw', 'yamadd'], tarif: 'makhraj-jawf-tarif', compareVideo: { title: 'مقارنة بين حروف المخرج', src: './videos/makhraj-jawf-muqarana.mp4?v=1' }, lead: [{ src: bookPages.jawfMakhraj, caption: 'الجوف' }] },
     'halq-aqsa': { title: 'أقصى الحلق', group: 'halq', letters: ['hamza', 'ha'], tarif: 'makhraj-halq-aqsa-tarif', def: ['أقصى الحلق: منطقة الأوتار الصوتية', 'مخرج الهمزة والهاء'], lead: [{ src: bookPages.halqAqsaMakhraj, caption: 'مخرج أقصى الحلق' }] },
     'halq-wasat': { title: 'وسط الحلق', group: 'halq', letters: ['ain', 'haa'], tarif: 'makhraj-halq-wasat-tarif', def: ['وسط الحلق (منطقة لسان المزمار) مخرج العين ثم الحاء'], lead: [{ src: bookPages.halqWasatMakhraj, caption: 'مخرج وسط الحلق' }] },
     'halq-adna': { title: 'أدنى الحلق', group: 'halq', letters: ['ghain', 'kha'], tarif: 'makhraj-halq-adna-tarif', def: ['أدنى الحلق (منطقة جذر اللسان مع الحنك اللحمي) مخرج الغين ثم الخاء'], lead: [{ src: bookPages.halqAdnaMakhraj, caption: 'مخرج أدنى الحلق' }] },
@@ -1991,6 +1991,12 @@ function MakhrajSubPage({ subId }: { subId: string }) {
                             </ul>
                         </div>
                     ) : null}
+                    {cfg.compareVideo ? (
+                        <div className="mk-lpage-sec">
+                            <h3 className="mk-lpage-h">{cfg.compareVideo.title}</h3>
+                            <video className="mk-compare-video" src={cfg.compareVideo.src} controls playsInline preload="metadata" aria-label={cfg.compareVideo.title} />
+                        </div>
+                    ) : null}
                 </>
             )}
             {letters.length && !cfg.sections && (!kids.length || cfg.listAtEnd) ? (
@@ -2108,6 +2114,12 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                         <div key={pid}>
                             {multi ? <h3 className="mk-sec-title">{cfg.title}</h3> : null}
                             {cfg.tarif ? <div className="mk-lpage-sec"><MakhrajClip tarif={cfg.tarif} tarifStart={cfg.tarifStart} /></div> : null}
+                            {cfg.compareVideo ? (
+                                <div className="mk-lpage-sec">
+                                    <h3 className="mk-lpage-h">{cfg.compareVideo.title}</h3>
+                                    <video className="mk-compare-video" src={cfg.compareVideo.src} controls playsInline preload="metadata" aria-label={cfg.compareVideo.title} />
+                                </div>
+                            ) : null}
                             {!flat && cfg.sections ? cfg.sections.map((sec) => (
                                 <div className="mk-lpage-sec" key={sec.title}>
                                     <h3 className="mk-lpage-h">{sec.title}</h3>

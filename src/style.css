@@ -731,6 +731,9 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
 /* لوحة متحركة: فيديو صامت بنفس عرض الصورة */
 .mk-sifat-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
 
+/* فيديو المقارنة: بيتشغل بأداة التحكم بتاعته */
+.mk-compare-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
+
 /* لوحة متحركة صامتة: إخفاء شريط أدوات المتصفح اللي بيظهر فوق الفيديو المكتوم */
 .mk-sifat-video::-webkit-media-controls,
 .mk-sifat-video::-webkit-media-controls-enclosure,
