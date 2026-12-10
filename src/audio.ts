@@ -1,7 +1,7 @@
 // ملفات الصوت: كل مقطع ملف mp3 منفصل داخل مجلد audio، ويُحمَّل عند الطلب فقط.
 // لا صوت مضمَّن في الصفحة نفسها. بصوت الشيخ أيمن سويد.
 // رقم نسخة الصوت: يترفع كل مرة يتغير فيها أي ملف صوتي، عشان المتصفح ما يخدمناش نسخة قديمة من الكاش.
-export const AUDIO_VER = '26';
+export const AUDIO_VER = '27';
 export const clips: Record<string, string> = {
     "makhraj-lisan-wasat-tarif": './audio/makhraj-lisan-wasat-tarif.mp3',
     "makhraj-daad-tarif": './audio/makhraj-daad-tarif.mp3',
