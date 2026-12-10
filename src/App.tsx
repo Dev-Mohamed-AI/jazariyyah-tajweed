@@ -2094,6 +2094,7 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
             {isMakhraj ? (
                 g.id === 'lisan' || g.id === 'halq' ? (
                     <div className="mk-lpage-sec">
+                        <h3 className="mk-lpage-h">المخارج الفرعية</h3>
                         <ul className="mk-tc-grid">
                             {makhrajPids.map((pid) => (
                                 <li key={pid}>
@@ -2142,6 +2143,7 @@ function MakhrajPage({ groupId, assess, onAssess }: { groupId: string; assess: A
                             )) : null}
                             {flat && lts.length ? (
                                 <div className="mk-lpage-sec">
+                                    <h3 className="mk-lpage-h">حروف المخرج</h3>
                                     <ul className="mk-tc-grid">
                                         {lts.map(({ letter }) => (
                                             <li key={letter.id}>
