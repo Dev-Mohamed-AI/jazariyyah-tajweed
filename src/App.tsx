@@ -1786,7 +1786,7 @@ function makhrajBack(letterId: string, fallbackGroup: { id: string; title: strin
     return { href: '#train-' + gid, label: grp ? grp.title : fallbackGroup.title };
 }
 // مقاطع صفحة الحرف: «شرح كيفية خروج الحرف» فوق جدول المقارنة، و«مثال نطق الحرف» جواه.
-const LETTER_SHARH: Record<string, string> = { qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-tarif', ra: 'makhraj-ra-tarif', fa: 'makhraj-fa-tarif', dal: 'makhraj-tdt-tarif', taa: 'makhraj-tdt-tarif', ta: 'makhraj-tdt-tarif',
+const LETTER_SHARH: Record<string, string> = { alif: 'letter-alif-sharh', waw: 'letter-waw-sharh', yamadd: 'letter-yamadd-sharh', qaf: 'makhraj-qaf-tarif', kaf: 'makhraj-kaf-tarif', daad: 'makhraj-daad-tarif', ra: 'makhraj-ra-tarif', fa: 'makhraj-fa-tarif', dal: 'makhraj-tdt-tarif', taa: 'makhraj-tdt-tarif', ta: 'makhraj-tdt-tarif',
     nun: 'makhraj-nun-tarif', lam: 'makhraj-lam-tarif2', saad: 'makhraj-saad-tarif', zha: 'makhraj-zdth-tarif', dhal: 'makhraj-zdth-tarif', tha: 'makhraj-zdth-tarif',
     waw2: 'makhraj-wbm-tarif', mim: 'makhraj-wbm-tarif', ba: 'makhraj-wbm-tarif' };
 const LETTER_SHARH_START: Record<string, number> = { daad: 7 };
