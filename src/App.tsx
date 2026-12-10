@@ -1072,6 +1072,11 @@ function ClipAudio({ id, label, natq, startAt }: { id: string; label: string; na
             <span className="mk-time">{fmtTime(pos)} / {fmtTime(dur)}</span>
             <LoopButton loop={loop} onToggle={() => setLoop((v) => !v)} />
             <RateMenu rate={rate} onRate={setRate} />
+            {url ? (
+                <a className="mk-dl mk-tool-ic" href={url} download={id + '.mp3'} aria-label={'تنزيل صوت ' + label} title="تنزيل المقطع">
+                    <DownloadIcon />
+                </a>
+            ) : null}
         </div>
     );
 }
@@ -1149,10 +1154,35 @@ function SifatVideo({ id, clip, segs }: { id: string; clip: string; segs: VideoS
     );
 }
 
+// اللوحة بالحجم الكامل: طبقة فوق الصفحة، الصورة بحجمها الطبيعي وتتحرك بالصبع،
+// وزرار إغلاق ثابت فوق، وتقفيل بالضغط برة الصورة أو بزرار Esc.
+function PlateZoom({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+        document.addEventListener('keydown', onKey);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+    }, [onClose]);
+    return (
+        <div className="mk-pz" role="dialog" aria-modal="true" aria-label={alt || 'اللوحة'} onClick={onClose}>
+            <div className="mk-pz-scroll">
+                <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
+            </div>
+            <button type="button" className="mk-pz-close" onClick={onClose} aria-label="إغلاق اللوحة" title="إغلاق">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+                </svg>
+            </button>
+        </div>
+    );
+}
+
 function Plate({ src, alt, caption, eager }: { src: string; alt?: string; caption?: string; eager?: boolean }) {
     const ref = useRef<HTMLElement | null>(null);
     const [show, setShow] = useState(!!eager);
     const [failed, setFailed] = useState(false);
+    const [zoom, setZoom] = useState(false);
     useEffect(() => {
         if (show) return;
         const el = ref.current;
@@ -1169,16 +1199,21 @@ function Plate({ src, alt, caption, eager }: { src: string; alt?: string; captio
         return () => io.disconnect();
     }, [show]);
     return (
-        <figure className="mk-plate" ref={ref as any}>
-            {caption ? <figcaption className="mk-plate-cap">{caption}</figcaption> : null}
-            {failed ? (
-                <div className="mk-plate-fallback">{alt || caption}</div>
-            ) : show ? (
-                <img src={src} alt={alt || ''} decoding="async" onError={() => setFailed(true)} />
-            ) : (
-                <div className="mk-plate-skel" aria-hidden="true" />
-            )}
-        </figure>
+        <>
+            <figure className="mk-plate" ref={ref as any}>
+                {caption ? <figcaption className="mk-plate-cap">{caption}</figcaption> : null}
+                {failed ? (
+                    <div className="mk-plate-fallback">{alt || caption}</div>
+                ) : show ? (
+                    <button type="button" className="mk-plate-open" onClick={() => setZoom(true)} aria-label="تكبير اللوحة" title="تكبير اللوحة">
+                        <img src={src} alt={alt || ''} decoding="async" onError={() => setFailed(true)} />
+                    </button>
+                ) : (
+                    <div className="mk-plate-skel" aria-hidden="true" />
+                )}
+            </figure>
+            {zoom ? <PlateZoom src={src} alt={alt || caption || ''} onClose={() => setZoom(false)} /> : null}
+        </>
     );
 }
 
@@ -2923,6 +2958,16 @@ function ShareIcon() {
             <path d="M12 3.6v10.2" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
             <path d="M8.1 7.4L12 3.5l3.9 3.9" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M6.4 11.6H4.8A1.8 1.8 0 0 0 3 13.4v5.3a1.8 1.8 0 0 0 1.8 1.8h14.4a1.8 1.8 0 0 0 1.8-1.8v-5.3a1.8 1.8 0 0 0-1.8-1.8h-1.6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+function DownloadIcon() {
+    return (
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M12 3.8v10.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            <path d="M7.9 10.3L12 14.4l4.1-4.1" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M4.5 17.4v1.4a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
         </svg>
     );
 }

@@ -568,10 +568,10 @@ body { background: var(--ds-page); }
 /* شريط المشغل: خط السحب سطر لوحده، والوقت والأزرار تحته */
 .mk-player {
     display: grid;
-    grid-template-columns: auto auto auto auto 1fr;
+    grid-template-columns: auto auto auto auto auto 1fr;
     grid-template-areas:
-        "track track track track track"
-        "play  time  loop  rate  .";
+        "track track track track track track"
+        "play  time  loop  rate  dl    .";
     align-items: center;
     gap: 8px 10px;
 }
@@ -580,6 +580,7 @@ body { background: var(--ds-page); }
 .mk-player .mk-time { grid-area: time; justify-self: start; }
 .mk-player .mk-tool-ic { grid-area: loop; justify-self: start; }
 .mk-player .mk-rate { grid-area: rate; justify-self: start; }
+.mk-player .mk-dl { grid-area: dl; justify-self: start; }
 
 .mk-train-bar {
     display: grid;
@@ -755,3 +756,32 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
 .mk-book-block { margin: 14px auto 0; max-width: 520px; }
 .mk-book-head { font-weight: 700; font-size: 18px; line-height: 2; margin: 0; color: var(--ds-ink); }
 .mk-book-line { font-size: 17px; line-height: 2; margin: 0; color: var(--ds-ink); }
+
+
+/* زرار تنزيل المقطع: أيقونة بس، بيفتح تحميل الملف نفسه */
+.mk-dl { color: var(--ds-ink-2); text-decoration: none; border-radius: 999px; }
+.mk-dl:hover, .mk-dl:focus-visible { background: var(--mk-soft); color: var(--ds-ink); }
+
+/* اللوحة بالحجم الكامل */
+.mk-plate-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.mk-plate-open:focus-visible { outline: 2px solid var(--ds-teal); outline-offset: 3px; border-radius: 10px; }
+.mk-pz {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(10, 14, 22, 0.94);
+    display: flex; align-items: center; justify-content: center;
+    overscroll-behavior: contain;
+}
+.mk-pz-scroll {
+    width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 58px 8px calc(24px + env(safe-area-inset-bottom)); box-sizing: border-box;
+}
+.mk-pz-scroll img { display: block; width: auto; min-width: 100%; max-width: none; height: auto; background: #fff; border-radius: 6px; }
+.mk-pz-close {
+    position: fixed; top: 10px; inset-inline-start: 10px; z-index: 201;
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.16); color: #fff; cursor: pointer;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.mk-pz-close:hover { background: rgba(255,255,255,0.26); }
