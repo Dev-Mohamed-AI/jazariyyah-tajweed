@@ -785,3 +785,22 @@ html[data-theme="dark"] .mk-sec-h { color: #e3a8b6; }
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
 .mk-pz-close:hover { background: rgba(255,255,255,0.26); }
+
+/* مشغل الفيديو الواحد: نفس شكل مشغل الصوت، وشريط التقديم فوق والأزرار تحته.
+   زرار التكبير في آخر اليمين ومصغّر. */
+.mk-vp {
+    margin: 10px 0 4px;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+        "track track track track"
+        "play  time  .     full";
+}
+.mk-vp .mk-time { min-width: 96px; }
+.mk-vp .mk-vp-full {
+    grid-area: full;
+    justify-self: end;
+    width: 34px; height: 30px;
+    padding: 0;
+    border-radius: 999px;
+}
+.mk-vp .mk-vp-full svg { width: 16px; height: 16px; }
