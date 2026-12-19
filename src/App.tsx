@@ -1544,14 +1544,6 @@ const LETTER_ORDER: string[] = (() => {
 })();
 
 
-// ترتيب فهرس الحروف: ترتيب الحروف الأبجدية (أ ب ت ث … ه و ي).
-// الحروف اللي ليها أكتر من صورة بتتحط جنب أصلها: الألف ثم الهمزة، والواو المدّية ثم غير المدّية، والياء المدّية ثم غير المدّية.
-const LETTER_INDEX_ORDER: string[] = [
-    'alif', 'hamza', 'ba', 'taa', 'tha', 'jeem', 'haa', 'kha', 'dal', 'dhal',
-    'ra', 'zay', 'seen', 'sheen', 'saad', 'daad', 'ta', 'zha', 'ain', 'ghain',
-    'fa', 'qaf', 'kaf', 'lam', 'mim', 'nun', 'ha', 'waw', 'waw2', 'yamadd', 'ya',
-];
-
 function findItem(id: string): { letter: Letter; group: MakhrajGroup; sub: SubGroup } | null {
     for (const g of groups) for (const sub of g.subs) for (const l of sub.letters) if (l.id === id) return { letter: l, group: g, sub: sub };
     return null;
@@ -1656,7 +1648,7 @@ function ProgressPage({ assess }: { assess: AssessMap }) {
 
 // فهرس الحروف: كل الحروف في مربعات، والضغط يودي على صفحة الحرف.
 function LettersIndex() {
-    const items = LETTER_INDEX_ORDER.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
+    const items = LETTER_ORDER.map((id) => findItem(id)).filter((x) => !!x) as { letter: Letter }[];
     return (
         <div className="mk-tc">
             <a className="mk-lpage-back" href="#train">رجوع إلى مركز التدريب</a>
